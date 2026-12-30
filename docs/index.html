@@ -469,17 +469,26 @@
     </div>
 
     <figure class="panel">
-      <img decoding="async" class="diagram" src="images/sim-mission.svg" alt="Top view of the whole arena with the robot's path through the obstacle field, the maze and the game board">
+      <picture>
+        <source srcset="images/sim-mission-dark.svg" media="(prefers-color-scheme: dark)">
+        <img decoding="async" class="diagram" src="images/sim-mission-light.svg" alt="Top view of the whole arena with the robot's path through the obstacle field, the maze and the game board">
+      </picture>
       <figcaption>A complete run in the simulator, drawn from the robot's true position (gold): obstacle field, full maze exploration, then the game board to END. Single-hatched squares are blue clue tiles, cross-hatched are green, dashed are the red start, transition and end strips. 162 seconds, zero collisions.</figcaption>
     </figure>
 
     <div class="grid-2 sim-pair" style="margin-top:28px;align-items:start">
       <figure class="panel">
-        <img decoding="async" class="diagram" src="images/sim-s1-map.svg" alt="The obstacle map the robot built in the obstacle field, compared with the real obstacles">
+        <picture>
+          <source srcset="images/sim-s1-map-dark.svg" media="(prefers-color-scheme: dark)">
+          <img decoding="async" class="diagram" src="images/sim-s1-map-light.svg" alt="The obstacle map the robot built in the obstacle field, compared with the real obstacles">
+        </picture>
         <figcaption>What the robot “saw”: the map it built from its sensors (solid) against the real obstacles (dashed), and the route it chose (gold).</figcaption>
       </figure>
       <figure class="panel">
-        <img decoding="async" class="diagram" src="images/sim-arenas.svg" alt="Six randomly generated obstacle field layouts">
+        <picture>
+          <source srcset="images/sim-arenas-dark.svg" media="(prefers-color-scheme: dark)">
+          <img decoding="async" class="diagram" src="images/sim-arenas-light.svg" alt="Six randomly generated obstacle field layouts">
+        </picture>
         <figcaption>Random obstacle fields: every test ran on a new, unseen layout.</figcaption>
       </figure>
     </div>

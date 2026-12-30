@@ -11,8 +11,8 @@ Data figures come from the repo itself:
 Engineering drawings (gripper GA, chassis decks) are cropped from hardware/ and written as
 light and dark PNGs (*-light.png / *-dark.png).
 
-Every SVG carries its own light/dark colours (prefers-color-scheme), so it also reads well
-on GitHub."""
+Each SVG is written as -light.svg and -dark.svg (iPhone Safari ignores dark mode inside SVG
+images); the page picks one with <picture>."""
 import json
 import os
 import re
@@ -21,8 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "images")
 
 STYLE = """<style>
-svg{--ink:#14172b;--gold:#b07d1e}
-@media (prefers-color-scheme:dark){svg{--ink:#eef0fa;--gold:#e3b55a}}
+svg{--ink:INK;--gold:GOLD}
 text{font-family:Inter,system-ui,Segoe UI,sans-serif;fill:var(--ink)}
 .lbl{font-size:13px} .h{font-size:14px;font-weight:600}
 .ln{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-opacity:.95}
@@ -41,7 +40,11 @@ text{font-family:Inter,system-ui,Segoe UI,sans-serif;fill:var(--ink)}
 # Clue tiles: blue = single hatch, green = cross hatch. Red strips / START / END: dashed outline.
 
 
+THEMES = {"light": ("#14172b", "#b07d1e"), "dark": ("#eef0fa", "#e3b55a")}
+
+
 def svg(w, h, body, title):
+    # written once with placeholders; main() makes a -light and a -dark file from it
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">'
             f'<title>{title}</title>{STYLE}{body}</svg>\n')
 
@@ -215,10 +218,14 @@ def drawings():
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("sim-mission.svg", mission), ("sim-s1-map.svg", s1_map), ("sim-arenas.svg", arenas),
-                     ):
-        open(os.path.join(OUT, name), "w", encoding="utf-8").write(fn())
-        print("wrote docs/images/" + name)
+    for name, fn in (("sim-mission", mission), ("sim-s1-map", s1_map), ("sim-arenas", arenas)):
+        doc = fn()
+        for theme, (ink, gold) in THEMES.items():
+            out = f"{name}-{theme}.svg"
+            doc_t = doc.replace("var(--ink)", ink).replace("var(--gold)", gold)   # plain colours, no CSS variables
+            doc_t = doc_t.replace("svg{--ink:INK;--gold:GOLD}", "")
+            open(os.path.join(OUT, out), "w", encoding="utf-8").write(doc_t)
+            print("wrote docs/images/" + out)
     drawings()
 
 
