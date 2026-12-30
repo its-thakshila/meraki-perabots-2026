@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b2350">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e3b55a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9H4.5a2.5 2.5 0 0 1 0-5H6'/%3E%3Cpath d='M18 9h1.5a2.5 2.5 0 0 0 0-5H18'/%3E%3Cpath d='M4 22h16'/%3E%3Cpath d='M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22'/%3E%3Cpath d='M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22'/%3E%3Cpath d='M18 2H6v7a6 6 0 0 0 12 0V2Z'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="images/web/img_1140-1100.webp" imagesrcset="images/web/img_1140-640.webp 640w, images/web/img_1140-1100.webp 1100w, images/web/img_1140-1600.webp 1600w" imagesizes="(max-width: 1024px) 100vw, 64vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -263,7 +264,7 @@
   @keyframes settle { from { opacity: 0; transform: scale(1.07); } to { opacity: 1; transform: none; } }
   .hero-text > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
   .hero-text > :nth-child(2) { animation-delay: .12s; } .hero-text > :nth-child(3) { animation-delay: .24s; } .hero-text > :nth-child(4) { animation-delay: .36s; }
-  .hero figure img { animation: settle 1.8s cubic-bezier(.2,.7,.2,1) both; }
+  .hero figure img { animation: settle 1.2s cubic-bezier(.2,.7,.2,1) both; }
   .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
   .js .reveal.in { opacity: 1; transform: none; }
   .js .timeline::before { transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.4s cubic-bezier(.2,.7,.2,1) .2s; }
@@ -313,7 +314,7 @@
 </nav>
 
 <header class="hero" id="top">
-  <figure><img fetchpriority="high" src="images/IMG_1140.JPG" alt="Team Meraki holding the PeraBots 2026 champions award and certificates"></figure>
+  <figure><img fetchpriority="high" src="images/web/img_1140-1100.webp" srcset="images/web/img_1140-640.webp 640w, images/web/img_1140-1100.webp 1100w, images/web/img_1140-1600.webp 1600w" sizes="(max-width: 1024px) 100vw, 64vw" alt="Team Meraki holding the PeraBots 2026 champions award and certificates"></figure>
   <div class="wrap">
     <div class="hero-text">
     <div class="badge"><svg class="ico"><use href="#i-trophy"/></svg>Champions · PeraBots 2026 · University Category</div>
@@ -344,7 +345,7 @@
     <p class="lead">The robot had to fit inside a 20 cm cube and complete three trials in a row, with no remote control and no code changes on the day. Each team got three attempts in fifteen minutes.</p>
     <div class="grid-3">
       <div class="card">
-        <img decoding="async" src="images/IMG_1096.JPG" alt="The robot driving between black obstacle blocks">
+        <img loading="lazy" fetchpriority="low" decoding="async" src="images/web/img_1096.webp" alt="The robot driving between black obstacle blocks">
         <div class="body">
           <div class="num">TRIAL 1</div>
           <h3>Cross the obstacle field</h3>
@@ -352,7 +353,7 @@
         </div>
       </div>
       <div class="card">
-        <img decoding="async" src="images/IMG_1097.JPG" alt="The robot inside the maze next to a green clue tile">
+        <img loading="lazy" fetchpriority="low" decoding="async" src="images/web/img_1097.webp" alt="The robot inside the maze next to a green clue tile">
         <div class="body">
           <div class="num">TRIAL 2</div>
           <h3>Explore the maze</h3>
@@ -360,7 +361,7 @@
         </div>
       </div>
       <div class="card">
-        <img decoding="async" src="images/IMG_1101.JPG" alt="The robot carrying a green cube on the game board">
+        <img loading="lazy" fetchpriority="low" decoding="async" src="images/web/img_1101.webp" alt="The robot carrying a green cube on the game board">
         <div class="body">
           <div class="num">TRIAL 3</div>
           <h3>Make the winning move</h3>
@@ -390,7 +391,7 @@
       </ul>
     </div>
     <figure class="square">
-      <img decoding="async" src="images/robot-closeup.jpg" alt="Close-up of the robot showing sensors and the gripper">
+      <img loading="lazy" fetchpriority="low" decoding="async" src="images/web/robot-closeup.webp" alt="Close-up of the robot showing sensors and the gripper">
       <figcaption>Ultrasonic “eyes”, the line array underneath and the gripper on top, all inside a 20 cm cube.</figcaption>
     </figure>
   </div>
@@ -434,7 +435,7 @@
         <a class="zoom" href="images/chassis-decks-light.png" target="_blank" rel="noopener">
           <picture>
             <source srcset="images/chassis-decks-dark.png" media="(prefers-color-scheme: dark)">
-            <img decoding="async" class="diagram" src="images/chassis-decks-light.png" alt="Laser-cutting outlines of the round top deck and the bottom deck, with mounting holes and component footprints">
+            <img fetchpriority="low" decoding="async" class="diagram" src="images/chassis-decks-light.png" alt="Laser-cutting outlines of the round top deck and the bottom deck, with mounting holes and component footprints">
           </picture>
         </a>
         <figcaption>Laser-cut outlines of the two decks. Gold: where the battery, main board and other parts sit. Click to enlarge.</figcaption>
@@ -471,7 +472,7 @@
     <figure class="panel">
       <picture>
         <source srcset="images/sim-mission-dark.svg" media="(prefers-color-scheme: dark)">
-        <img decoding="async" class="diagram" src="images/sim-mission-light.svg" alt="Top view of the whole arena with the robot's path through the obstacle field, the maze and the game board">
+        <img fetchpriority="low" decoding="async" class="diagram" src="images/sim-mission-light.svg" alt="Top view of the whole arena with the robot's path through the obstacle field, the maze and the game board">
       </picture>
       <figcaption>A complete run in the simulator, drawn from the robot's true position (gold): obstacle field, full maze exploration, then the game board to END. Single-hatched squares are blue clue tiles, cross-hatched are green, dashed are the red start, transition and end strips. 162 seconds, zero collisions.</figcaption>
     </figure>
@@ -480,14 +481,14 @@
       <figure class="panel">
         <picture>
           <source srcset="images/sim-s1-map-dark.svg" media="(prefers-color-scheme: dark)">
-          <img decoding="async" class="diagram" src="images/sim-s1-map-light.svg" alt="The obstacle map the robot built in the obstacle field, compared with the real obstacles">
+          <img fetchpriority="low" decoding="async" class="diagram" src="images/sim-s1-map-light.svg" alt="The obstacle map the robot built in the obstacle field, compared with the real obstacles">
         </picture>
         <figcaption>What the robot “saw”: the map it built from its sensors (solid) against the real obstacles (dashed), and the route it chose (gold).</figcaption>
       </figure>
       <figure class="panel">
         <picture>
           <source srcset="images/sim-arenas-dark.svg" media="(prefers-color-scheme: dark)">
-          <img decoding="async" class="diagram" src="images/sim-arenas-light.svg" alt="Six randomly generated obstacle field layouts">
+          <img fetchpriority="low" decoding="async" class="diagram" src="images/sim-arenas-light.svg" alt="Six randomly generated obstacle field layouts">
         </picture>
         <figcaption>Random obstacle fields: every test ran on a new, unseen layout.</figcaption>
       </figure>
@@ -504,7 +505,7 @@
       <p class="lead">Simulation got us far, but the real arenas taught us the most. Walls were never perfectly straight, sensors misbehaved, and parts wore out. Every problem made the robot better.</p>
     </div>
     <figure class="square">
-      <img decoding="async" src="images/testing-start.JPG" alt="A team member placing the robot at the start line">
+      <img loading="lazy" fetchpriority="low" decoding="async" src="images/web/testing-start.webp" alt="A team member placing the robot at the start line">
     </figure>
   </div>
   <div class="wrap">
@@ -527,10 +528,10 @@
     <p class="lead">On competition day the robot crossed the obstacle field, solved the maze, found the clues and made the winning move on the board. Team Meraki won the championship of the PeraBots 2026 Final, University Category.</p>
 
     <div class="gallery">
-      <div class="tall"><img decoding="async" src="images/IMG_1103.JPG" alt="The robot entering the maze from the red start strip"></div>
-      <div><img decoding="async" src="images/IMG_1139.JPG" alt="Team Meraki receiving the champions award on stage"></div>
-      <div class="tall"><img decoding="async" src="images/IMG_1102.JPG" alt="The robot on the game board heading towards the red END square"></div>
-      <div><img decoding="async" src="images/IMG_1108.JPG" alt="Team members watching the robot closely during a run"></div>
+      <div class="tall"><img loading="lazy" fetchpriority="low" decoding="async" src="images/web/img_1103.webp" alt="The robot entering the maze from the red start strip"></div>
+      <div><img loading="lazy" fetchpriority="low" decoding="async" src="images/web/img_1139.webp" alt="Team Meraki receiving the champions award on stage"></div>
+      <div class="tall"><img loading="lazy" fetchpriority="low" decoding="async" src="images/web/img_1102.webp" alt="The robot on the game board heading towards the red END square"></div>
+      <div><img loading="lazy" fetchpriority="low" decoding="async" src="images/web/img_1108.webp" alt="Team members watching the robot closely during a run"></div>
     </div>
 
     <ol class="timeline">
@@ -550,8 +551,8 @@
     <h2>Team Meraki</h2>
     <p class="lead">“Meraki” is a Greek word for putting your soul, creativity and love into your work. We try to live up to it.</p>
     <div class="team-photos">
-      <figure><img decoding="async" src="images/IMG_1120.JPG" alt="The five members of Team Meraki in front of the PeraBots 2026 backdrop"></figure>
-      <figure><img decoding="async" src="images/IMG_1088.JPG" alt="Team Meraki waiting for their turn at the competition"></figure>
+      <figure><img loading="lazy" fetchpriority="low" decoding="async" src="images/web/img_1120.webp" alt="The five members of Team Meraki in front of the PeraBots 2026 backdrop"></figure>
+      <figure><img loading="lazy" fetchpriority="low" decoding="async" src="images/web/img_1088.webp" alt="Team Meraki waiting for their turn at the competition"></figure>
     </div>
     <div class="team">
       <div class="member"><b>Thakshila Bandara</b><div class="links"><a href="https://github.com/its-thakshila" target="_blank" rel="noopener" aria-label="Thakshila Bandara on GitHub"><svg class="ico"><use href="#i-github"/></svg>GitHub</a><a href="https://www.linkedin.com/in/its-thakshila/" target="_blank" rel="noopener" aria-label="Thakshila Bandara on LinkedIn"><svg class="ico"><use href="#i-linkedin"/></svg>LinkedIn</a></div></div>
@@ -613,6 +614,10 @@
   }
   addEventListener("scroll", function () { if (!sweepQueued) { sweepQueued = true; setTimeout(sweep, 250); } }, { passive: true });
   addEventListener("load", sweep);
+  // the hero photo comes first; as soon as it is in, every other photo starts loading
+  function loadRest() { document.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = "eager"; }); }
+  var heroImg = document.querySelector(".hero img");
+  if (heroImg && !heroImg.complete) { heroImg.addEventListener("load", loadRest); heroImg.addEventListener("error", loadRest); } else loadRest();
   // once the page has loaded, start the 3D viewers too, so they are ready before you scroll to them
   addEventListener("load", function () {
     setTimeout(function () { document.querySelectorAll("iframe[loading=lazy]").forEach(function (f) { f.loading = "eager"; }); }, 300);
