@@ -18,6 +18,8 @@ protos/.*.cache
 
 # ---- Run logs from simulation / HIL sessions ----
 *.log
+# ...except the full-mission run that the website's diagrams are drawn from (tools/make_site_figures.py)
+!controllers/arena_judge/judge.log
 controllers/perabot_vhw/hil_run*/
 controllers/perabot_vhw/vhw_power.csv
 wb_out.txt
@@ -31,3 +33,6 @@ hardware/temp/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# ---- Local tool settings ----
+.claude/
