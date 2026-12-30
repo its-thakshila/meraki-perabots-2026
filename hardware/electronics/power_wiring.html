@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power wiring guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a workshop sheet - plain, exact, nothing decorative.
+   IDEA: the wiring diagram pinned above the bench, with the to-do list beside it.
+   PICTURE: one schematic from battery holder to the PCB's wire pads, wires coloured by voltage.
+   COLOUR and TYPE: white / night, ink, one colour per supply (battery red, 5 V orange, 5.5 V violet); Outfit + Inter.
+   LAYOUT: title band, diagram full width, then wire table, steps and checks in one column. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef8);--mut:light-dark(#53647a,#9fb0c4);
+--band:light-dark(#4fb3e8,#123a5a);--line:light-dark(#d5dde6,#24384f);--card:light-dark(#f4f8fb,#102236);
+--vbat:#e0453a;--v5:#f08c00;--v55:#9a63e0;--warn:light-dark(#fff1e6,#3a2410);--warnb:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--band);color:light-dark(#0b1a2c,#e6eef8)}
+h1{font:600 clamp(30px,4.6vw,46px)/1.05 Outfit,Inter,sans-serif;margin:0 0 12px;text-wrap:balance}
+h2{font:600 24px/1.2 Outfit,Inter,sans-serif;margin:0 0 12px}
+header p{margin:0;max-width:68ch;font-size:17px}
+figure{margin:0}
+.dia{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{color:var(--mut);font-size:14px;margin-top:8px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:10px}
+.key span::before{content:"";display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+.done{color:light-dark(#1d7a3e,#6fd394);font-weight:600;white-space:nowrap}
+.todo{color:var(--warnb);font-weight:600;white-space:nowrap}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 16px;border-radius:6px;margin:0 0 16px}
+ol.steps{padding-left:1.4em;margin:0}ol.steps li{margin:0 0 12px;padding-left:4px}
+ul{padding-left:1.3em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border-radius:8px;padding:14px 16px}
+.card b{display:block;margin-bottom:4px}
+.card p{margin:0;font-size:15px}
+.sec+.sec{border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Power wiring: battery holder to main board</h1>
+<p>All power comes from the battery through the fuse and the rocker switch. The switch's output feeds three things: the board's SWITCH pad (motors), and the inputs of both buck converters. The buck outputs feed the board's 5&nbsp;V and 5.5&nbsp;V pads. All the minus wires meet at one point, the star joint.</p>
+</div></header>
+
+<section class="band sec"><div class="wrap">
+<figure>
+<svg class="dia" viewBox="0 0 1000 560" role="img" aria-label="Battery plus goes through the 3 A fuse and the switch; the switch output feeds the SWITCH pad and both buck inputs. Battery minus goes to a star joint that feeds the BAT minus pad and both buck IN minus. MP1584 output goes to the MP1584 pads at 5.0 V, LM2596 output to the LM2596 pads at 5.5 V." font-family="Inter,system-ui,sans-serif" font-size="13" fill="currentColor">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- battery + through fuse and switch -->
+  <path d="M170 80H210M290 80H330M430 80H790" stroke="var(--vbat)"/>
+  <!-- + bus down to the buck inputs -->
+  <path d="M480 80V380H520M480 210H520" stroke="var(--vbat)"/>
+  <!-- ground: battery minus to star, star to BAT- pad and buck IN- -->
+  <path d="M95 160V500H790M440 500V430H520" stroke="currentColor"/>
+  <path d="M440 430V260H472M488 260H520" stroke="currentColor"/>
+  <path d="M472 260A8 8 0 0 1 488 260" stroke="currentColor"/>
+  <!-- outputs -->
+  <path d="M650 210H790" stroke="var(--v5)"/><path d="M650 260H790" stroke="currentColor"/>
+  <path d="M650 380H790" stroke="var(--v55)"/><path d="M650 430H790" stroke="currentColor"/>
+  <!-- capacitors across the outputs -->
+  <path d="M705 210V229M705 241V260M693 229H717M693 241H717" stroke="currentColor" stroke-width="2.5"/>
+  <path d="M705 380V399M705 411V430M693 399H717M693 411H717" stroke="currentColor" stroke-width="2.5"/>
+</g>
+<!-- parts -->
+<g fill="var(--bg)" stroke="currentColor" stroke-width="2">
+  <rect x="20" y="40" width="150" height="120" rx="8"/>
+  <rect x="210" y="62" width="80" height="36" rx="6"/>
+  <rect x="330" y="50" width="100" height="60" rx="8"/>
+  <rect x="520" y="185" width="130" height="100" rx="8"/>
+  <rect x="520" y="355" width="130" height="100" rx="8"/>
+  <rect x="790" y="30" width="195" height="500" rx="10"/>
+</g>
+<g fill="currentColor"><circle cx="480" cy="80" r="7"/><circle cx="480" cy="210" r="5"/><circle cx="440" cy="500" r="7"/><circle cx="440" cy="430" r="5"/></g>
+<g font-weight="600">
+  <text x="95" y="84" text-anchor="middle">Battery holder</text>
+  <text x="250" y="85" text-anchor="middle">Fuse 3 A</text>
+  <text x="380" y="85" text-anchor="middle">Switch</text>
+  <text x="585" y="230" text-anchor="middle">MP1584</text>
+  <text x="585" y="400" text-anchor="middle">LM2596</text>
+  <text x="887" y="58" text-anchor="middle">Main board</text>
+</g>
+<g font-size="12" fill="currentColor">
+  <text x="95" y="104" text-anchor="middle">2 × 18650</text><text x="95" y="120" text-anchor="middle">7.0–8.4 V</text>
+  <text x="160" y="72" text-anchor="end">+</text><text x="106" y="152">−</text>
+  <text x="338" y="44">top deck</text>
+  <text x="480" y="46" text-anchor="middle">switch OUT terminal</text><text x="480" y="62" text-anchor="middle">(3 wires)</text>
+  <text x="620" y="70" text-anchor="middle">VBAT</text>
+  <text x="585" y="250" text-anchor="middle">set 5.0 V</text><text x="585" y="420" text-anchor="middle">set 5.5 V</text>
+  <text x="528" y="203">IN+</text><text x="528" y="278">IN−</text><text x="642" y="203" text-anchor="end">OUT+</text><text x="642" y="278" text-anchor="end">OUT−</text>
+  <text x="528" y="373">IN+</text><text x="528" y="448">IN−</text><text x="642" y="373" text-anchor="end">OUT+</text><text x="642" y="448" text-anchor="end">OUT−</text>
+  <text x="723" y="239">100 µF</text><text x="723" y="409">1000 µF</text>
+  <text x="440" y="526" text-anchor="middle">star joint (4 wires)</text>
+  <text x="430" y="350" text-anchor="end">IN−</text><text x="430" y="365" text-anchor="end">wires</text>
+  <text x="490" y="150">IN+ wires</text>
+</g>
+<!-- pads -->
+<g fill="currentColor" stroke="none">
+  <rect x="784" y="73" width="14" height="14"/><rect x="784" y="203" width="14" height="14"/><rect x="784" y="253" width="14" height="14"/>
+  <rect x="784" y="373" width="14" height="14"/><rect x="784" y="423" width="14" height="14"/><rect x="784" y="493" width="14" height="14"/>
+</g>
+<rect x="784" y="313" width="14" height="14" fill="none" stroke="currentColor" stroke-dasharray="3 2"/>
+<g font-size="13">
+  <text x="808" y="85" font-weight="600">SWITCH</text><text x="808" y="102" font-size="11.5">VBAT: motors (TB6612 VM),</text><text x="808" y="116" font-size="11.5">battery check (GPIO25)</text>
+  <text x="808" y="215" font-weight="600">MP1584 +</text><text x="808" y="232" font-size="11.5">5V: ESP32 VIN, TB6612 logic,</text><text x="808" y="246" font-size="11.5">sonars, line array</text>
+  <text x="808" y="265" font-weight="600">MP1584 −</text>
+  <text x="808" y="325" font-weight="600">SPARE</text><text x="808" y="341" font-size="11.5">leave empty (it is 5 V)</text>
+  <text x="808" y="385" font-weight="600">LM2596 +</text><text x="808" y="402" font-size="11.5">5V5: servo only</text>
+  <text x="808" y="435" font-weight="600">LM2596 −</text>
+  <text x="808" y="505" font-weight="600">BAT −</text><text x="808" y="476" font-size="11.5">all − pads are one GND</text>
+</g>
+</svg>
+<figcaption>Battery + goes through the fuse and the switch. The switch output carries three wires: one to the SWITCH pad and one to each buck's IN+. Battery − goes to the star joint, which feeds BAT − and both bucks' IN−. Each buck output goes to its own pair of pads on the board.</figcaption>
+<div class="key"><span style="--c:var(--vbat)">battery voltage (VBAT)</span><span style="--c:var(--v5)">5.0 V</span><span style="--c:var(--v55)">5.5 V (servo)</span><span style="--c:currentColor">ground (−)</span></div>
+</figure>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>Every power wire</h2>
+<table class="stack">
+<thead><tr><th>From</th><th>To</th><th>Where</th><th>State now</th></tr></thead>
+<tbody>
+<tr><td>Battery holder +</td><td>Fuse holder → switch terminal 1</td><td>Top deck, then down the 7 mm hole</td><td class="done">done</td></tr>
+<tr><td>Switch output terminal</td><td>SWITCH pad</td><td>Beside the TB6612</td><td class="done">done</td></tr>
+<tr><td>Battery holder −</td><td>BAT − pad (through the star joint)</td><td>Pad is just below SWITCH</td><td class="done">done (star joint added in step 3)</td></tr>
+<tr><td>MP1584 OUT+ / OUT−</td><td>MP1584 + / MP1584 − pads</td><td>+ on the left edge by the ESP32, − on the front edge by the sonars</td><td class="done">done</td></tr>
+<tr><td>LM2596 OUT+ / OUT−</td><td>LM2596 + / − pads</td><td>Rear edge, under SERVO</td><td class="done">done</td></tr>
+<tr><td>MP1584 IN+</td><td>Switch output terminal</td><td>Same terminal as the SWITCH wire</td><td class="todo">to do</td></tr>
+<tr><td>LM2596 IN+</td><td>Switch output terminal</td><td>Same terminal (3 wires on it now)</td><td class="todo">to do</td></tr>
+<tr><td>MP1584 IN−</td><td>Star joint</td><td>Under the 7 mm power hole</td><td class="todo">to do</td></tr>
+<tr><td>LM2596 IN−</td><td>Star joint</td><td>Under the 7 mm power hole</td><td class="todo">to do</td></tr>
+<tr><td>—</td><td>SPARE pad</td><td>Joined to 5 V on the board</td><td>stays empty</td></tr>
+</tbody>
+</table>
+<p style="color:var(--mut);font-size:14px">Wire: 22 AWG for all of these. Each buck's IN− and OUT− are the same metal inside the module, so the order of the minus wires doesn't change anything electrically. The star joint just keeps the buck input current off the board's thin ground tracks.</p>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>Finish it, in this order</h2>
+<div class="warn"><b>Set both bucks before their outputs can reach the ESP32.</b> New modules often come set near their maximum, which would destroy the ESP32 and the TB6612's logic side (its VCC is on the 5 V line). Your MP1584 output is already soldered to the board, so disconnect it first (step 2).</div>
+<ol class="steps">
+<li><b>Everything off:</b> switch OFF, USB unplugged, servo unplugged from SERVO. Take the ESP32 out of its sockets as well, if it comes out easily.</li>
+<li><b>Free the MP1584 output:</b> desolder its <b>OUT+</b> wire from the <b>MP1584 +</b> pad. Leave it on the module and cover the loose end with tape. The LM2596 can stay connected: its 5V5 line only goes to the servo connector and the 1000 µF capacitor. If that capacitor is rated under 10 V (it's printed on its side), free the LM2596's OUT+ wire too.</li>
+<li><b>Make the star joint:</b> cut the battery − wire (battery holder → BAT −) where it passes under the 7 mm hole, so there are two ends. Twist those two ends together with the <b>IN−</b> wires of both bucks (4 wires), solder, and heat-shrink.</li>
+<li><b>Feed the buck inputs:</b> solder the <b>IN+</b> wires of both bucks onto the switch's <b>output</b> terminal, beside the wire that is already there (3 wires on one terminal). This is the terminal that goes to the SWITCH pad, not the one coming from the fuse. Heat-shrink it.</li>
+<li><b>Set the voltages:</b> switch ON. Put the meter on the loose MP1584 OUT+ end and on OUT−, and turn its trimmer until it reads <b>5.0 V</b>. Then measure across the <b>LM2596 + / −</b> pads and set <b>5.5 V</b>. The trimmers often need many turns before the reading moves at all, so turn slowly and watch the meter.</li>
+<li><b>Lock and reconnect:</b> switch OFF. Put a drop of glue on each trimmer, solder the MP1584 OUT+ back onto the MP1584 + pad, and put the ESP32 back.</li>
+</ol>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>Check it with the meter</h2>
+<div class="grid">
+<div class="card"><b>Before switching on</b><p>Resistance from SWITCH to BAT −, and from MP1584 + to BAT −: it should start low and climb as the capacitors charge, never stay at 0 Ω. If it stays at 0 Ω, there's a short: don't switch on.</p></div>
+<div class="card"><b>Switch ON, battery only (no USB)</b><p>SWITCH ↔ BAT −: the battery voltage (about 7–8.4 V). MP1584 + ↔ BAT −: 5.0 V. LM2596 + ↔ LM2596 −: 5.5 V. The ESP32's red power LED is on.</p></div>
+<div class="card"><b>Run the motors once more</b><p>Plug USB in only to load the test program; the motors now run from the battery alone. If the 5 V reading drops below about 4.7 V while the motors start, tell me.</p></div>
+<div class="card"><b>Battery limits</b><p>The firmware blinks the red LED below 6.8 V (the LM2596 needs about 1.6 V more than its output) and stops below 6.4 V. Charge the cells before they get there.</p></div>
+</div>
+</div></section>
+</body>
+</html>

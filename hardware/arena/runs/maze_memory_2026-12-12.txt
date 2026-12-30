@@ -1,0 +1,4 @@
+Full 9x4 maze, option 4 (2nd attempt with walls of the 1st; saved map held only 23 of 36 cells - NVS full), arena build, 2026-12-12
+Robot log: 85.0 s, 53 moves (10 reverse, 29 quarter turns, 14 rolled through), answer blue 3 green 2, 18 cells, L4 R5 (correct). Battery 8.32 V.
+Team note: c4r3 - hit the wall end at the edge of c5r3 with the robot's front; seemed to speed up there.
+Path: c1r1 > c1r2 > c2r2 > c1r2 > c1r3 > c1r4 > c2r4 > c2r3 > c2r4 > c3r4 > c4r4 > c4r3 > c3r3 > c3r2 > c3r1 > c2r1 > c3r1 > c4r1 > c3r1 > c3r2 > c3r3 > c4r3 > c4r2 > c5r2 > c6r2 > c6r3 > c5r3 > c6r3 > c6r4 > c7r4 > c6r4 > c5r4 > c6r4 > c6r3 > c6r2 > c5r2 > c5r1 > c6r1 > c7r1 > c8r1 > c9r1 > c8r1 > c7r1 > c7r2 > c7r3 > c8r3 > c9r3 > c9r2 > c8r2 > c9r2 > c9r3 > c8r3 > c8r4 > c9r4

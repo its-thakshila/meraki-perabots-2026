@@ -1,0 +1,207 @@
+{
+  "moving_group_mass_g": 41.2,
+  "moving_group_com_ac": [
+    35.7,
+    -1.9
+  ],
+  "parts": {
+    "carriage": {
+      "mass_g": 19.2,
+      "com_a": 21.5,
+      "com_c": -2.0
+    },
+    "jaws": {
+      "mass_g": 11.8,
+      "com_a": 51.3,
+      "com_c": -2.6
+    },
+    "paddle": {
+      "mass_g": 3.2,
+      "com_a": 63.6,
+      "com_c": -22.2
+    },
+    "ir_module_HW201": {
+      "mass_g": 3.0,
+      "com_a": 32.3,
+      "com_c": 26.2
+    },
+    "screws_pads_spring": {
+      "mass_g": 4.0,
+      "com_a": 37.7,
+      "com_c": -4.6
+    }
+  },
+  "pad_lever_mm": 44.5,
+  "jaw_tendon_travel_mm": 3.65,
+  "jaw_travel_to_contact_mm": 2.28,
+  "t_close_N": 0.27,
+  "t_close_with_capstan_N": 0.4,
+  "t_lift_empty_N": 2.94,
+  "sequencing_margin": 7.3,
+  "return_spring_tau_down_mNm": 10.0,
+  "return_spring_tau_stow_mNm": 12.8,
+  "carriage_moment_down_mNm": 7.6,
+  "carriage_moment_stow_mNm": 0.4,
+  "t_stow_N": 2.19,
+  "servo_stow_Nmm": 15.3,
+  "piece_lever_down_mm": 45.0,
+  "piece_lever_carry_mm": 56.4,
+  "servo_pull_mm": {
+    "open": 0.0,
+    "grip": 2.53,
+    "carry": 3.33,
+    "stow": 19.01
+  },
+  "servo_angles_deg": {
+    "open": 0,
+    "grip": 21,
+    "carry": 27,
+    "stow": 156
+  },
+  "stow_arm_angle_deg": -91.7,
+  "grip_table": [
+    {
+      "piece_g": 20,
+      "tension_N": 5.15,
+      "grip_N_each": 0.6,
+      "grip_SF": 3.69,
+      "servo_Nmm": 36.1,
+      "servo_kgcm": 0.37,
+      "servo_pct_stall_4V8": 20,
+      "servo_pct_stall_6V": 17
+    },
+    {
+      "piece_g": 40,
+      "tension_N": 7.0,
+      "grip_N_each": 0.83,
+      "grip_SF": 2.54,
+      "servo_Nmm": 49.0,
+      "servo_kgcm": 0.5,
+      "servo_pct_stall_4V8": 28,
+      "servo_pct_stall_6V": 23
+    },
+    {
+      "piece_g": 50,
+      "tension_N": 7.92,
+      "grip_N_each": 0.95,
+      "grip_SF": 2.31,
+      "servo_Nmm": 55.4,
+      "servo_kgcm": 0.56,
+      "servo_pct_stall_4V8": 31,
+      "servo_pct_stall_6V": 26
+    },
+    {
+      "piece_g": 60,
+      "tension_N": 8.84,
+      "grip_N_each": 1.06,
+      "grip_SF": 2.16,
+      "servo_Nmm": 61.9,
+      "servo_kgcm": 0.63,
+      "servo_pct_stall_4V8": 35,
+      "servo_pct_stall_6V": 29
+    },
+    {
+      "piece_g": 80,
+      "tension_N": 10.68,
+      "grip_N_each": 1.29,
+      "grip_SF": 1.97,
+      "servo_Nmm": 74.8,
+      "servo_kgcm": 0.76,
+      "servo_pct_stall_4V8": 42,
+      "servo_pct_stall_6V": 35
+    },
+    {
+      "piece_g": 100,
+      "tension_N": 12.53,
+      "grip_N_each": 1.52,
+      "grip_SF": 1.85,
+      "servo_Nmm": 87.7,
+      "servo_kgcm": 0.89,
+      "servo_pct_stall_4V8": 50,
+      "servo_pct_stall_6V": 41
+    },
+    {
+      "piece_g": 120,
+      "tension_N": 14.37,
+      "grip_N_each": 1.74,
+      "grip_SF": 1.78,
+      "servo_Nmm": 100.6,
+      "servo_kgcm": 1.03,
+      "servo_pct_stall_4V8": 57,
+      "servo_pct_stall_6V": 47
+    },
+    {
+      "piece_g": 150,
+      "tension_N": 17.14,
+      "grip_N_each": 2.09,
+      "grip_SF": 1.7,
+      "servo_Nmm": 120.0,
+      "servo_kgcm": 1.22,
+      "servo_pct_stall_4V8": 68,
+      "servo_pct_stall_6V": 56
+    }
+  ],
+  "mu": 0.6,
+  "envelope": {
+    "down": {
+      "xmax": 121.6,
+      "zmax": 121.5,
+      "ymax": 42.1,
+      "zmin_moving": 12.0,
+      "gap_carriage_deck": 1.5,
+      "gap_carriage_brackets": 0.0,
+      "gap_moving_servo": 14.25
+    },
+    "carry": {
+      "xmax": 136.4,
+      "zmax": 121.5,
+      "ymax": 33.0,
+      "zmin_moving": 16.2,
+      "gap_carriage_deck": 1.5,
+      "gap_carriage_brackets": 1.0,
+      "gap_moving_servo": 14.25
+    },
+    "stow": {
+      "xmax": 98.2,
+      "zmax": 193.8,
+      "ymax": 33.0,
+      "zmin_moving": 87.0,
+      "gap_carriage_deck": 1.5,
+      "gap_carriage_brackets": 1.0,
+      "gap_moving_servo": 2.25
+    },
+    "jaws": {
+      "open": {
+        "pad_tip_gap": 73.9,
+        "pad_root_gap": 58.7
+      },
+      "closed": {
+        "pad_tip_gap": 35.5,
+        "pad_root_gap": 46.6
+      }
+    },
+    "robot_length_down": 186.6
+  },
+  "printed_volumes_cm3": {
+    "P1_carriage": 18.88,
+    "P2_jaw_left": 5.81,
+    "P3_jaw_right": 5.81,
+    "P4_hinge_bracket_left": 1.67,
+    "P4_hinge_bracket_right": 1.67,
+    "P5_servo_cradle": 5.47,
+    "P6_backstop_paddle": 3.15,
+    "P7_spool": 1.32,
+    "P8_band_hook": 0.51
+  },
+  "printed_mass_g": {
+    "P1_carriage": 19.2,
+    "P2_jaw_left": 5.9,
+    "P3_jaw_right": 5.9,
+    "P4_hinge_bracket_left": 1.7,
+    "P4_hinge_bracket_right": 1.7,
+    "P5_servo_cradle": 5.6,
+    "P6_backstop_paddle": 3.2,
+    "P7_spool": 1.3,
+    "P8_band_hook": 0.5
+  }
+}

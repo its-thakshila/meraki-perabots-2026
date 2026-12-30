@@ -1,0 +1,123 @@
+<title>PeraBot Main Board PCB</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column spec sheet - photos first, then what to order, then what to build. */
+:root {
+  --bg: #eef2ef; --panel: #ffffff; --ink: #18221d; --mut: #5c6b63; --line: #d3ddd6;
+  --accent: #1f7a4a; --accent-soft: #dcefe3; --warn: #b4541a; --warn-soft: #fbe9dc;
+  --f-head: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121815; --panel: #1a221e; --ink: #e3ebe6; --mut: #93a39a; --line: #2b3731;
+  --accent: #5ccf8f; --accent-soft: #1d3327; --warn: #f0a070; --warn-soft: #3a2619; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121815; --panel: #1a221e; --ink: #e3ebe6; --mut: #93a39a; --line: #2b3731;
+  --accent: #5ccf8f; --accent-soft: #1d3327; --warn: #f0a070; --warn-soft: #3a2619; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px }
+.wrap { max-width: 1100px; margin: 0 auto; display: grid; gap: 28px }
+h1, h2, h3 { font-family: var(--f-head); text-wrap: balance; margin: 0 }
+h1 { font-size: clamp(28px, 4.5vw, 40px); letter-spacing: -.01em }
+h2 { font-size: 21px; margin-bottom: 10px }
+p { margin: 0; max-width: 72ch }
+.lede { color: var(--mut); margin-top: 8px }
+.specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px }
+.spec { font: 500 13px var(--f-mono); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px }
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px }
+figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden }
+figure img { display: block; width: 100%; height: auto; background: #c9cde0 }
+figure.wide { grid-column: 1 / -1 }
+figcaption { padding: 10px 14px 12px; font-size: 14px }
+figcaption b { font-family: var(--f-head) }
+figcaption span { display: block; color: var(--mut); font-size: 13px }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px }
+.tw { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums }
+th { text-align: left; font: 600 11px var(--f-head); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); padding: 6px 10px; border-bottom: 1px solid var(--line) }
+td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top }
+td.q { font: 600 14px var(--f-mono); color: var(--accent); white-space: nowrap }
+code { font: 13px var(--f-mono); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; word-break: break-all }
+ol, ul { margin: 6px 0 0; padding-left: 22px } li + li { margin-top: 4px } li { max-width: 72ch }
+.note { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 14px }
+.warn { background: var(--warn-soft); border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 14px }
+.pinmap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; max-width: 520px }
+.pinmap div { text-align: center; font: 600 13px var(--f-mono); padding: 8px 4px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line) }
+.pinmap div small { display: block; font: 500 11px var(--f-body); color: var(--mut) }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>PeraBot Main Board PCB</h1>
+    <p class="lede">Version 3 of the main board: single-sided, one connector per device, every connection routed on the bottom copper with no jumper wires.
+    The mounting holes are where the perfboard's were, so it fits the same four spacers.</p>
+    <div class="specs">
+      <span class="spec">60 × 70 mm</span><span class="spec">single-sided FR4 1.6 mm</span><span class="spec">tracks 0.3 mm · gaps 0.3 mm or more</span>
+      <span class="spec">power tracks 0.8 mm</span><span class="spec">no copper fill: tracks only</span><span class="spec">no solder mask</span><span class="spec">holes need no plating</span>
+    </div>
+  </header>
+
+  <div class="photos">
+    <figure><img src="pcb_bare_top.jpg" alt="Bare PCB, component side with white printing"><figcaption><b>As made: component side</b><span>White printing shows every connector's name and each pin. Parts go on this side.</span></figcaption></figure>
+    <figure><img src="pcb_bare_bottom.jpg" alt="Bare PCB, copper side"><figcaption><b>As made: copper side</b><span>All tracks are here; there is no copper fill, so nothing large to bridge to. You solder on this side. (Seen from below, so left and right are swapped.)</span></figcaption></figure>
+    <figure class="wide"><img src="pcb_parts_iso.jpg" alt="PCB with sockets, headers, resistors and capacitor fitted"><figcaption><b>Soldered</b><span>Sockets for the ESP32 and the TB6612, male headers for every sensor, standing resistors and the 470 µF capacitor. The ESP32 and TB6612 plug in on top; the PCF8574 lies flat under where the ESP32 goes.</span></figcaption></figure>
+    <figure><img src="pcb_parts_top.jpg" alt="Soldered PCB from above"><figcaption><b>Soldered, from above</b><span>Front of the robot is at the top.</span></figcaption></figure>
+    <figure><img src="pcb_parts_bottom.jpg" alt="Soldered PCB from below"><figcaption><b>Soldered, copper side</b><span>The leads come through here to be soldered and trimmed.</span></figcaption></figure>
+  </div>
+
+  <section>
+    <h2>Send to the PCB shop</h2>
+    <p>The file is <code>hardware/pcb/out/perabot_main_gerbers.zip</code>. It holds the bottom copper, solder mask, top printing,
+    board outline and drill files. Ask for a <b>single-sided board, 1.6 mm FR4</b>, with <b>no solder mask</b> (the board is designed for bare copper: no copper fill, and every gap is at least <b>0.3 mm</b>). Tracks are <b>0.3 mm</b> (power 0.6&ndash;0.8 mm): check the shop can make <b>0.3 mm tracks with 0.3 mm gaps</b>.
+    The holes don't need plating.</p>
+    <p class="note">To check before ordering: print <code>out/fab/component_side_1to1.pdf</code> at 100 % and lay the ESP32, the TB6612 and a header
+    strip on it. Every pin should land on a hole.</p>
+  </section>
+
+  <section>
+    <h2>Parts for one board</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Qty</th><th>Part</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td class="q">4</td><td>1 kΩ resistor, ¼ W</td><td>RE1–RE4, echo dividers (sonar side)</td></tr>
+        <tr><td class="q">10</td><td>2.2 kΩ resistor, ¼ W</td><td>RG1–RG4 echo dividers to GND, RL1–RL6 line sensors</td></tr>
+        <tr><td class="q">1</td><td>10 kΩ resistor</td><td>RV1, battery sense</td></tr>
+        <tr><td class="q">1</td><td>3.3 kΩ resistor</td><td>RV2, battery sense</td></tr>
+        <tr><td class="q">1</td><td>470 µF 16 V electrolytic, 8 mm</td><td>C1, motor supply</td></tr>
+        <tr><td class="q">2</td><td>female header strip 1×15</td><td>ESP32 sockets</td></tr>
+        <tr><td class="q">2</td><td>female header strip 1×8</td><td>TB6612 sockets</td></tr>
+        <tr><td class="q">59</td><td>male header pins (2 × 40-pin strips)</td><td>every sensor connector (not the PCF I2C column)</td></tr>
+        <tr><td class="q">1 + 1</td><td>new TB6612 module, new PCF8574 module</td><td>the old ones are soldered to the perfboard</td></tr>
+        <tr><td class="q">4</td><td>wires ~7 cm with a female Dupont end</td><td>PCF8574 I²C pins, other end soldered into the PCF I2C holes</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">All resistors stand up and use two holes 2.54 mm apart, so any normal ¼ W resistor fits. The PCF8574 is soldered straight in
+    (no socket): it has to lie flat to fit under the ESP32.</p>
+  </section>
+
+  <section>
+    <h2>PCF8574 I²C pins: 4 short wires</h2>
+    <p>Each wire keeps a female Dupont end that plugs onto the module's bent pin; the other end is stripped and soldered straight into its hole
+    of the <b>PCF I2C</b> column at the front left (no header pins there). Cut them to about 7&nbsp;cm, checking with the module in place.
+    The two ends are in a different order, so match the <b>names</b>, not the positions.</p>
+    <div class="pinmap">
+      <div>SCL<small>module</small></div><div>SDA<small>module</small></div><div>GND<small>module</small></div><div>VCC<small>module, square pad</small></div>
+      <div>SCL<small>PCB, 4th from front</small></div><div>SDA<small>PCB, 3rd</small></div><div>GND<small>PCB, front edge</small></div><div>3V3<small>PCB, 2nd</small></div>
+    </div>
+    <p class="warn">Set the module's three address switches to 0 (address 0x20) before soldering it in; they end up under the ESP32.</p>
+  </section>
+
+  <section>
+    <h2>What changed from the perfboard</h2>
+    <ul>
+      <li>Each device has its own connector with its name printed beside it: ToF L, ToF R, COLOUR, IMU, ENC L, ENC R, SF / SR / SL / SRt, LINE, BUTTONS, SERVO, BACK.</li>
+      <li>Some ESP32 pins changed. The firmware (<code>firmware/src/pins.h</code>), the simulator netlist and the wiring page are already updated to match.</li>
+      <li>PCF8574: P0 is the right ToF's XSHUT, P1 the red LED, P2–P7 the line sensors.</li>
+      <li>The TB6612 logic supply is 5 V; its inputs still accept the ESP32's 3.3 V signals.</li>
+      <li>The board is 10 mm longer at the front. The 3-D check finds no collisions; the side sonar boards sit 0.4 mm from its edge.</li>
+    </ul>
+  </section>
+</div>

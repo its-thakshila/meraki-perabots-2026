@@ -1,0 +1,333 @@
+<title>PeraBot Gripper Assembly Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: workshop bench sheet. Steps scroll on the left, the 3-D model stays pinned on the right and follows them. */
+:root {
+  --bg: #eef1f4; --panel: #ffffff; --ink: #17212b; --mut: #5b6976; --line: #d5dce3;
+  --accent: #e8650f; --accent-soft: #fde8d8; --later: #4f6b8a; --later-soft: #e2eaf3;
+  --acr: #a9d2f3; --acr-edge: #5a9bd0; --metal: #9aa3ab; --metal2: #6d767e; --metal3: #b9c0c6;
+  --brass: #c9a24a; --bore: #5d4a1f; --pcb: #2f6f4f; --plast: #e6e3dc; --plast-edge: #9c978c;
+  --f-head: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171c; --panel: #1a2128; --ink: #e4e9ee; --mut: #93a1ae; --line: #2c3640;
+  --accent: #ff8a3d; --accent-soft: #3a2616; --later: #8fb0d4; --later-soft: #1e2a37;
+  --acr: #3d6f99; --acr-edge: #7fb6e3; --metal: #87909a; --metal2: #b4bcc4; --metal3: #6c757e;
+  --brass: #b8913c; --bore: #2a2008; --pcb: #3f8f67; --plast: #4a4740; --plast-edge: #8d887d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12171c; --panel: #1a2128; --ink: #e4e9ee; --mut: #93a1ae; --line: #2c3640;
+  --accent: #ff8a3d; --accent-soft: #3a2616; --later: #8fb0d4; --later-soft: #1e2a37;
+  --acr: #3d6f99; --acr-edge: #7fb6e3; --metal: #87909a; --metal2: #b4bcc4; --metal3: #6c757e;
+  --brass: #b8913c; --bore: #2a2008; --pcb: #3f8f67; --plast: #4a4740; --plast-edge: #8d887d; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 60px }
+h1, h2, h3 { font-family: var(--f-head); text-wrap: balance; margin: 0 }
+a { color: var(--accent) }
+code { font-family: var(--f-mono); font-size: .88em }
+.wrap { max-width: 1320px; margin: 0 auto }
+header.top { display: grid; gap: 14px; margin-bottom: 22px }
+header.top h1 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -.01em }
+header.top p { margin: 0; max-width: 72ch; color: var(--mut) }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--mut) }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 600 11px/1 var(--f-head); letter-spacing: .06em; text-transform: uppercase;
+  padding: 5px 8px; border-radius: 4px }
+.chip.now { background: var(--accent-soft); color: var(--accent) }
+.chip.later { background: var(--later-soft); color: var(--later) }
+details.bom { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; max-width: 760px }
+details.bom summary { cursor: pointer; font: 600 15px var(--f-head) }
+.bomgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 20px; margin-top: 10px;
+  font-family: var(--f-mono); font-size: 13px; font-variant-numeric: tabular-nums }
+.bomgrid div { display: flex; gap: 8px; border-bottom: 1px dotted var(--line); padding: 2px 0 }
+.bomgrid b { min-width: 2.2em; text-align: right; color: var(--accent) }
+.bom p { font-size: 13px; color: var(--mut); margin: 10px 0 0 }
+
+.main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: start }
+.steps { display: grid; gap: 14px; min-width: 0 }
+.phase-h { font: 600 13px var(--f-head); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); margin: 12px 0 -2px;
+  display: flex; align-items: center; gap: 10px }
+.phase-h::after { content: ""; flex: 1; height: 1px; background: var(--line) }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; cursor: pointer;
+  transition: border-color .15s, box-shadow .15s; min-width: 0 }
+.step.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) }
+.step.later.active { border-color: var(--later); box-shadow: 0 0 0 1px var(--later) }
+.step.done { opacity: .62 }
+.step-h { display: flex; align-items: center; gap: 12px }
+.num { font: 700 15px var(--f-mono); color: var(--accent); min-width: 2.2em; height: 2.2em; display: grid; place-items: center;
+  border: 1.5px solid currentColor; border-radius: 50% }
+.step.later .num { color: var(--later) }
+.step-h h2 { font-size: 18px; flex: 1; min-width: 0 }
+.done-box { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mut); cursor: pointer; user-select: none }
+.done-box input { width: 18px; height: 18px; accent-color: var(--accent) }
+.need { margin: 12px 0 4px; padding: 10px 12px; background: var(--bg); border-radius: 6px; font-family: var(--f-mono); font-size: 12.8px }
+.need b { font: 600 11px var(--f-head); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); display: block; margin-bottom: 4px }
+.need ul { margin: 0; padding-left: 18px }
+.wires { margin: 10px 0 4px; padding: 10px 12px; border: 1.5px dashed var(--accent); border-radius: 6px; background: var(--accent-soft) }
+.wires > b { font: 600 11px var(--f-head); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 2px }
+.wires p { margin: 0; max-width: 68ch; font-size: 14.5px }
+.cuts { overflow-x: auto; margin-top: 10px }
+.cuts table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; min-width: 100% }
+.cuts th { text-align: left; font: 600 11px var(--f-head); letter-spacing: .06em; text-transform: uppercase; color: var(--mut);
+  padding: 4px 8px; border-bottom: 1px solid var(--line) }
+.cuts td { padding: 4px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--panel) }
+.cuts td.pin { font-family: var(--f-mono) }
+.cuts td.cm { font: 600 13px var(--f-mono); color: var(--accent); text-align: right }
+.wdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line) }
+.conn { display: grid; gap: 12px; margin-top: 10px }
+.bmap { display: block; max-width: 100%; height: auto; background: var(--bg); border-radius: 8px }
+.bmap .bd { fill: var(--pcb); fill-opacity: .18; stroke: var(--pcb); stroke-width: 1 }
+.bmap .hl { fill: var(--mut); fill-opacity: .5 }
+.bmap .pn { fill: var(--metal); stroke: var(--metal2); stroke-width: .5 }
+.bmap .ax { font: 9px var(--f-mono); fill: var(--mut) }
+.bmap .hole { fill: var(--bg); stroke: var(--mut); stroke-width: .8 }
+.bmap .mod { fill: none; stroke: var(--mut); stroke-dasharray: 4 3; stroke-width: .8 }
+.bmap .modt { font: 600 11px var(--f-head); fill: var(--mut) }
+.bmap .pad { fill: var(--brass); stroke: var(--bore); stroke-width: .5 }
+.bmap .cl { font: 600 7px var(--f-mono); fill: var(--ink) }
+.bmap .nm { font: 700 8.5px var(--f-mono); fill: #fff }
+.warn { border-left: 3px solid #d32f2f; padding: 6px 0 6px 12px; background: var(--accent-soft) }
+.body p, .body li { max-width: 68ch }
+.body ol, .body ul { padding-left: 22px }
+.body li + li { margin-top: 4px }
+.tip { border-left: 3px solid var(--acr-edge); padding: 4px 0 4px 12px; color: var(--mut); font-size: 14px }
+.stacks { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; overflow-x: auto }
+figure.stack { margin: 0; background: var(--bg); border-radius: 8px; padding: 10px 10px 8px; flex: 0 0 auto; max-width: 100% }
+figure.stack svg { display: block; max-width: 100%; height: auto }
+figure.stack figcaption { font-size: 12.5px; color: var(--mut); max-width: 330px; margin-top: 4px }
+figure.stack figcaption b { color: var(--ink); font-weight: 600 }
+svg text { font: 11.5px var(--f-body); fill: var(--ink) }
+svg .dimt { font: 500 11px var(--f-mono); fill: var(--accent) }
+svg .acr { fill: var(--acr); stroke: var(--acr-edge); stroke-width: 1 }
+svg .metal { fill: var(--metal); stroke: var(--metal2); stroke-width: .8 }
+svg .metal2 { fill: var(--metal2); stroke: var(--metal2); stroke-width: .8 }
+svg .metal3 { fill: var(--metal3); stroke: var(--metal2); stroke-width: .8 }
+svg .brass { fill: var(--brass); stroke: var(--bore); stroke-width: .6 }
+svg .bore { fill: var(--bore) }
+svg .pcb { fill: var(--pcb) }
+svg .plast { fill: var(--plast); stroke: var(--plast-edge); stroke-width: .8 }
+svg .shank { fill: var(--metal); stroke: var(--metal2); stroke-width: .8; fill-opacity: .92 }
+svg .lead { stroke: var(--mut); stroke-width: .6; stroke-dasharray: 2 2 }
+svg .dim { fill: none; stroke: var(--accent); stroke-width: 1.2 }
+
+.viewer { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); height: calc(100vh - 24px - env(safe-area-inset-top, 0px));
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0 }
+.vbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line) }
+.vtitle { flex: 1 1 200px; min-width: 0; font: 600 15px var(--f-head) }
+.vtitle small { display: block; font: 400 12px var(--f-body); color: var(--mut) }
+.vbar button { font: 500 13px var(--f-body); padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg);
+  color: var(--ink); cursor: pointer }
+.vbar button:hover { border-color: var(--accent) }
+.vbar button:focus-visible, .step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+#stage { flex: 1; position: relative; min-height: 0 }
+#stage canvas { display: block; width: 100%; height: 100% }
+#tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); padding: 3px 8px; border-radius: 4px; font-size: 12px }
+.vfoot { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 8px 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--mut) }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 5px }
+#loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mut) }
+
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 30px }
+.figs figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px }
+.figs figcaption { color: #333; font-size: 13px; padding: 6px 4px 0 }
+.figs img { display: block; width: 100% }
+
+@media (max-width: 900px) {
+  .main { grid-template-columns: minmax(0, 1fr) }
+  .viewer { order: -1; height: 46vh; z-index: 5; top: env(safe-area-inset-top, 0px) }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+}
+@media (prefers-reduced-motion: reduce) { .step { transition: none } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>PeraBot Gripper Assembly Guide (Rev D)</h1>
+    <p>Build of the tendon gripper, in order. Steps marked <span class="chip now">now</span> are done on the bench; steps marked <span class="chip later">later</span> are done on the robot. Screws are the ones you have: nothing extra to buy.</p>
+    <div class="legend">
+      <span>2.5 mm holes: the M3 screw cuts its own thread - never drill them bigger, stop when snug.</span>
+      <span>Bolt length = thread length under the head.</span>
+      <span>Moving joints: snug, then back off 1/8 turn.</span>
+    </div>
+    <details class="bom" id="bom"><summary>Everything you need for the gripper</summary><div class="bomgrid" id="bomgrid"></div>
+      <p>Screws from your stock (2026-12-09) and the other parts of the gripper.</p></details>
+  </header>
+
+  <div class="main">
+    <div class="steps" id="steps"></div>
+    <aside class="viewer" aria-label="3-D model of the current step">
+      <div class="vbar">
+        <div class="vtitle" id="vtitle">Loading…<small></small></div>
+        <button id="prev" aria-label="Previous step">&larr; Prev</button>
+        <button id="next" aria-label="Next step">Next &rarr;</button>
+        <button id="reset">Reset view</button>
+      </div>
+      <div id="stage"><div id="loading">Loading the 3-D model…</div><div id="tip" hidden></div></div>
+      <div class="vfoot">
+        <span><span class="sw" style="background:var(--accent)"></span>new in this step</span>
+        <span>drag = turn · scroll = zoom · right-drag = move · hover = part name</span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="figs">
+    <figure id="fig-bottom"><img src="D01_general_arrangement_side.png" alt="Gripper side view"><figcaption>Side view: claw down (black) and folded (grey dashed).</figcaption></figure>
+    <figure id="fig-top"><img src="IR_shelf_sketch.png" alt="IR sensor shelf"><figcaption>IR sensor under its shelf: LEDs down, pins to the right.</figcaption></figure>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const EMBED = /*__DATA__*/null;
+const KEY = "perabot-gripper-v1";
+let doneSet = new Set();
+try { doneSet = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) {}
+const saveDone = () => { try { localStorage.setItem(KEY, JSON.stringify([...doneSet])); } catch (e) {} };
+
+(EMBED ? Promise.resolve(EMBED) : fetch("guide_data.json").then(r => r.json())).then(start).catch(err => {
+  document.getElementById("loading").textContent = "Could not load the 3-D model: " + err;
+});
+
+function start(D) {
+  // ---------------------------------------------------------------- whole-robot list
+  const bg = document.getElementById("bomgrid");
+  for (const [k, n] of D.total) bg.insertAdjacentHTML("beforeend", `<div><b>${n}</b><span>${k}</span></div>`);
+
+  // ---------------------------------------------------------------- step cards
+  const host = document.getElementById("steps");
+  let lastPhase = null;
+  D.steps.forEach((s, i) => {
+    if (s.phase !== lastPhase) {
+      host.insertAdjacentHTML("beforeend", `<div class="phase-h">${s.phase === "now" ? "On the bench" : "On the robot"}</div>`);
+      lastPhase = s.phase;
+    }
+    const need = s.need.length ? `<div class="need"><b>You need</b><ul>${s.need.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "";
+    host.insertAdjacentHTML("beforeend", `<section class="step ${s.phase}" id="step-${s.id}" data-i="${i}" tabindex="0">
+      <div class="step-h"><span class="num">${i + 1}</span><h2>${s.title}</h2>
+      <label class="done-box"><input type="checkbox" id="done-${s.id}"> done</label></div>${need}${s.wires ? `<div class="wires"><b>Wires first</b><p>${s.wires.replace(/<div class="cuts">[\s\S]*$/, "")}</p>${(s.wires.match(/<div class="cuts">[\s\S]*$/) || [""])[0]}</div>` : ""}<div class="body">${s.html}</div></section>`);
+  });
+  document.querySelectorAll(".step").forEach(el => {
+    const s = D.steps[+el.dataset.i], cb = el.querySelector("input");
+    cb.checked = doneSet.has(s.id); el.classList.toggle("done", cb.checked);
+    cb.addEventListener("change", () => { cb.checked ? doneSet.add(s.id) : doneSet.delete(s.id); el.classList.toggle("done", cb.checked); saveDone(); });
+    cb.parentElement.addEventListener("click", e => e.stopPropagation());
+    el.addEventListener("click", e => { if (e.target.closest("a")) return; setStep(+el.dataset.i, true); });
+    el.addEventListener("keydown", e => { if (e.key === "Enter") setStep(+el.dataset.i, true); });
+  });
+
+  // ---------------------------------------------------------------- 3-D
+  const stage = document.getElementById("stage");
+  document.getElementById("loading").remove();
+  const css = getComputedStyle(document.documentElement);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(32, 1, 1, 5000);
+  const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  ren.setPixelRatio(Math.min(2, devicePixelRatio));
+  stage.prepend(ren.domElement);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x666666, 0.9));
+  const l1 = new THREE.DirectionalLight(0xffffff, 0.6); l1.position.set(200, 300, -150); scene.add(l1);
+  const l2 = new THREE.DirectionalLight(0xffffff, 0.35); l2.position.set(-150, -200, 150); scene.add(l2);
+  const ctl = new THREE.OrbitControls(cam, ren.domElement);
+  ctl.enableDamping = true;
+  const grid = new THREE.GridHelper(300, 15, 0x888888, 0xbbbbbb); grid.material.transparent = true; grid.material.opacity = .35; scene.add(grid);
+  const accent = () => new THREE.Color(css.getPropertyValue("--accent").trim() || "#e8650f");
+  const meshes = [];
+  for (const p of D.parts) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(p.v, 3)); g.setIndex(p.i); g.computeVertexNormals();
+    const base = new THREE.Color(p.c);
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: base, roughness: .55, metalness: .05, side: THREE.DoubleSide,
+      transparent: p.o < 1, opacity: p.o, depthWrite: p.o >= 1 }));
+    m.rotation.x = -Math.PI / 2;               // robot (x fwd, y left, z up) -> three (x, z, -y)
+    m.userData = { n: p.n, s: p.s, base, o: p.o };
+    scene.add(m); meshes.push(m);
+  }
+  // wires of the connection steps (route in robot mm)
+  const wireGroup = new THREE.Group(); wireGroup.rotation.x = -Math.PI / 2; scene.add(wireGroup);
+  const wires = [];
+  for (const w of (D.wires || [])) {
+    const path = new THREE.CurvePath();
+    for (let j = 0; j + 5 < w.p.length; j += 3)
+      path.add(new THREE.LineCurve3(new THREE.Vector3(w.p[j], w.p[j + 1], w.p[j + 2]), new THREE.Vector3(w.p[j + 3], w.p[j + 4], w.p[j + 5])));
+    const segs = Math.max(8, path.curves.length * 6);
+    const m = new THREE.Mesh(new THREE.TubeGeometry(path, segs, 0.6, 6, false),
+      new THREE.MeshStandardMaterial({ color: w.c, roughness: .5, transparent: true }));
+    const L = w.p.length;
+    const end = new THREE.Mesh(new THREE.SphereGeometry(1.6, 12, 8), new THREE.MeshStandardMaterial({ color: w.c }));
+    end.position.set(w.p[L - 3], w.p[L - 2], w.p[L - 1]);
+    m.userData = { n: w.n, s: w.s }; end.userData = { n: w.n, s: w.s };
+    wireGroup.add(m); wireGroup.add(end); wires.push(m, end);
+  }
+  const VIEWS = { iso: [230, 190, -200], under: [200, -110, -190], top: [-2, 430, 0], front: [330, 70, 0.1] };
+  let cur = 0, anim = null;
+  function camTo(view, ty) {
+    const p = VIEWS[view] || VIEWS.iso;
+    anim = { t0: performance.now(), p0: cam.position.clone(), q0: ctl.target.clone(),
+      p1: new THREE.Vector3(p[0], p[1] + ty * .4, p[2]), q1: new THREE.Vector3(0, ty, 0) };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) anim.t0 -= 1e4;
+    grid.visible = view !== "under";
+  }
+  function setStep(i, scroll) {
+    cur = Math.max(0, Math.min(D.steps.length - 1, i));
+    const s = D.steps[cur], ac = accent();
+    for (const m of meshes) {
+      const u = m.userData;
+      m.visible = u.s <= cur;
+      if (u.s === cur && s.id !== "close") { m.material.color.copy(ac); m.material.opacity = 1; m.material.transparent = false; m.material.depthWrite = true; }
+      else { m.material.color.copy(u.base); m.material.opacity = u.o; m.material.transparent = u.o < 1; m.material.depthWrite = u.o >= 1; }
+      m.material.needsUpdate = true;
+    }
+    for (const w of wires) { w.visible = w.userData.s <= cur; w.material.opacity = w.userData.s === cur ? 1 : .35; w.material.transparent = w.userData.s !== cur; }
+    if (D.steps[cur].id.startsWith("c_")) for (const m of meshes) if (m.userData.o >= 1 && !/main board|ESP32|spacer|header|pin|PCF|TB6612/i.test(m.userData.n)) { m.material.transparent = true; m.material.opacity = .45; m.material.depthWrite = false; }
+    document.querySelectorAll(".step").forEach(el => el.classList.toggle("active", +el.dataset.i === cur));
+    document.getElementById("vtitle").innerHTML = `Step ${cur + 1} of ${D.steps.length} · ${s.title}<small>${s.phase === "now" ? "on the bench" : "on the robot"}</small>`;
+    camTo(s.view, s.target);
+    if (scroll) {
+      const el = document.getElementById("step-" + s.id);
+      const r = el.getBoundingClientRect();
+      if (r.top < 0 || r.top > innerHeight * .6) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  window.setStep = setStep;
+  document.getElementById("prev").onclick = () => setStep(cur - 1, true);
+  document.getElementById("next").onclick = () => setStep(cur + 1, true);
+  document.getElementById("reset").onclick = () => camTo(D.steps[cur].view, D.steps[cur].target);
+  // follow the reader while scrolling
+  let lock = 0;
+  addEventListener("scroll", () => {
+    if (performance.now() < lock) return;
+    const narrow = innerWidth <= 900, line = narrow ? innerHeight * .62 : innerHeight * .35;
+    let best = cur;
+    document.querySelectorAll(".step").forEach(el => { if (el.getBoundingClientRect().top < line) best = +el.dataset.i; });
+    if (best !== cur) setStep(best, false);
+  }, { passive: true });
+  const origSet = setStep;
+  // resize
+  function fit() { const w = stage.clientWidth, h = stage.clientHeight; ren.setSize(w, h, false); cam.aspect = w / Math.max(1, h); cam.updateProjectionMatrix(); }
+  new ResizeObserver(fit).observe(stage); fit();
+  // hover names
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), tip = document.getElementById("tip");
+  ren.domElement.addEventListener("pointermove", e => {
+    const b = ren.domElement.getBoundingClientRect();
+    mouse.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(mouse, cam);
+    const hit = ray.intersectObjects(meshes.filter(m => m.visible).concat(wires.filter(w => w.visible)), false)[0];
+    if (hit) { tip.hidden = false; tip.textContent = hit.object.userData.n.replace(/ \(3 mm acrylic\)/, ""); tip.style.left = (e.clientX - b.left + 12) + "px"; tip.style.top = (e.clientY - b.top + 12) + "px"; }
+    else tip.hidden = true;
+  });
+  ren.domElement.addEventListener("pointerleave", () => tip.hidden = true);
+  (function loop(now) {
+    requestAnimationFrame(loop);
+    if (anim) {
+      const k = Math.min(1, (performance.now() - anim.t0) / 600), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      cam.position.lerpVectors(anim.p0, anim.p1, e); ctl.target.lerpVectors(anim.q0, anim.q1, e);
+      if (k >= 1) anim = null;
+    }
+    ctl.update(); ren.render(scene, cam);
+  })();
+  cam.position.set(...VIEWS.iso); setStep(0, false);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => setStep(cur, false));
+}
+</script>

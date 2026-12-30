@@ -1,0 +1,3 @@
+Collision check (overlap volume, part A x part B, gripper pose)
+    168.4 mm3   ESP32-CAM (reserved space)  x  gripper ir_module (stow)   [stow]
+    165.3 mm3   ESP32-CAM (reserved space)  x  gripper carriage (stow)   [stow]

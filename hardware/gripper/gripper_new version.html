@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeraBot Gripper v3 – One Servo, Push Rod and Geared Jaws</title>
+<style>
+:root {
+  --bg: #eef1f4; --panel: #ffffff; --ink: #17212b; --mut: #5b6976; --line: #d5dce3;
+  --accent: #e8650f; --accent-soft: #fde8d8; --blue: #4f6b8a; --blue-soft: #e2eaf3;
+  --green: #2f8a57; --green-soft: #dcefe3; --plast: #e6e3dc; --plast-edge: #8c877c;
+  --metal: #b9c0c6; --metal-edge: #6d767e; --servo: #3d4a57;
+  --f-head: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #12171c; --panel: #1a2128; --ink: #e4e9ee; --mut: #93a1ae; --line: #2c3640;
+  --accent: #ff8a3d; --accent-soft: #3a2616; --blue: #8fb0d4; --blue-soft: #1e2a37;
+  --green: #5cc48a; --green-soft: #183325; --plast: #4a4740; --plast-edge: #a39e92;
+  --metal: #6c757e; --metal-edge: #b4bcc4; --servo: #8a98a6; color-scheme: dark } }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body); padding: 24px 16px 80px }
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 20px }
+h1, h2, h3 { font-family: var(--f-head); margin: 0; text-wrap: balance }
+h1 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -.01em }
+h2 { font-size: 21px; margin-bottom: 10px }
+h3 { font-size: 16px; margin: 16px 0 6px }
+p, li { max-width: 74ch }
+code { font-family: var(--f-mono); font-size: .88em }
+.lede { color: var(--mut); margin: 8px 0 0 }
+.chip { display: inline-block; font: 600 11px/1 var(--f-head); letter-spacing: .06em; text-transform: uppercase;
+  padding: 5px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); margin-right: 6px }
+.chip.b { background: var(--blue-soft); color: var(--blue) }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; min-width: 0 }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px }
+.tile { background: var(--bg); border-radius: 8px; padding: 12px 14px }
+.tile b { display: block; font: 700 24px var(--f-head); font-variant-numeric: tabular-nums }
+.tile span { font-size: 13px; color: var(--mut) }
+.tile small { display: block; font-size: 12px; color: var(--mut); margin-top: 2px }
+.figgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px }
+figure { margin: 0; min-width: 0 }
+figure svg { width: 100%; height: auto; display: block; background: var(--bg); border-radius: 8px }
+figcaption { font-size: 13px; color: var(--mut); margin-top: 6px }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums }
+th { text-align: left; font: 600 11px var(--f-head); letter-spacing: .06em; text-transform: uppercase; color: var(--mut);
+  padding: 6px 10px; border-bottom: 1px solid var(--line) }
+td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top }
+td.n { text-align: right; font-family: var(--f-mono); white-space: nowrap }
+.tbl { overflow-x: auto }
+.note { border-left: 3px solid var(--blue); padding: 4px 0 4px 12px; color: var(--mut); font-size: 14px; margin: 12px 0 0 }
+.warn { border-left-color: var(--accent) }
+pre { background: var(--bg); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font: 12.8px/1.5 var(--f-mono); margin: 10px 0 0 }
+ol li + li, ul li + li { margin-top: 4px }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 28px }
+.good { color: var(--green); font-weight: 600 }
+.steps3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px }
+.steps3 .tile b { font-size: 16px }
+svg text { font: 12px var(--f-body); fill: var(--ink) }
+svg .t-mut { fill: var(--mut); font-size: 11px }
+svg .t-acc { fill: var(--accent); font: 600 11px var(--f-mono) }
+svg .ln { stroke: var(--mut); stroke-width: .8; fill: none }
+.sw3 { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px }
+/* 3-D viewer */
+.sim { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; margin-top: 12px }
+@media (max-width: 860px) { .sim { grid-template-columns: minmax(0, 1fr) } }
+#stage3d { position: relative; height: 520px; border-radius: 8px; overflow: hidden; background: var(--bg); min-width: 0 }
+#stage3d canvas { display: block; width: 100%; height: 100% }
+#load3d { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mut); padding: 20px; text-align: center }
+#lbls { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
+.lbl { position: absolute; transform: translate(-50%, -130%); font: 600 11.5px var(--f-head); white-space: nowrap;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px }
+.lbl i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px }
+.ro { display: grid; gap: 6px; font-size: 13.5px; align-content: start }
+.ro div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dotted var(--line); padding: 3px 0 }
+.ro span { color: var(--mut) }
+.ro b { font: 600 13px var(--f-mono); font-variant-numeric: tabular-nums; text-align: right }
+.ro .phase { display: block; font: 600 16px var(--f-head); color: var(--accent); border: 0; padding: 0 0 4px }
+.ro .noteline { display: block; font-size: 12.5px; color: var(--mut); border: 0 }
+.ctl3d { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 12px; font-size: 13.5px }
+.ctl3d button, .ctl3d select { font: 500 13px var(--f-body); padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); cursor: pointer }
+.ctl3d button:hover { border-color: var(--accent) }
+.ctl3d button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent) }
+.ctl3d input[type=range] { accent-color: var(--accent) }
+#tl3d { flex: 1 1 220px }
+.man3d { display: grid; grid-template-columns: auto minmax(0, 1fr) 4.5em; gap: 6px 10px; align-items: center; margin-top: 10px; font-size: 13.5px; max-width: 640px }
+.man3d b { font: 600 13px var(--f-mono); text-align: right }
+.formula { font: 13.5px var(--f-mono); background: var(--bg); border-radius: 8px; padding: 10px 14px; margin-top: 10px; overflow-x: auto; white-space: pre }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="chip">Concept</span><span class="chip b">Rev A · 2026-12-08</span>
+  <h1 style="margin-top:10px">PeraBot Gripper v3: one servo, push rod, geared jaws</h1>
+  <p class="lede">For a robot that can only spare <b>one servo and two GPIO pins</b>. Like v1, a single MG90S on the hinge first
+  closes the jaws, then lifts the arm. v3 does it with rigid parts instead of a tendon: the servo horn drives a short push rod,
+  the rod turns jaw A's gear, and jaw A's gear turns jaw B's. Once the jaws are blocked by the piece, the locked gear train makes
+  the same servo motion lift the whole arm. The harder the load pulls down, the harder the jaws squeeze.</p>
+  <p class="note warn">This is a first-pass concept. It uses the same hinge position (x 65, z 90) and piece position as v1,
+  but it still has to be modelled and collision-checked in CAD (<code>gripper_model.py</code>) before printing.
+  The servo angles are starting values to calibrate on the robot.</p>
+  <div class="tiles">
+    <div class="tile"><b>1 servo</b><span>2 GPIO pins in total</span><small>servo signal + IR sensor, same as v1</small></div>
+    <div class="tile"><b>1.16 N</b><span>grip per jaw while carrying</span><small>grows with the piece's weight</small></div>
+    <div class="tile"><b>×2.8</b><span>grip safety factor, 50 g piece</span><small>v1: ×2.2</small></div>
+    <div class="tile"><b>×13</b><span>margin that the jaws move before the arm</span><small>v1: ×6.4</small></div>
+    <div class="tile"><b>185 mm</b><span>stowed height</span><small>rule cube: 200 mm</small></div>
+  </div>
+</header>
+
+<section>
+  <h2>How one servo does two jobs</h2>
+  <div class="steps3">
+    <div class="tile"><span>1 · Arm resting on its stop</span><b>Servo moves the jaws</b>
+      <small>The arm's weight plus a light bias spring keep it on its down stop. The servo horn pushes the rod, and the jaws close (or open, the other way).</small></div>
+    <div class="tile"><span>2 · Jaws blocked by the piece</span><b>Servo lifts the arm</b>
+      <small>Both jaws are touching the piece, so the gears can't turn any further. The rod can't move relative to the arm, so the servo turns the whole arm up instead.</small></div>
+    <div class="tile"><span>3 · Load pulls down</span><b>Grip tightens itself</b>
+      <small>Everything the servo lifts (arm, piece, bias spring) passes through the rod and gears to the jaws, at 2× leverage. A heavier piece means a harder squeeze.</small></div>
+    <div class="tile"><span>4 · Piece lands</span><b>Jaws open</b>
+      <small>Lowering is the same in reverse. When the piece touches the floor, the load comes off the jaws, and turning further opens them.</small></div>
+  </div>
+  <p class="note">v1 works on the same principle, but its tendon stretches, its knots settle, and its jaws are held open by
+  O-ring springs the tendon has to overcome. In v3 the rod is rigid and pushes the jaws open as well as closed, so there is no
+  jaw spring at all. The only spring left is a light bias that pulls the arm down. It sets how firmly the arm stays on its stop
+  while the jaws move.</p>
+</section>
+
+<section>
+  <h2>General arrangement</h2>
+  <div class="figgrid">
+    <figure>
+      <svg viewBox="0 0 640 640" role="img" aria-label="Side view of the v3 gripper in the down pose with the stow pose ghosted">
+        <defs>
+          <g id="armSide">
+            <rect x="-9" y="3" width="55" height="4" style="fill:var(--plast);stroke:var(--plast-edge);stroke-width:1.2;vector-effect:non-scaling-stroke"/>
+            <circle cx="0" cy="0" r="9" style="fill:var(--plast);stroke:var(--plast-edge);stroke-width:1.2;vector-effect:non-scaling-stroke"/>
+            <circle cx="0" cy="0" r="6" style="fill:var(--metal);stroke:var(--metal-edge);stroke-width:1;vector-effect:non-scaling-stroke"/>
+            <rect x="20" y="-3" width="24" height="6" style="fill:#4f8fd0;stroke:#2f6fb0;stroke-width:1.2;vector-effect:non-scaling-stroke"/>
+            <rect x="44" y="-6" width="52" height="12" style="fill:var(--plast);stroke:var(--plast-edge);stroke-width:1.2;vector-effect:non-scaling-stroke"/>
+            <rect x="38" y="-12" width="8" height="5" style="fill:#2f6f4f;stroke:#1d4a34;stroke-width:1;vector-effect:non-scaling-stroke"/>
+            <line x1="0" y1="-8" x2="31" y2="-4.5" style="stroke:#e8650f;stroke-width:2.4;vector-effect:non-scaling-stroke"/>
+            <circle cx="0" cy="-8" r="1.6" style="fill:#e8650f"/>
+            <circle cx="31" cy="-4.5" r="1.6" style="fill:#e8650f"/>
+          </g>
+        </defs>
+        <g transform="translate(210 615) scale(3 -3)">
+          <rect x="-65" y="0" width="200" height="200" style="fill:none;stroke:#d24b4b;stroke-width:1;stroke-dasharray:3 2;vector-effect:non-scaling-stroke"/>
+          <line x1="-68" y1="0" x2="140" y2="0" style="stroke:var(--ink);stroke-width:1.4;vector-effect:non-scaling-stroke"/>
+          <rect x="-65" y="10" width="130" height="67" style="fill:var(--blue-soft);stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke"/>
+          <rect x="-65" y="77" width="130" height="3" style="fill:var(--plast);stroke:var(--plast-edge);stroke-width:1;vector-effect:non-scaling-stroke"/>
+          <rect x="40" y="80" width="22" height="20" style="fill:var(--plast);stroke:var(--plast-edge);stroke-width:1.2;vector-effect:non-scaling-stroke"/>
+          <rect x="48" y="84" width="23" height="12" rx="1" style="fill:var(--servo);fill-opacity:.85"/>
+          <!-- bias spring + hook post -->
+          <rect x="-37" y="80" width="4" height="9" style="fill:var(--plast);stroke:var(--plast-edge);stroke-width:1;vector-effect:non-scaling-stroke"/>
+          <polyline points="-35,84 -31,86.5 -27,81.5 -23,86.5 -19,81.5 -15,86.5 -11,81.5 -7,86.5 -3,81.5 1,86.5 5,84 65,84"
+            style="fill:none;stroke:#d24b4b;stroke-width:1.3;vector-effect:non-scaling-stroke"/>
+          <rect x="85" y="0" width="50" height="50" style="fill:var(--green-soft);stroke:var(--green);stroke-width:1.4;vector-effect:non-scaling-stroke"/>
+          <g transform="translate(65 90) rotate(80)" opacity=".38"><use href="#armSide"/></g>
+          <g transform="translate(65 90) rotate(-55)"><use href="#armSide"/></g>
+        </g>
+        <text x="20" y="34" style="fill:#d24b4b">200 mm rule cube</text>
+        <text x="455" y="60">STOW (Sections 1–2)</text>
+        <text x="455" y="75" class="t-mut">80° up · tip at 185 mm</text>
+        <line class="ln" x1="452" y1="66" x2="420" y2="70"/>
+        <text x="160" y="292">Lift servo MG90S (the only servo)</text>
+        <text x="160" y="306" class="t-mut">horn on the hinge axis, z = 90</text>
+        <line class="ln" x1="300" y1="310" x2="382" y2="340"/>
+        <text x="40" y="330">Bias spring</text>
+        <text x="40" y="344" class="t-mut">pulls the arm down (~20 N·mm)</text>
+        <line class="ln" x1="110" y1="348" x2="150" y2="362"/>
+        <text x="480" y="420">Push rod + ball links</text>
+        <text x="480" y="434" class="t-mut">horn crank → gear A lever</text>
+        <line class="ln" x1="478" y1="424" x2="440" y2="415"/>
+        <text x="250" y="470">IR sensor (FC-51)</text>
+        <text x="250" y="484" class="t-mut">sees the seated piece ≤ 10 mm</text>
+        <line class="ln" x1="368" y1="472" x2="452" y2="465"/>
+        <text x="462" y="596">50 mm piece</text>
+        <text x="462" y="610" class="t-mut">centre x = 110</text>
+        <text x="20" y="392" class="t-mut">top deck z = 80</text>
+        <text x="20" y="632" class="t-mut">Down pose solid · stow pose faded · scale ≈ 3 px/mm</text>
+      </svg>
+      <figcaption>Side view in the down pose. There is no second servo on the arm. The orange push rod runs from a crank
+      on the lift servo's horn to a lever on jaw A's gear. The jaws sit on either side of the piece (in and out of the page).</figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 560 420" role="img" aria-label="Top view of the v3 jaw gears, lever, push rod and horn crank">
+        <defs>
+          <g id="jawB">
+            <polygon points="28,25 44,32 96,32 96,26.5 46,26.5 32,21" style="fill:var(--plast);stroke:var(--plast-edge);stroke-width:1.2;vector-effect:non-scaling-stroke"/>
+            <rect x="58" y="25" width="36" height="1.5" style="fill:#d9534f"/>
+            <circle cx="32" cy="12" r="12" style="fill:#58b07e;stroke:#2f8a57;stroke-width:1.2;vector-effect:non-scaling-stroke"/>
+            <circle cx="32" cy="12" r="12.3" style="fill:none;stroke:#2f8a57;stroke-width:2.4;stroke-dasharray:.9 .9;vector-effect:non-scaling-stroke"/>
+            <circle cx="32" cy="12" r="1.65" style="fill:var(--bg)"/>
+          </g>
+          <g id="jawA">
+            <polygon points="28,-25 44,-32 96,-32 96,-26.5 46,-26.5 32,-21" style="fill:var(--plast);stroke:var(--plast-edge);stroke-width:1.2;vector-effect:non-scaling-stroke"/>
+            <rect x="58" y="-26.5" width="36" height="1.5" style="fill:#d9534f"/>
+            <rect x="29.5" y="-30" width="5" height="18" style="fill:#2f6fb0"/>
+            <circle cx="32" cy="-12" r="12" style="fill:#4f8fd0;stroke:#2f6fb0;stroke-width:1.2;vector-effect:non-scaling-stroke"/>
+            <circle cx="32" cy="-12" r="12.3" style="fill:none;stroke:#2f6fb0;stroke-width:2.4;stroke-dasharray:.9 .9;vector-effect:non-scaling-stroke"/>
+            <circle cx="32" cy="-12" r="1.65" style="fill:var(--bg)"/>
+            <circle cx="32" cy="-28" r="1.8" style="fill:#e8650f"/>
+          </g>
+        </defs>
+        <g transform="translate(60 190) scale(4 -4)">
+          <rect x="54" y="-25" width="50" height="50" style="fill:none;stroke:var(--green);stroke-width:1.2;stroke-dasharray:2 1.2;vector-effect:non-scaling-stroke"/>
+          <line x1="0" y1="-50" x2="0" y2="42" style="stroke:var(--mut);stroke-width:1;stroke-dasharray:3 1.5 2 1.5;vector-effect:non-scaling-stroke"/>
+          <g opacity=".33">
+            <use href="#jawB" transform="rotate(15 32 12)"/>
+            <use href="#jawA" transform="rotate(-15 32 -12)"/>
+          </g>
+          <use href="#jawB"/>
+          <use href="#jawA"/>
+          <rect x="-17" y="-49" width="23" height="23" rx="1" style="fill:none;stroke:var(--servo);stroke-width:1.2;stroke-dasharray:1.5 1;vector-effect:non-scaling-stroke"/>
+          <rect x="-9" y="-25.5" width="18" height="2" style="fill:var(--plast);stroke:var(--plast-edge);stroke-width:1;vector-effect:non-scaling-stroke"/>
+          <line x1="0" y1="-25" x2="32" y2="-28" style="stroke:#e8650f;stroke-width:2.4;vector-effect:non-scaling-stroke"/>
+          <circle cx="0" cy="-25" r="1.8" style="fill:#e8650f"/>
+          <rect x="-9" y="-24" width="55" height="48" rx="3" style="fill:var(--plast);fill-opacity:.3;stroke:var(--plast-edge);stroke-width:1;stroke-dasharray:2 1;vector-effect:non-scaling-stroke"/>
+          <rect x="38" y="-4" width="8" height="8" style="fill:#2f6f4f;fill-opacity:.7"/>
+        </g>
+        <text x="30" y="18" class="t-mut">hinge axis</text>
+        <text x="200" y="58">Gear B 24T, jaw B</text>
+        <text x="200" y="72" class="t-mut">pivot on M3, y = +12</text>
+        <line class="ln" x1="226" y1="76" x2="196" y2="130"/>
+        <text x="236" y="268">Gear A 24T, jaw A</text>
+        <text x="236" y="282" class="t-mut">16 mm lever to the rod</text>
+        <line class="ln" x1="234" y1="266" x2="204" y2="246"/>
+        <text x="130" y="350">Push rod (M2, ≈30 mm)</text>
+        <line class="ln" x1="170" y1="338" x2="140" y2="300"/>
+        <text x="20" y="400">Horn crank, 8 mm (on the lift servo)</text>
+        <line class="ln" x1="64" y1="388" x2="60" y2="298"/>
+        <text x="372" y="50">silicone pads</text>
+        <line class="ln" x1="400" y1="54" x2="390" y2="86"/>
+        <text x="420" y="194" class="t-acc">50 mm</text>
+        <text x="380" y="410" class="t-mut">open (faded): 73 mm, jaw +15°</text>
+      </svg>
+      <figcaption>Top view in the arm's plane. Gear A has a 16 mm lever. The push rod joins it to an 8 mm crank on the servo horn,
+      so the jaws turn 1° for every 2° the horn turns relative to the arm. Gear A drives gear B 1:1, so the jaws always mirror each other.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="model3d">
+  <h2>3D model and animation</h2>
+  <p>The animation runs the full cycle. Watch the orange push rod: while the arm rests on its stop, the rod moves and the jaws
+  close. Once the jaws touch the piece, the rod stops moving relative to the arm and the whole arm lifts instead. Drag to turn
+  the view, scroll to zoom, right-drag to pan.</p>
+  <div class="sim">
+    <div id="stage3d"><div id="lbls"></div><div id="load3d">Loading the 3D model…</div></div>
+    <div class="ro">
+      <b class="phase" id="ro-phase">–</b>
+      <div><span>Servo angle</span><b id="ro-servo">–</b></div>
+      <div><span>Arm angle</span><b id="ro-arm">–</b></div>
+      <div><span><i class="sw3" style="background:#e8650f"></i>Horn turned vs arm</span><b id="ro-psi">–</b></div>
+      <div><span><i class="sw3" style="background:#e8650f"></i>Rod travel</span><b id="ro-rod">–</b></div>
+      <div><span><i class="sw3" style="background:#4f8fd0"></i>Gear A (jaw A)</span><b id="ro-ga">–</b></div>
+      <div><span><i class="sw3" style="background:#58b07e"></i>Gear B (jaw B)</span><b id="ro-gb">–</b></div>
+      <div><span>Jaw gap</span><b id="ro-gap">–</b></div>
+      <div><span>Grip per jaw</span><b id="ro-grip">–</b></div>
+      <div><span>IR sensor</span><b id="ro-ir">–</b></div>
+      <span class="noteline" id="ro-note"></span>
+    </div>
+  </div>
+  <div class="ctl3d">
+    <button id="b-play">Pause</button>
+    <input type="range" id="tl3d" min="0" max="1000" value="0" aria-label="Animation time">
+    <select id="b-speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  </div>
+  <div class="ctl3d">
+    <button id="b-whole" class="on">Whole robot</button>
+    <button id="b-close">Mechanism close-up</button>
+    <button id="b-only">Mechanism only</button>
+    <button id="b-xray">See-through plate</button>
+    <button id="b-labels" class="on">Labels</button>
+  </div>
+  <div class="man3d">
+    <span>Servo</span><input type="range" id="s-servo" min="3" max="176" value="176"><b id="v-servo">176°</b>
+  </div>
+  <p class="note">Moving the slider pauses the animation and hides the piece. From 3° to 41° the arm stays down and only the jaws
+  move. Past 41° the jaws are shut on their stop and the arm lifts. Press Play to go back to the animated cycle. The 3D view loads
+  three.js from the internet.</p>
+</section>
+
+<section>
+  <h2>Ratios and forces</h2>
+  <div class="two">
+    <div>
+      <h3>Linkage and gears</h3>
+      <div class="tbl"><table>
+        <tr><td>Horn crank radius</td><td class="n">8 mm</td></tr>
+        <tr><td>Gear A lever radius</td><td class="n">16 mm</td></tr>
+        <tr><td><b>Horn → jaw ratio (16 ÷ 8)</b></td><td class="n">2 : 1</td></tr>
+        <tr><td>Gear A → gear B (24T : 24T, opposite way)</td><td class="n">1 : 1</td></tr>
+        <tr><td>Jaw travel, open +15° → closed stop −4°</td><td class="n">19°</td></tr>
+        <tr><td>Horn travel for that (relative to the arm)</td><td class="n">38°</td></tr>
+        <tr><td>Rod travel = 2 × 8 × sin 19°</td><td class="n">5.2 mm</td></tr>
+        <tr><td>Arm travel, 55° down → 80° up</td><td class="n">135°</td></tr>
+        <tr><td><b>Total servo travel 3° → 176°</b></td><td class="n">173°</td></tr>
+      </table></div>
+    </div>
+    <div>
+      <h3>Grip while carrying (arm 45° down)</h3>
+      <div class="tbl"><table>
+        <tr><td>Arm, jaws, IR (32 g) moment</td><td class="n">9.1 N·mm</td></tr>
+        <tr><td>Piece, 50 g at 79 mm</td><td class="n">27.4 N·mm</td></tr>
+        <tr><td>Bias spring</td><td class="n">20 N·mm</td></tr>
+        <tr><td><b>Servo torque = arm moment</b></td><td class="n">56.5 N·mm</td></tr>
+        <tr><td>Torque on the jaws (× 2)</td><td class="n">113 N·mm</td></tr>
+        <tr><td>Force per jaw = 113 ÷ 2 jaws ÷ 48.8 mm</td><td class="n">1.16 N</td></tr>
+        <tr><td>Holding force, µ = 0.6, two pads</td><td class="n">1.39 N</td></tr>
+        <tr><td><b>Safety factor vs 0.49 N weight</b></td><td class="n good">2.8</td></tr>
+        <tr><td>Servo load (MG90S stall 176 N·mm)</td><td class="n">32 %</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="formula">jaw angle      = horn angle (vs arm) × 8 ÷ 16            38° horn → 19° jaw
+jaw torque     = servo torque × 16 ÷ 8                   = 2 × servo torque
+servo torque   = arm moment = gravity + piece + bias spring   (once the jaws are blocked)
+grip per jaw   = 2 × servo torque ÷ 2 jaws ÷ 48.8 mm     = servo torque ÷ 48.8
+jaws-first margin = (arm weight + bias) at the stop ÷ jaw friction = (7.4 + 20) ÷ ~2 N·mm ≈ 13</div>
+  <p class="note">"Jaws-first margin" is how much harder it is to lift the arm off its stop than to move the jaws. It has to be
+  well above 1, otherwise the arm starts lifting before the jaws have closed. In v1 the jaws had O-ring springs holding them open,
+  so it was only 6.4. In v3 the jaws have no spring at all, only friction, so it is about 13. If testing shows the arm lifting
+  early, use a stronger bias spring.</p>
+</section>
+
+<section>
+  <h2>Servo angles</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Servo</th><th>Horn vs arm</th><th>Arm</th><th>Jaws</th><th>Used for</th></tr></thead>
+    <tr><td class="n">176°</td><td class="n">38°</td><td>80° up</td><td>shut on their stop (43 mm)</td><td><b>STOW</b>, Sections 1–2</td></tr>
+    <tr><td class="n">176° → 41°</td><td class="n">38°</td><td>lowers onto its stop</td><td>stay shut (arm weight holds them)</td><td>lower</td></tr>
+    <tr><td class="n">3°</td><td class="n">0°</td><td>55° down, on its stop</td><td>open, 73 mm</td><td><b>OPEN</b>: approach the piece</td></tr>
+    <tr><td class="n">33°</td><td class="n">30°</td><td>on its stop</td><td>touching a 50 mm piece</td><td><b>CONTACT</b>: IR says seated</td></tr>
+    <tr><td class="n">43°</td><td class="n">30°</td><td>45° down, piece up ~9 mm</td><td>gripping, 1.16 N each</td><td><b>CARRY</b></td></tr>
+    <tr><td class="n">43° → 3°</td><td class="n">30° → 0°</td><td>lowers, piece lands</td><td>open once the piece is down</td><td><b>PLACE</b></td></tr>
+  </table></div>
+  <p class="note">To grip, simply move the servo from OPEN to CARRY. The jaws close first and the arm lifts after them, on their
+  own. The exact angles depend on how the horn is fitted and on the rod length, so calibrate them with the bench sketch below.</p>
+</section>
+
+<section>
+  <h2>Parts</h2>
+  <div class="two">
+    <div>
+      <h3>Printed (PETG, 0.2 mm layers, 4 walls, 40 % gyroid)</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>ID</th><th>Part</th><th>Qty</th></tr></thead>
+        <tr><td>L1</td><td>Lift-servo bracket, with the arm's down stop</td><td class="n">1</td></tr>
+        <tr><td>L2</td><td>Idler bracket for the opposite hinge pin</td><td class="n">1</td></tr>
+        <tr><td>A1</td><td>Arm: hinge tube with Ø12 spring drum, plate, jaw pivots, IR mount</td><td class="n">1</td></tr>
+        <tr><td>J1</td><td>Jaw A + 24T gear (module 1) + 16 mm lever</td><td class="n">1</td></tr>
+        <tr><td>J2</td><td>Jaw B + 24T gear, mirror of J1 without the lever</td><td class="n">1</td></tr>
+        <tr><td>H1</td><td>Horn crank, screws to the MG90S round horn, pin at 8 mm</td><td class="n">1</td></tr>
+        <tr><td>P8</td><td>Spring hook post (reused from v1)</td><td class="n">1</td></tr>
+      </table></div>
+    </div>
+    <div>
+      <h3>Bought</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Part</th><th>Qty</th></tr></thead>
+        <tr><td>MG90S servo</td><td class="n">1</td></tr>
+        <tr><td>FC-51 IR obstacle sensor</td><td class="n">1</td></tr>
+        <tr><td>M2 threaded push rod, about 30 mm between ball centres</td><td class="n">1</td></tr>
+        <tr><td>RC ball link + M2 ball stud (as used on RC car steering)</td><td class="n">2</td></tr>
+        <tr><td>Extension spring, about 3.3 N at working length, + short cord to the drum</td><td class="n">1</td></tr>
+        <tr><td>Silicone pad 36 × 12 × 1.5 mm</td><td class="n">2</td></tr>
+        <tr><td>M3 × 20 idler pin + nylock; M3 × 16 jaw pivots + nylock + washers</td><td class="n">1 + 2</td></tr>
+        <tr><td>M3 × 10 + nut (brackets to deck)</td><td class="n">4</td></tr>
+        <tr><td>470 µF 10 V capacitor across the servo supply</td><td class="n">1</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <p class="note">Removed from v1: the spool, tendon, equalising ring, jaw O-ring springs, back-stop paddle and KW12-3 switch.
+  The ball links make the rod length adjustable: twist a link half a turn to fine-tune when the jaws touch.</p>
+</section>
+
+<section>
+  <h2>Wiring (ESP32)</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Wire</th><th>To</th><th>Note</th></tr></thead>
+    <tr><td>Servo</td><td>signal</td><td>1 free output GPIO</td><td>not GPIO 6–11 (flash), 34–39 (input only), or 0, 2, 12, 15 (boot pins)</td></tr>
+    <tr><td>Servo</td><td>V+ / GND</td><td>5 V buck / GND</td><td>470 µF across them; common ground with the ESP32</td></tr>
+    <tr><td>IR sensor</td><td>OUT</td><td>1 free GPIO (34–39 are fine)</td><td>LOW = piece seated. Power it from <b>3.3 V</b>, not 5 V</td></tr>
+  </table></div>
+  <p class="note"><b>Pins:</b> v1 used 2 (servo + limit switch), v2 needed 3, and v3 uses <b>2</b>: the servo signal and the
+  IR sensor takes the limit switch's place. No servo driver is needed.</p>
+</section>
+
+<section>
+  <h2>Bench-test sketch (ESP32)</h2>
+  <p>Uses the <code>ESP32Servo</code> library. Open Serial Monitor at 115200 baud and send one-letter commands. Change the two pin
+  numbers to free GPIOs on your board, then use <code>u</code> / <code>n</code> to find the real angles and copy them into the constants.</p>
+<pre>#include &lt;ESP32Servo.h&gt;
+
+const int PIN_SERVO = 18;   // example: change to a free output GPIO
+const int PIN_IR    = 34;   // example: change to a free GPIO (FC-51 powered from 3.3 V)
+
+// Starting values: calibrate on the robot
+const int S_OPEN    = 3;    // arm on its stop, jaws open (73 mm)
+const int S_CONTACT = 33;   // jaws touch a 50 mm piece
+const int S_CARRY   = 43;   // jaws gripping, arm lifted 10 deg
+const int S_STOW    = 176;  // arm 80 deg up, jaws on their closed stop
+
+Servo servo;
+int pos = S_STOW;
+
+void moveTo(int target, int msPerDeg) {
+  int step = (target &gt; pos) ? 1 : -1;
+  while (pos != target) { pos += step; servo.write(pos); delay(msPerDeg); }
+}
+
+bool pieceSeated() {                     // 10 LOW reads in a row
+  for (int i = 0; i &lt; 10; i++) {
+    if (digitalRead(PIN_IR) != LOW) return false;
+    delay(2);
+  }
+  return true;
+}
+
+void stow()  { moveTo(S_STOW, 8); }                            // jaws shut, then the arm lifts
+void open_() { moveTo(S_OPEN, 8); }                            // arm lowers, then the jaws open
+void grip()  { moveTo(S_CONTACT, 6); moveTo(S_CARRY, 15); }    // jaws close, then the arm lifts
+void place() { moveTo(S_OPEN, 12); }                           // arm lowers, piece lands, jaws open
+
+void setup() {
+  pinMode(PIN_IR, INPUT);
+  Serial.begin(115200);
+  servo.setPeriodHertz(50);
+  servo.attach(PIN_SERVO, 500, 2400);
+  servo.write(pos);
+  Serial.println("s=stow o=open g=grip p=place a=auto | u/n servo +-2 | ?=status");
+}
+
+void loop() {
+  if (!Serial.available()) return;
+  char c = Serial.read();
+  switch (c) {
+    case 's': stow();  break;
+    case 'o': open_(); break;
+    case 'g': grip();  break;
+    case 'p': place(); break;
+    case 'a': {                          // open, wait up to 10 s for the piece, grip
+      open_();
+      unsigned long t0 = millis();
+      while (!pieceSeated() &amp;&amp; millis() - t0 &lt; 10000) {}
+      if (pieceSeated()) grip(); else Serial.println("no piece");
+      break;
+    }
+    case 'u': moveTo(min(pos + 2, 180), 5); break;
+    case 'n': moveTo(max(pos - 2, 0), 5);   break;
+    case '?': break;
+    default: return;
+  }
+  Serial.print("servo="); Serial.print(pos);
+  Serial.print("  IR="); Serial.println(pieceSeated() ? "SEATED" : "-");
+}</pre>
+</section>
+
+<section>
+  <h2>Assembly and setup</h2>
+  <ol>
+    <li>Print the parts. Put J1 and J2 on their M3 pivots in A1 and check the gears turn freely with no tight spots. Check both jaws
+      stop at the closed stop (43 mm gap) without the pads touching.</li>
+    <li>Bolt L1 (with the servo) and L2 to the deck. Fit the arm with its M3 × 20 idler pin and check it swings freely and rests on the down stop at 55°.</li>
+    <li>Drive the servo to 3° (OPEN). Fit the horn crank H1 so the crank pin points straight down, then turn it 19° backwards.</li>
+    <li>Fit the push rod between the crank pin and gear A's lever. Twist the ball links until the jaws are open to 73 mm with the arm on its stop.</li>
+    <li>Fit the bias spring between the hook post and the cord on the drum, so it pulls the arm down with about 20 N·mm.</li>
+    <li>Mount the IR sensor, tune its pot to trigger with the piece seated (use <code>firmware/ir_touch_test</code>), wire it, and calibrate with the bench sketch.</li>
+    <li>Check: with no piece, moving the servo up from 3° must shut the jaws <i>before</i> the arm moves. With a piece, the arm must lift without the piece slipping.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Compared with v1 and v2</h2>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>v1: tendon</th><th>v2: two servos</th><th>v3: push rod</th></tr></thead>
+    <tr><td>Servos / GPIO pins</td><td>1 / 2</td><td>2 / 3</td><td><b>1 / 2</b></td></tr>
+    <tr><td>Jaw drive</td><td>fishing-line tendon, equalising ring</td><td>servo + 2:1 gears</td><td>rigid rod + 2:1 lever + 1:1 gears</td></tr>
+    <tr><td>Jaws open by</td><td>O-ring springs</td><td>servo</td><td>servo (rod pushes them open)</td></tr>
+    <tr><td>Jaws-first margin</td><td>6.4</td><td>not needed</td><td>≈ 13</td></tr>
+    <tr><td>Grip per jaw, carrying</td><td>0.9 N</td><td>1.2 N</td><td>1.16 N, grows with load</td></tr>
+    <tr><td>Can open while lifted</td><td>no</td><td>yes</td><td>no</td></tr>
+    <tr><td>Adjustment</td><td>tendon length, horn timing</td><td>angles in code</td><td>ball-link length, angles in code</td></tr>
+    <tr><td>Springs</td><td>return spring + 2 O-rings</td><td>none</td><td>1 bias spring</td></tr>
+    <tr><td>Piece detection</td><td>paddle + KW12 switch</td><td>IR sensor</td><td>IR sensor</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Check before building</h2>
+  <ul>
+    <li><b>CAD collision check:</b> confirm in the model that the gears, rod and IR sensor clear the piece in the down pose
+      (2–3 mm in this first pass). Also check the rod doesn't hit the lift-servo bracket over the full 173° of travel.</li>
+    <li><b>Servo range:</b> 173° of the MG90S's ~180° is used. Check your servo really reaches 3° and 176°. If it doesn't, stow at 75° instead of 80°.</li>
+    <li><b>Stow below vertical:</b> the arm stows at 80°, not past 90°, so its weight always pulls the jaws shut. Don't change that without changing the bias spring.</li>
+    <li><b>Bias spring:</b> stronger means a firmer grip and a bigger jaws-first margin, but more load on the servo. 20 N·mm is a starting point.</li>
+    <li><b>Grip is lowest at the moment of contact:</b> the squeeze builds up as the arm starts lifting. Move slowly from CONTACT to CARRY (the sketch takes 15 ms per degree).</li>
+  </ul>
+</section>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  const stage = document.getElementById('stage3d');
+  const loadEl = document.getElementById('load3d');
+  if (!window.THREE || !THREE.OrbitControls) {
+    loadEl.textContent = 'The 3D view needs an internet connection to load three.js.';
+    return;
+  }
+  loadEl.remove();
+  const D = Math.PI / 180;
+  const css = getComputedStyle(document.documentElement);
+
+  // ---------------------------------------------------------------- renderer, camera
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  stage.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(css.getPropertyValue('--bg').trim() || '#eef1f4');
+  const cam = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+  const HOME = { pos: new THREE.Vector3(280, 215, 350), tgt: new THREE.Vector3(60, 90, 0) };
+  cam.position.copy(HOME.pos);
+  const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+  ctl.target.copy(HOME.tgt); ctl.enableDamping = true; ctl.update();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, 0.8));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.7); sun.position.set(150, 300, 220); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.35); fill.position.set(-200, -80, -150); scene.add(fill);
+
+  // ---------------------------------------------------------------- materials
+  const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.6, metalness: 0.05 }, o || {}));
+  const mPlast = M(0xe6e3dc), mPlate = M(0xe6e3dc, { transparent: true, opacity: 1 });
+  const mGA = M(0x4f8fd0), mGB = M(0x58b07e), mRod = M(0xe8650f, { metalness: 0.3, roughness: 0.4 });
+  const mServo = M(0x34404c), mPCB = M(0x2f6f4f), mPad = M(0xd9534f), mDark = M(0x1d2329);
+  const mMetal = M(0x9aa3ab, { metalness: 0.6, roughness: 0.35 }), mSpring = M(0xd24b4b, { metalness: 0.4 });
+  const mPiece = M(0x5cc48a, { transparent: true, opacity: 0.55 });
+  const mDeck = M(0xa9d2f3, { transparent: true, opacity: 0.6 });
+  const mBody = M(0x8fa3b8, { transparent: true, opacity: 0.18, depthWrite: false });
+
+  // ---------------------------------------------------------------- helpers
+  // Robot frame (x fwd, y left, z up) -> three (x, z, -y). The arm frame (a, y, c) maps the same way.
+  function box(x0, x1, y0, y1, z0, z1, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, z1 - z0, y1 - y0), mat);
+    m.position.set((x0 + x1) / 2, (z0 + z1) / 2, -(y0 + y1) / 2);
+    return m;
+  }
+  function cylY(r, x, z, y0, y1, mat) {
+    const g = new THREE.CylinderGeometry(r, r, y1 - y0, 40); g.rotateX(Math.PI / 2);
+    const m = new THREE.Mesh(g, mat); m.position.set(x, z, -(y0 + y1) / 2); return m;
+  }
+  function cylC(r, a, y, c0, c1, mat) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, c1 - c0, 32), mat);
+    m.position.set(a, (c0 + c1) / 2, -y); return m;
+  }
+  function prism(shape, c0, c1, mat) {
+    const g = new THREE.ExtrudeGeometry(shape, { depth: c1 - c0, bevelEnabled: false, curveSegments: 24 });
+    g.translate(0, 0, c0); g.rotateX(-Math.PI / 2);
+    return new THREE.Mesh(g, mat);
+  }
+  function poly(pts) {
+    const s = new THREE.Shape(); s.moveTo(pts[0][0], pts[0][1]);
+    pts.slice(1).forEach(p => s.lineTo(p[0], p[1])); s.closePath(); return s;
+  }
+  function gearShape(z, m) {
+    const rp = m * z / 2, ra = rp + m, rf = rp - 1.25 * m, p = 2 * Math.PI / z, pts = [];
+    for (let i = 0; i < z; i++) {
+      [[-0.5, rf], [-0.25, rf], [-0.12, ra], [0.12, ra], [0.25, rf]].forEach(([f, r]) =>
+        pts.push([r * Math.cos(i * p + f * p), r * Math.sin(i * p + f * p)]));
+    }
+    const s = poly(pts), h = new THREE.Path(); h.absarc(0, 0, 1.65, 0, Math.PI * 2, true); s.holes.push(h);
+    return s;
+  }
+  function edges(mesh, color) {
+    mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 30),
+      new THREE.LineBasicMaterial({ color: color || 0x2a3138, transparent: true, opacity: 0.45 })));
+    return mesh;
+  }
+  function gear(z, mat, phaseDeg) {
+    const g = new THREE.Group(), inner = new THREE.Group();
+    inner.add(edges(prism(gearShape(z, 1), -3, 3, mat)));
+    const mk = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.8, 1.4), mDark);
+    mk.position.set(z / 2 + 0.3, 3.3, 0); inner.add(mk);
+    inner.rotation.y = phaseDeg * D; g.add(inner);
+    return g;
+  }
+
+  // ---------------------------------------------------------------- static parts (world)
+  const world = new THREE.Group(); scene.add(world);
+  const grid = new THREE.GridHelper(420, 42, 0x8894a0, 0xc4ccd4); grid.position.set(40, 0, 0);
+  grid.material.transparent = true; grid.material.opacity = 0.5; scene.add(grid);
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(65, 65, 3, 64), mDeck); deck.position.set(0, 78.5, 0); world.add(deck);
+  const chassis = new THREE.Mesh(new THREE.CylinderGeometry(65, 65, 67, 64), mBody); chassis.position.set(0, 43.5, 0); world.add(chassis);
+  const liftServo = new THREE.Group(); world.add(liftServo);
+  liftServo.add(edges(box(48, 71, -49, -26, 84, 96, mServo), 0x0f1418));
+  liftServo.add(box(42, 77, -36, -33.5, 82, 98, mServo));
+  world.add(edges(box(40, 78, -52, -24, 80, 83, mPlast)));
+  world.add(edges(box(40, 43, -52, -24, 83, 101, mPlast)));
+  world.add(edges(box(55, 75, 24, 30, 80, 100, mPlast)));
+  world.add(cylY(1.6, 65, 90, 22, 33, mMetal));
+  // bias spring: hook post at x = -35, helix to a cord that wraps the bottom of the hinge drum
+  const springG = new THREE.Group(); world.add(springG);
+  springG.add(edges(box(-37, -33, 1, 5, 80, 89, mPlast)));
+  class Helix extends THREE.Curve {
+    getPoint(t) { const a = t * Math.PI * 2 * 11; return new THREE.Vector3(-35 + 40 * t, 84 + 2.2 * Math.sin(a), -3 + 2.2 * Math.cos(a)); }
+  }
+  springG.add(new THREE.Mesh(new THREE.TubeGeometry(new Helix(), 400, 0.45, 6, false), mSpring));
+  const cordG = new THREE.CylinderGeometry(0.35, 0.35, 60, 6); cordG.rotateZ(Math.PI / 2);
+  const cord = new THREE.Mesh(cordG, mDark); cord.position.set(35, 84, -3); springG.add(cord);
+
+  // ---------------------------------------------------------------- arm
+  const arm = new THREE.Group(); arm.position.set(65, 90, 0); scene.add(arm);
+  const tube = cylY(7, 0, 0, -22, 24, mPlast); arm.add(edges(tube));
+  const drum = cylY(6.2, 0, 0, 1, 5, mMetal); arm.add(drum);
+  const cheek = box(-9, 10, -24.5, -22, -7, 7, mPlast); arm.add(edges(cheek));
+  const plate = box(-9, 46, -24, 24, 3, 7, mPlate); arm.add(edges(plate));
+  [cylC(1.6, 32, 12, -7, 9, mMetal), cylC(1.6, 32, -12, -7, 9, mMetal),
+   cylC(2.8, 32, 12, 7, 9, mMetal), cylC(2.8, 32, -12, 7, 9, mMetal)].forEach(p => arm.add(p));
+  const ir = new THREE.Group(); arm.add(ir);
+  ir.add(box(38, 46, -4, 4, -11, -8, mPCB));
+  const led1 = cylC(1.5, 46.5, 2, -10.5, -8.5, M(0xdfe6ec)), led2 = cylC(1.5, 46.5, -2, -10.5, -8.5, mDark);
+  [led1, led2].forEach(l => { l.geometry.rotateZ(Math.PI / 2); ir.add(l); });
+  const beamMat = new THREE.MeshBasicMaterial({ color: 0xd24b4b, transparent: true, opacity: 0.6 });
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 14, 8), beamMat);
+  beam.geometry.rotateZ(Math.PI / 2); beam.position.set(54, -9.5, 0); ir.add(beam);
+
+  // horn + crank (turns about the hinge axis; its angle vs the arm is psi)
+  const horn = new THREE.Group(); horn.position.set(0, 0, 25); arm.add(horn);
+  const hornDisc = cylY(9, 0, 0, -0.75, 0.75, mPlast); horn.add(edges(hornDisc));
+  const crankArm = box(-2.5, 2.5, -1.5, 1.5, -9.5, 0, mRod); crankArm.position.z = -2.2; horn.add(crankArm);
+  const crankPin = new THREE.Mesh(new THREE.SphereGeometry(1.7, 16, 12), mRod); crankPin.position.set(0, -8, -2.2); horn.add(crankPin);
+
+  // jaws
+  const FINGER = [[28, 25], [44, 32], [96, 32], [96, 26.5], [46, 26.5], [32, 21]];
+  function jaw(side, gearMat, phase) {             // side +1 = B (left, y > 0), -1 = A (right)
+    const grp = new THREE.Group(); grp.position.set(32, 0, -12 * side);
+    const rel = pts => pts.map(([a, y]) => [a - 32, side * y - 12 * side]);
+    let fp = rel(FINGER); if (side < 0) fp = fp.reverse();
+    grp.add(edges(prism(poly(fp), -6, 6, mPlast)));
+    let pp = rel([[58, 25], [94, 25], [94, 26.5], [58, 26.5]]); if (side < 0) pp = pp.reverse();
+    grp.add(prism(poly(pp), -6, 6, mPad));
+    grp.add(gear(24, gearMat, phase));
+    arm.add(grp); return grp;
+  }
+  const jawB = jaw(+1, mGB, 7.5);
+  const jawA = jaw(-1, mGA, 0);
+  // lever on gear A: from the pivot out to y = -28 (16 mm), below the gear
+  jawA.add(edges(prism(poly([[-2.5, -18], [-2.5, 0], [2.5, 0], [2.5, -18]]), -6, -3, mGA)));
+  const leverBall = new THREE.Mesh(new THREE.SphereGeometry(1.7, 16, 12), mRod); leverBall.position.set(0, -4.5, 16); jawA.add(leverBall);
+
+  // push rod (drawn between the two ball centres every frame)
+  const rodG = new THREE.CylinderGeometry(0.9, 0.9, 1, 12);
+  const rod = new THREE.Mesh(rodG, mRod); scene.add(rod);
+  const p1 = new THREE.Vector3(), p2 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+  function placeRod() {
+    crankPin.getWorldPosition(p1); leverBall.getWorldPosition(p2);
+    const d = p2.clone().sub(p1), len = d.length();
+    rod.position.copy(p1).add(p2).multiplyScalar(0.5);
+    rod.scale.set(1, len, 1);
+    rod.quaternion.setFromUnitVectors(UP, d.normalize());
+  }
+
+  // piece
+  const piece = new THREE.Mesh(new THREE.BoxGeometry(50, 50, 50), mPiece);
+  piece.add(new THREE.LineSegments(new THREE.EdgesGeometry(piece.geometry), new THREE.LineBasicMaterial({ color: 0x2f8a57 })));
+  scene.add(piece);
+
+  // ---------------------------------------------------------------- labels
+  const lblBox = document.getElementById('lbls');
+  const labels = [
+    { t: 'Push rod', c: '#e8650f', obj: arm, p: new THREE.Vector3(16, -8, 27), part: rod },
+    { t: 'Horn crank', c: '#e8650f', obj: arm, p: new THREE.Vector3(0, 10, 26), part: horn },
+    { t: 'Gear A + lever', c: '#4f8fd0', obj: arm, p: new THREE.Vector3(32, -6, 12), part: jawA },
+    { t: 'Gear B', c: '#58b07e', obj: arm, p: new THREE.Vector3(32, -6, -12), part: jawB },
+    { t: 'Lift servo (only servo)', c: '#34404c', obj: world, p: new THREE.Vector3(59, 97, 37), part: liftServo },
+    { t: 'Bias spring', c: '#d24b4b', obj: world, p: new THREE.Vector3(-15, 88, -3), part: springG },
+    { t: 'IR sensor', c: '#2f6f4f', obj: arm, p: new THREE.Vector3(42, -12, 0), part: ir }
+  ].map(L => { const el = document.createElement('div'); el.className = 'lbl';
+    el.innerHTML = '<i style="background:' + L.c + '"></i>' + L.t; lblBox.appendChild(el); L.el = el; return L; });
+  let showLabels = true;
+  const tmpV = new THREE.Vector3();
+  function visibleChain(o) { for (; o; o = o.parent) if (!o.visible) return false; return true; }
+  function placeLabels() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    labels.forEach(L => {
+      if (!showLabels || !visibleChain(L.part)) { L.el.style.display = 'none'; return; }
+      tmpV.copy(L.p); L.obj.localToWorld(tmpV); tmpV.project(cam);
+      if (tmpV.z > 1) { L.el.style.display = 'none'; return; }
+      L.el.style.display = '';
+      L.el.style.left = ((tmpV.x + 1) / 2 * w) + 'px';
+      L.el.style.top = ((1 - tmpV.y) / 2 * h) + 'px';
+    });
+  }
+
+  // ---------------------------------------------------------------- kinematics
+  // jaw angle j: +15 open, 0 on a 50 mm piece, -4 closed stop. psi (horn vs arm) = 2 * (15 - j), 0..38.
+  // servo = 3 + psi + (55 - th), th = arm angle below horizontal (55 = on the down stop).
+  const ro = id => document.getElementById(id);
+  const gapOf = j => 2 * (12 + 48.8 * Math.sin((15.5 + j) * D));
+  function setPose(th, j, held, px, showPiece) {
+    const psi = 2 * (15 - j);
+    arm.rotation.z = -th * D;
+    horn.rotation.z = (psi - 19) * D;
+    jawB.rotation.y = j * D;
+    jawA.rotation.y = -j * D;
+    arm.updateMatrixWorld(true);
+    placeRod();
+    piece.visible = showPiece;
+    if (held) {
+      piece.position.copy(arm.localToWorld(new THREE.Vector3(79, -0.4, 0)));
+      piece.rotation.z = (55 - th) * D;
+    } else { piece.position.set(px, 25, 0); piece.rotation.z = 0; }
+    return psi;
+  }
+  function readouts(phase, th, j, held, seated, note) {
+    const psi = 2 * (15 - j), servo = 3 + psi + (55 - th);
+    ro('ro-phase').textContent = phase;
+    ro('ro-servo').textContent = servo.toFixed(0) + '°';
+    ro('ro-arm').textContent = Math.abs(th).toFixed(0) + '° ' + (th >= 0 ? 'down' : 'up') + (th >= 54.9 ? ' (stop)' : '');
+    ro('ro-psi').textContent = psi.toFixed(1) + '°';
+    ro('ro-rod').textContent = (8 * (Math.sin((psi - 19) * D) + Math.sin(19 * D))).toFixed(1) + ' mm';
+    ro('ro-ga').textContent = (-j).toFixed(1) + '°';
+    ro('ro-gb').textContent = (j >= 0 ? '+' : '') + j.toFixed(1) + '°';
+    ro('ro-gap').textContent = gapOf(j).toFixed(1) + ' mm';
+    if (held) {
+      const cth = Math.cos(th * D), Mo = 12.9 * cth + 38.7 * cth + 20;
+      ro('ro-grip').textContent = (Mo / 48.8).toFixed(2) + ' N';
+    } else ro('ro-grip').textContent = (Math.abs(j) < 0.05 && seated) ? 'touching' : '–';
+    ro('ro-ir').textContent = seated ? 'SEATED' : 'clear';
+    ro('ro-ir').style.color = seated ? '#2f8a57' : '';
+    beamMat.color.set(seated ? 0x2f8a57 : 0xd24b4b);
+    ro('ro-note').textContent = note || '';
+  }
+
+  // ---------------------------------------------------------------- timeline
+  const N_JAWS = 'Arm on its stop, so the servo only moves the rod and the jaws (1° of jaw per 2° of servo).';
+  const N_LIFT = 'Jaws blocked by the piece: the rod can\'t move against the arm, so the same servo motion lifts the arm. Grip grows with the load.';
+  const N_SHUT = 'Jaws shut on their stop: the servo now swings the whole arm. Its weight and the bias spring keep the jaws shut.';
+  const S = (n, d, th, j, px, o) => Object.assign({ n, d, th, j, px }, o || {});
+  const SEG = [
+    S('Stowed (Sections 1–2)', 1.2, [-80, -80], [-4, -4], [175, 175], { note: N_SHUT }),
+    S('Lower the arm', 2.2, [-80, 55], [-4, -4], [175, 175], { note: N_SHUT }),
+    S('Open the jaws', 1.0, [55, 55], [-4, 15], [175, 175], { note: N_JAWS }),
+    S('Drive up to the piece', 1.6, [55, 55], [15, 15], [175, 110], { note: 'Robot drives forward until the IR sensor sees the piece.' }),
+    S('Close the jaws', 1.0, [55, 55], [15, 0], [110, 110], { note: N_JAWS }),
+    S('Lift: grip tightens', 1.2, [55, 45], [0, 0], [110, 110], { held: true, note: N_LIFT }),
+    S('Carry', 1.2, [45, 45], [0, 0], [110, 110], { held: true, note: N_LIFT }),
+    S('Lower to place', 1.0, [45, 55], [0, 0], [110, 110], { held: true, note: 'Servo reverses: the arm comes down, still gripping, until the piece lands.' }),
+    S('Release', 0.9, [55, 55], [0, 15], [110, 110], { note: 'Piece is on the floor, so nothing loads the jaws: turning further opens them.' }),
+    S('Back away', 1.2, [55, 55], [15, 15], [110, 175], { note: '' }),
+    S('Close the jaws', 0.7, [55, 55], [15, -4], [175, 175], { note: N_JAWS }),
+    S('Stow', 2.0, [55, -80], [-4, -4], [175, 175], { note: N_SHUT })
+  ];
+  const TOTAL = SEG.reduce((s, g) => s + g.d, 0);
+  const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const lerp = (r, t) => r[0] + (r[1] - r[0]) * t;
+  function evalTime(t) {
+    let acc = 0;
+    for (const g of SEG) {
+      if (t <= acc + g.d || g === SEG[SEG.length - 1]) {
+        const u = ease(Math.min(1, Math.max(0, (t - acc) / g.d)));
+        const th = lerp(g.th, u), j = lerp(g.j, u), px = lerp(g.px, u);
+        const seated = !!g.held || (th > 50 && px <= 113);
+        setPose(th, j, !!g.held, px, true);
+        readouts(g.n, th, j, !!g.held, seated, g.note);
+        return;
+      }
+      acc += g.d;
+    }
+  }
+
+  // ---------------------------------------------------------------- UI
+  let time = 0, playing = true, speed = 1, manual = false;
+  const bPlay = ro('b-play'), tl = ro('tl3d'), sS = ro('s-servo');
+  function setPlaying(p) { playing = p; bPlay.textContent = p ? 'Pause' : 'Play'; if (p) manual = false; }
+  bPlay.onclick = () => setPlaying(!playing);
+  ro('b-speed').onchange = e => { speed = +e.target.value; };
+  tl.oninput = () => { manual = false; setPlaying(false); time = tl.value / 1000 * TOTAL; evalTime(time); };
+  sS.oninput = () => {
+    setPlaying(false); manual = true;
+    const s = +sS.value; ro('v-servo').textContent = s + '°';
+    const psi = Math.min(s - 3, 38), th = 55 - Math.max(0, s - 41), j = 15 - psi / 2;
+    setPose(th, j, false, 110, false);
+    readouts('Manual (no piece)', th, j, false, false, s <= 41 ? N_JAWS : N_SHUT);
+  };
+
+  let follow = false, tween = null;
+  function flyTo(pos, tgt) { tween = { t: 0, p0: cam.position.clone(), t0: ctl.target.clone(), p1: pos, t1: tgt }; }
+  function closeView() {
+    return { tgt: arm.localToWorld(new THREE.Vector3(22, -3, 10)), pos: arm.localToWorld(new THREE.Vector3(95, -95, 75)) };
+  }
+  const viewBtns = [ro('b-whole'), ro('b-close')];
+  function setView(btn) { viewBtns.forEach(b => b.classList.toggle('on', b === btn)); }
+  ro('b-whole').onclick = e => { follow = false; setView(e.target); flyTo(HOME.pos.clone(), HOME.tgt.clone()); };
+  ro('b-close').onclick = e => { follow = true; setView(e.target); const v = closeView(); flyTo(v.pos, v.tgt); };
+  const hideForMech = [deck, chassis, liftServo, springG, tube, drum, cheek, plate, ir, grid];
+  let mechOnly = false;
+  ro('b-only').onclick = e => {
+    mechOnly = !mechOnly; e.target.classList.toggle('on', mechOnly);
+    hideForMech.forEach(o => { o.visible = !mechOnly; });
+  };
+  ro('b-xray').onclick = e => {
+    const on = e.target.classList.toggle('on');
+    mPlate.opacity = on ? 0.3 : 1; mPlate.depthWrite = !on; mPlate.needsUpdate = true;
+  };
+  ro('b-labels').onclick = e => { showLabels = e.target.classList.toggle('on'); };
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (playing && !manual) {
+      time = (time + dt * speed) % TOTAL;
+      tl.value = Math.round(time / TOTAL * 1000);
+      evalTime(time);
+    }
+    if (tween) {
+      tween.t = Math.min(1, tween.t + dt / 0.8); const u = ease(tween.t);
+      cam.position.lerpVectors(tween.p0, tween.p1, u); ctl.target.lerpVectors(tween.t0, tween.t1, u);
+      if (tween.t >= 1) tween = null;
+    } else if (follow) {
+      const nt = closeView().tgt, d = nt.clone().sub(ctl.target);
+      cam.position.add(d); ctl.target.copy(nt);
+    }
+    ctl.update();
+    renderer.render(scene, cam);
+    placeLabels();
+    requestAnimationFrame(frame);
+  }
+  // optional URL options: ?t=<seconds> opens paused at that moment, &view=close starts in the close-up
+  const qs = new URLSearchParams(location.search);
+  if (qs.has('t')) { time = Math.min(TOTAL, +qs.get('t') || 0); setPlaying(false); tl.value = Math.round(time / TOTAL * 1000); }
+  evalTime(time);
+  if (qs.get('view') === 'close') { follow = true; setView(ro('b-close')); const v = closeView(); cam.position.copy(v.pos); ctl.target.copy(v.tgt); }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Full 9x4 maze, option 2 (fresh first attempt), arena build, 2026-12-12
+Robot log: 104.2 s, 67 moves (13 reverse, 39 quarter turns, 17 rolled through), answer blue 3 green 2, 18 cells, L4 R5 (correct)
+Path recorded by the team (run sheet):
+c1r1 > c1r2 > c2r2 > c1r2 > c1r3 > c1r4 > c2r4 > c2r3 > c2r4 > c3r4 > c4r4 > c4r3 > c3r3 > c3r2 > c3r1 > c2r1 > c3r1 > c4r1 > c3r1 > c3r2 > c3r3 > c4r3 > c4r2 > c5r2 > c5r1 > c6r1 > c7r1 > c7r2 > c7r3 > c8r3 > c8r4 > c8r3 > c9r3 > c9r2 > c8r2 > c9r2 > c9r3 > c7r3 > c7r2 > c7r1 > c8r1 > c9r1 > c8r1 > c7r1 > c6r1 > c5r1 > c5r2 > c6r2 > c6r3 > c5r3 > c6r3 > c6r4 > c7r4 > c6r4 > c5r4 > c6r4 > c6r3 > c6r2 > c5r2 > c5r1 > c5r1 > c6r1 > c7r1 > c7r2 > c7r3 > c8r3 > c8r4 > c9r4

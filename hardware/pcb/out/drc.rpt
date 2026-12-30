@@ -1,0 +1,294 @@
+** Drc report for perabot_main.kicad_pcb **
+** Created on 2026-11-28T18:19:21 **
+** Report includes: Errors **
+
+** Found 69 DRC violations **
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(154.0500 mm, 98.3300 mm): Footprint RL2
+    @(146.4300 mm, 93.2500 mm): Footprint J_LINE
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(154.0500 mm, 98.3300 mm): Footprint RL2
+    @(156.5900 mm, 98.3300 mm): Footprint RL3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(154.0500 mm, 98.3300 mm): Footprint RL2
+    @(151.5100 mm, 98.3300 mm): Footprint RL1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(103.2500 mm, 108.4900 mm): Footprint J_BACK
+    @(105.7900 mm, 103.4100 mm): Footprint H1
+[npth_inside_courtyard]: NPTH inside courtyard
+    Local override; error
+    @(105.7900 mm, 103.4100 mm): NPTH pad of H1
+    @(103.2500 mm, 108.4900 mm): Footprint J_BACK
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(103.2500 mm, 105.9500 mm): PTH pad 2 [GND] of J_BACK
+    @(105.7900 mm, 103.4100 mm): Footprint H1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(136.2700 mm, 93.2500 mm): Footprint J_SONARF
+    @(138.8100 mm, 93.2500 mm): Footprint J_SONARR
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(136.2700 mm, 93.2500 mm): Footprint J_SONARF
+    @(138.8100 mm, 105.9500 mm): Footprint RE2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(136.2700 mm, 93.2500 mm): Footprint J_SONARF
+    @(136.2700 mm, 105.9500 mm): Footprint RE1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(164.2100 mm, 98.3300 mm): Footprint RL6
+    @(146.4300 mm, 93.2500 mm): Footprint J_LINE
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(164.2100 mm, 98.3300 mm): Footprint RL6
+    @(161.6700 mm, 98.3300 mm): Footprint RL5
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(138.8100 mm, 93.2500 mm): Footprint J_SONARR
+    @(138.8100 mm, 105.9500 mm): Footprint RE2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(138.8100 mm, 93.2500 mm): Footprint J_SONARR
+    @(141.3500 mm, 93.2500 mm): Footprint J_SONARL
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(138.8100 mm, 93.2500 mm): Footprint J_SONARR
+    @(136.2700 mm, 105.9500 mm): Footprint RE1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(138.8100 mm, 93.2500 mm): Footprint J_SONARR
+    @(141.3500 mm, 105.9500 mm): Footprint RE3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(164.2100 mm, 121.1900 mm): Footprint U3B
+    @(167.5120 mm, 126.2700 mm): Footprint W_GNDP
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(164.2100 mm, 121.1900 mm): Footprint U3B
+    @(167.5120 mm, 128.8100 mm): Footprint W_A01
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(164.2100 mm, 121.1900 mm): Footprint U3B
+    @(167.5120 mm, 131.3500 mm): Footprint W_A02
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(164.2100 mm, 121.1900 mm): Footprint U3B
+    @(167.5120 mm, 133.8900 mm): Footprint W_B02
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(164.2100 mm, 121.1900 mm): Footprint U3B
+    @(167.5120 mm, 136.4300 mm): Footprint W_B01
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(164.2100 mm, 121.1900 mm): Footprint U3B
+    @(167.5120 mm, 121.1900 mm): Footprint W_VBAT
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(118.4900 mm, 93.2500 mm): Footprint J_PCFI2C
+    @(115.9500 mm, 93.2500 mm): Footprint J_ToFR
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(146.4300 mm, 93.2500 mm): Footprint J_LINE
+    @(143.8900 mm, 93.2500 mm): Footprint J_SONARRt
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(146.4300 mm, 93.2500 mm): Footprint J_LINE
+    @(159.1300 mm, 98.3300 mm): Footprint RL4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(146.4300 mm, 93.2500 mm): Footprint J_LINE
+    @(156.5900 mm, 98.3300 mm): Footprint RL3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(146.4300 mm, 93.2500 mm): Footprint J_LINE
+    @(161.6700 mm, 98.3300 mm): Footprint RL5
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(146.4300 mm, 93.2500 mm): Footprint J_LINE
+    @(151.5100 mm, 98.3300 mm): Footprint RL1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(143.8900 mm, 108.4900 mm): Footprint RG3
+    @(138.8100 mm, 105.9500 mm): Footprint RE2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(143.8900 mm, 108.4900 mm): Footprint RG3
+    @(146.4300 mm, 105.9500 mm): Footprint RG4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(143.8900 mm, 108.4900 mm): Footprint RG3
+    @(143.8900 mm, 105.9500 mm): Footprint RE4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(143.8900 mm, 108.4900 mm): Footprint RG3
+    @(108.3300 mm, 111.0300 mm): Footprint U1A
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(143.8900 mm, 108.4900 mm): Footprint RG3
+    @(141.3500 mm, 105.9500 mm): Footprint RE3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(143.8900 mm, 108.4900 mm): Footprint RG3
+    @(138.8100 mm, 108.4900 mm): Footprint RG2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(167.5120 mm, 126.2700 mm): Footprint W_GNDP
+    @(167.5120 mm, 128.8100 mm): Footprint W_A01
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(143.8900 mm, 93.2500 mm): Footprint J_SONARRt
+    @(141.3500 mm, 93.2500 mm): Footprint J_SONARL
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(143.8900 mm, 93.2500 mm): Footprint J_SONARRt
+    @(143.8900 mm, 105.9500 mm): Footprint RE4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(143.8900 mm, 93.2500 mm): Footprint J_SONARRt
+    @(141.3500 mm, 105.9500 mm): Footprint RE3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(138.8100 mm, 105.9500 mm): Footprint RE2
+    @(141.3500 mm, 93.2500 mm): Footprint J_SONARL
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(138.8100 mm, 105.9500 mm): Footprint RE2
+    @(136.2700 mm, 105.9500 mm): Footprint RE1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(138.8100 mm, 105.9500 mm): Footprint RE2
+    @(141.3500 mm, 105.9500 mm): Footprint RE3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(138.8100 mm, 105.9500 mm): Footprint RE2
+    @(138.8100 mm, 108.4900 mm): Footprint RG2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(159.1300 mm, 98.3300 mm): Footprint RL4
+    @(156.5900 mm, 98.3300 mm): Footprint RL3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(159.1300 mm, 98.3300 mm): Footprint RL4
+    @(161.6700 mm, 98.3300 mm): Footprint RL5
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(123.5700 mm, 144.0500 mm): Footprint H3
+    @(108.3300 mm, 140.2400 mm): Footprint J_BTN
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(123.5700 mm, 140.2400 mm): PTH pad 7 [RED-K] of J_BTN
+    @(123.5700 mm, 144.0500 mm): Footprint H3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(146.4300 mm, 105.9500 mm): Footprint RG4
+    @(143.8900 mm, 105.9500 mm): Footprint RE4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(146.4300 mm, 105.9500 mm): Footprint RG4
+    @(108.3300 mm, 111.0300 mm): Footprint U1A
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(156.5900 mm, 116.1100 mm): Footprint RV1
+    @(156.5900 mm, 113.5700 mm): Footprint RV2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(126.1100 mm, 93.2500 mm): Footprint J_ENCR
+    @(123.5700 mm, 93.2500 mm): Footprint J_ENCL
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(110.8700 mm, 93.2500 mm): Footprint J_ToFL
+    @(105.7900 mm, 103.4100 mm): Footprint H1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(110.8700 mm, 93.2500 mm): Footprint J_ToFL
+    @(113.4100 mm, 93.2500 mm): Footprint J_COLOUR
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(110.8700 mm, 93.2500 mm): Footprint J_ToFL
+    @(108.3300 mm, 93.2500 mm): Footprint J_IMU
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(148.9700 mm, 121.1900 mm): Footprint U3A
+    @(146.4300 mm, 144.0500 mm): Footprint H4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(132.4600 mm, 93.2500 mm): Footprint W_GND1
+    @(132.4600 mm, 95.7900 mm): Footprint W_5VB
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(167.5120 mm, 128.8100 mm): Footprint W_A01
+    @(167.5120 mm, 131.3500 mm): Footprint W_A02
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(105.7900 mm, 103.4100 mm): Footprint H1
+    @(108.3300 mm, 93.2500 mm): Footprint J_IMU
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(108.3300 mm, 100.8700 mm): PTH pad 4 [SCL] of J_IMU
+    @(105.7900 mm, 103.4100 mm): Footprint H1
+[npth_inside_courtyard]: NPTH inside courtyard
+    Local override; error
+    @(105.7900 mm, 103.4100 mm): NPTH pad of H1
+    @(108.3300 mm, 93.2500 mm): Footprint J_IMU
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(115.9500 mm, 93.2500 mm): Footprint J_ToFR
+    @(113.4100 mm, 93.2500 mm): Footprint J_COLOUR
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(141.3500 mm, 93.2500 mm): Footprint J_SONARL
+    @(143.8900 mm, 105.9500 mm): Footprint RE4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(141.3500 mm, 93.2500 mm): Footprint J_SONARL
+    @(141.3500 mm, 105.9500 mm): Footprint RE3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(167.5120 mm, 131.3500 mm): Footprint W_A02
+    @(167.5120 mm, 133.8900 mm): Footprint W_B02
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(167.5120 mm, 133.8900 mm): Footprint W_B02
+    @(167.5120 mm, 136.4300 mm): Footprint W_B01
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(136.2700 mm, 105.9500 mm): Footprint RE1
+    @(138.8100 mm, 108.4900 mm): Footprint RG2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(136.2700 mm, 105.9500 mm): Footprint RE1
+    @(133.7300 mm, 105.9500 mm): Footprint RG1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(143.8900 mm, 105.9500 mm): Footprint RE4
+    @(141.3500 mm, 105.9500 mm): Footprint RE3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(108.3300 mm, 111.0300 mm): Footprint U1A
+    @(138.8100 mm, 108.4900 mm): Footprint RG2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(108.3300 mm, 111.0300 mm): Footprint U1A
+    @(133.7300 mm, 105.9500 mm): Footprint RG1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(141.3500 mm, 105.9500 mm): Footprint RE3
+    @(138.8100 mm, 108.4900 mm): Footprint RG2
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

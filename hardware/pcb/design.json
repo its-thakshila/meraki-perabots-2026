@@ -1,0 +1,1980 @@
+{
+ "board": [
+  -22.0,
+  38.0,
+  -35.0,
+  35.0
+ ],
+ "holes": [
+  [
+   24.59,
+   29.21
+  ],
+  [
+   24.59,
+   -29.21
+  ],
+  [
+   -16.05,
+   11.43
+  ],
+  [
+   -16.05,
+   -11.43
+  ]
+ ],
+ "components": [
+  {
+   "ref": "U1A",
+   "value": "ESP32 DevKit (VIN row)",
+   "lib": "Connector_PinSocket_2.54mm",
+   "fp": "PinSocket_1x15_P2.54mm_Vertical",
+   "pins": [
+    [
+     16.97,
+     26.67
+    ],
+    [
+     16.97,
+     24.130000000000003
+    ],
+    [
+     16.97,
+     21.590000000000003
+    ],
+    [
+     16.97,
+     19.05
+    ],
+    [
+     16.97,
+     16.51
+    ],
+    [
+     16.97,
+     13.970000000000002
+    ],
+    [
+     16.97,
+     11.430000000000001
+    ],
+    [
+     16.97,
+     8.89
+    ],
+    [
+     16.97,
+     6.350000000000001
+    ],
+    [
+     16.97,
+     3.8100000000000023
+    ],
+    [
+     16.97,
+     1.2700000000000031
+    ],
+    [
+     16.97,
+     -1.2699999999999996
+    ],
+    [
+     16.97,
+     -3.8099999999999987
+    ],
+    [
+     16.97,
+     -6.350000000000001
+    ],
+    [
+     16.97,
+     -8.89
+    ]
+   ],
+   "nets": [
+    "5V",
+    "GND",
+    "SCL",
+    "BACKSTOP",
+    "SDA",
+    "ENC L",
+    "ENC R",
+    "VBAT sense",
+    "TRIG FR",
+    "TRIG LR",
+    "ECHO F",
+    "ECHO R",
+    "ECHO L",
+    "ECHO Rt",
+    null
+   ],
+   "show_ref": false,
+   "label": "ESP32 DevKit (VIN row)",
+   "pinnames": [
+    "5V",
+    "GND",
+    "SCL",
+    "SIG",
+    "SDA",
+    "OUT",
+    "OUT",
+    "VBAT sense",
+    "TRIG",
+    "TRIG",
+    "ECHO F",
+    "ECHO R",
+    "ECHO L",
+    "ECHO Rt",
+    ""
+   ]
+  },
+  {
+   "ref": "U1B",
+   "value": "ESP32 DevKit (3V3 row)",
+   "lib": "Connector_PinSocket_2.54mm",
+   "fp": "PinSocket_1x15_P2.54mm_Vertical",
+   "pins": [
+    [
+     -8.43,
+     26.67
+    ],
+    [
+     -8.43,
+     24.130000000000003
+    ],
+    [
+     -8.43,
+     21.590000000000003
+    ],
+    [
+     -8.43,
+     19.05
+    ],
+    [
+     -8.43,
+     16.51
+    ],
+    [
+     -8.43,
+     13.970000000000002
+    ],
+    [
+     -8.43,
+     11.430000000000001
+    ],
+    [
+     -8.43,
+     8.89
+    ],
+    [
+     -8.43,
+     6.350000000000001
+    ],
+    [
+     -8.43,
+     3.8100000000000023
+    ],
+    [
+     -8.43,
+     1.2700000000000031
+    ],
+    [
+     -8.43,
+     -1.2699999999999996
+    ],
+    [
+     -8.43,
+     -3.8099999999999987
+    ],
+    [
+     -8.43,
+     -6.350000000000001
+    ],
+    [
+     -8.43,
+     -8.89
+    ]
+   ],
+   "nets": [
+    "3V3",
+    "GND",
+    "START",
+    "CAL",
+    "BLUE",
+    "GREEN",
+    "SERVO",
+    "PWMA",
+    "AIN2",
+    "AIN1",
+    "BIN1",
+    null,
+    null,
+    "BIN2",
+    "PWMB"
+   ],
+   "show_ref": false,
+   "label": "ESP32 DevKit (3V3 row)",
+   "pinnames": [
+    "3V3",
+    "GND",
+    "START",
+    "CAL",
+    "BLUE",
+    "GREEN",
+    "SIG",
+    "PWMA",
+    "AIN2",
+    "AIN1",
+    "BIN1",
+    "",
+    "",
+    "BIN2",
+    "PWMB"
+   ]
+  },
+  {
+   "ref": "U2",
+   "value": "PCF8574 module P0..P7 INT",
+   "lib": "Connector_PinSocket_2.54mm",
+   "fp": "PinSocket_1x09_P2.54mm_Vertical",
+   "pins": [
+    [
+     9.349999999999998,
+     19.05
+    ],
+    [
+     9.349999999999998,
+     16.51
+    ],
+    [
+     9.349999999999998,
+     13.970000000000002
+    ],
+    [
+     9.349999999999998,
+     11.430000000000001
+    ],
+    [
+     9.349999999999998,
+     8.89
+    ],
+    [
+     9.349999999999998,
+     6.350000000000001
+    ],
+    [
+     9.349999999999998,
+     3.8100000000000023
+    ],
+    [
+     9.349999999999998,
+     1.2700000000000031
+    ],
+    [
+     9.349999999999998,
+     -1.2699999999999996
+    ]
+   ],
+   "nets": [
+    "XSHUT R",
+    "RED-K",
+    "LINE 1 PCF",
+    "LINE 2 PCF",
+    "LINE 3 PCF",
+    "LINE 4 PCF",
+    "LINE 5 PCF",
+    "LINE 6 PCF",
+    null
+   ],
+   "show_ref": false,
+   "label": "PCF8574 module P0..P7 INT",
+   "pinnames": [
+    "XSHUT",
+    "RED-K",
+    "LINE 1 PCF",
+    "LINE 2 PCF",
+    "LINE 3 PCF",
+    "LINE 4 PCF",
+    "LINE 5 PCF",
+    "LINE 6 PCF",
+    ""
+   ]
+  },
+  {
+   "ref": "U3A",
+   "value": "TB6612 logic",
+   "lib": "Connector_PinSocket_2.54mm",
+   "fp": "PinSocket_1x08_P2.54mm_Vertical",
+   "pins": [
+    [
+     6.809999999999999,
+     -13.969999999999999
+    ],
+    [
+     4.27,
+     -13.969999999999999
+    ],
+    [
+     1.7299999999999986,
+     -13.969999999999999
+    ],
+    [
+     -0.8100000000000023,
+     -13.969999999999999
+    ],
+    [
+     -3.3500000000000014,
+     -13.969999999999999
+    ],
+    [
+     -5.890000000000001,
+     -13.969999999999999
+    ],
+    [
+     -8.43,
+     -13.969999999999999
+    ],
+    [
+     -10.970000000000002,
+     -13.969999999999999
+    ]
+   ],
+   "nets": [
+    "PWMA",
+    "AIN2",
+    "AIN1",
+    "5V",
+    "BIN1",
+    "BIN2",
+    "PWMB",
+    "GND"
+   ],
+   "show_ref": false,
+   "label": "TB6612 logic",
+   "pinnames": [
+    "PWMA",
+    "AIN2",
+    "AIN1",
+    "5V",
+    "BIN1",
+    "BIN2",
+    "PWMB",
+    "GND"
+   ]
+  },
+  {
+   "ref": "U3B",
+   "value": "TB6612 power",
+   "lib": "Connector_PinSocket_2.54mm",
+   "fp": "PinSocket_1x08_P2.54mm_Vertical",
+   "pins": [
+    [
+     6.809999999999999,
+     -29.21
+    ],
+    [
+     4.27,
+     -29.21
+    ],
+    [
+     1.7299999999999986,
+     -29.21
+    ],
+    [
+     -0.8100000000000023,
+     -29.21
+    ],
+    [
+     -3.3500000000000014,
+     -29.21
+    ],
+    [
+     -5.890000000000001,
+     -29.21
+    ],
+    [
+     -8.43,
+     -29.21
+    ],
+    [
+     -10.970000000000002,
+     -29.21
+    ]
+   ],
+   "nets": [
+    "VBAT",
+    "5V",
+    "GND",
+    "MOTOR A01",
+    "MOTOR A02",
+    "MOTOR B02",
+    "MOTOR B01",
+    null
+   ],
+   "show_ref": false,
+   "label": "TB6612 power",
+   "pinnames": [
+    "VBAT",
+    "5V",
+    "GND",
+    "MOTOR A01",
+    "MOTOR A02",
+    "MOTOR B02",
+    "MOTOR B01",
+    ""
+   ]
+  },
+  {
+   "ref": "J_IMU",
+   "value": "IMU",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x04_P2.54mm_Vertical",
+   "pins": [
+    [
+     34.75,
+     26.67
+    ],
+    [
+     32.21,
+     26.67
+    ],
+    [
+     29.669999999999998,
+     26.67
+    ],
+    [
+     27.13,
+     26.67
+    ]
+   ],
+   "nets": [
+    "GND",
+    "3V3",
+    "SDA",
+    "SCL"
+   ],
+   "show_ref": false,
+   "label": "IMU",
+   "pinnames": [
+    "GND",
+    "3V3",
+    "SDA",
+    "SCL"
+   ]
+  },
+  {
+   "ref": "J_ToFL",
+   "value": "ToF L",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x04_P2.54mm_Vertical",
+   "pins": [
+    [
+     34.75,
+     24.130000000000003
+    ],
+    [
+     32.21,
+     24.130000000000003
+    ],
+    [
+     29.669999999999998,
+     24.130000000000003
+    ],
+    [
+     27.13,
+     24.130000000000003
+    ]
+   ],
+   "nets": [
+    "GND",
+    "3V3",
+    "SDA",
+    "SCL"
+   ],
+   "show_ref": false,
+   "label": "ToF L",
+   "pinnames": [
+    "GND",
+    "3V3",
+    "SDA",
+    "SCL"
+   ]
+  },
+  {
+   "ref": "J_COLOUR",
+   "value": "COLOUR",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x04_P2.54mm_Vertical",
+   "pins": [
+    [
+     34.75,
+     21.590000000000003
+    ],
+    [
+     32.21,
+     21.590000000000003
+    ],
+    [
+     29.669999999999998,
+     21.590000000000003
+    ],
+    [
+     27.13,
+     21.590000000000003
+    ]
+   ],
+   "nets": [
+    "GND",
+    "3V3",
+    "SDA",
+    "SCL"
+   ],
+   "show_ref": false,
+   "label": "COLOUR",
+   "pinnames": [
+    "GND",
+    "3V3",
+    "SDA",
+    "SCL"
+   ]
+  },
+  {
+   "ref": "J_ToFR",
+   "value": "ToF R",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x05_P2.54mm_Vertical",
+   "pins": [
+    [
+     34.75,
+     19.05
+    ],
+    [
+     32.21,
+     19.05
+    ],
+    [
+     29.669999999999998,
+     19.05
+    ],
+    [
+     27.13,
+     19.05
+    ],
+    [
+     24.59,
+     19.05
+    ]
+   ],
+   "nets": [
+    "GND",
+    "3V3",
+    "SDA",
+    "SCL",
+    "XSHUT R"
+   ],
+   "show_ref": false,
+   "label": "ToF R",
+   "pinnames": [
+    "GND",
+    "3V3",
+    "SDA",
+    "SCL",
+    "XSHUT"
+   ]
+  },
+  {
+   "ref": "J_PCFI2C",
+   "value": "PCF I2C",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x04_P2.54mm_Vertical",
+   "pins": [
+    [
+     34.75,
+     16.51
+    ],
+    [
+     32.21,
+     16.51
+    ],
+    [
+     29.669999999999998,
+     16.51
+    ],
+    [
+     27.13,
+     16.51
+    ]
+   ],
+   "nets": [
+    "GND",
+    "3V3",
+    "SDA",
+    "SCL"
+   ],
+   "show_ref": false,
+   "label": "PCF I2C",
+   "pinnames": [
+    "GND",
+    "3V3",
+    "SDA",
+    "SCL"
+   ]
+  },
+  {
+   "ref": "J_ENCL",
+   "value": "ENC L",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x03_P2.54mm_Vertical",
+   "pins": [
+    [
+     34.75,
+     11.430000000000001
+    ],
+    [
+     32.21,
+     11.430000000000001
+    ],
+    [
+     29.669999999999998,
+     11.430000000000001
+    ]
+   ],
+   "nets": [
+    "GND",
+    "3V3",
+    "ENC L"
+   ],
+   "show_ref": false,
+   "label": "ENC L",
+   "pinnames": [
+    "GND",
+    "3V3",
+    "OUT"
+   ]
+  },
+  {
+   "ref": "J_ENCR",
+   "value": "ENC R",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x03_P2.54mm_Vertical",
+   "pins": [
+    [
+     34.75,
+     8.89
+    ],
+    [
+     32.21,
+     8.89
+    ],
+    [
+     29.669999999999998,
+     8.89
+    ]
+   ],
+   "nets": [
+    "GND",
+    "3V3",
+    "ENC R"
+   ],
+   "show_ref": false,
+   "label": "ENC R",
+   "pinnames": [
+    "GND",
+    "3V3",
+    "OUT"
+   ]
+  },
+  {
+   "ref": "J_SONARF",
+   "value": "SONAR F",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x04_P2.54mm_Vertical",
+   "pins": [
+    [
+     34.75,
+     -1.2699999999999996
+    ],
+    [
+     32.21,
+     -1.2699999999999996
+    ],
+    [
+     29.669999999999998,
+     -1.2699999999999996
+    ],
+    [
+     27.13,
+     -1.2699999999999996
+    ]
+   ],
+   "nets": [
+    "GND",
+    "5V",
+    "TRIG FR",
+    "ECHO F raw"
+   ],
+   "show_ref": false,
+   "label": "SF",
+   "pinnames": [
+    "GND",
+    "5V",
+    "TRIG",
+    "ECHO"
+   ]
+  },
+  {
+   "ref": "J_SONARR",
+   "value": "SONAR R",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x04_P2.54mm_Vertical",
+   "pins": [
+    [
+     34.75,
+     -3.8099999999999996
+    ],
+    [
+     32.21,
+     -3.8099999999999996
+    ],
+    [
+     29.669999999999998,
+     -3.8099999999999996
+    ],
+    [
+     27.13,
+     -3.8099999999999996
+    ]
+   ],
+   "nets": [
+    "GND",
+    "5V",
+    "TRIG FR",
+    "ECHO R raw"
+   ],
+   "show_ref": false,
+   "label": "SR",
+   "pinnames": [
+    "GND",
+    "5V",
+    "TRIG",
+    "ECHO"
+   ]
+  },
+  {
+   "ref": "J_SONARL",
+   "value": "SONAR L",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x04_P2.54mm_Vertical",
+   "pins": [
+    [
+     34.75,
+     -6.35
+    ],
+    [
+     32.21,
+     -6.35
+    ],
+    [
+     29.669999999999998,
+     -6.35
+    ],
+    [
+     27.13,
+     -6.35
+    ]
+   ],
+   "nets": [
+    "GND",
+    "5V",
+    "TRIG LR",
+    "ECHO L raw"
+   ],
+   "show_ref": false,
+   "label": "SL",
+   "pinnames": [
+    "GND",
+    "5V",
+    "TRIG",
+    "ECHO"
+   ]
+  },
+  {
+   "ref": "J_SONARRt",
+   "value": "SONAR Rt",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x04_P2.54mm_Vertical",
+   "pins": [
+    [
+     34.75,
+     -8.89
+    ],
+    [
+     32.21,
+     -8.89
+    ],
+    [
+     29.669999999999998,
+     -8.89
+    ],
+    [
+     27.13,
+     -8.89
+    ]
+   ],
+   "nets": [
+    "GND",
+    "5V",
+    "TRIG LR",
+    "ECHO Rt raw"
+   ],
+   "show_ref": false,
+   "label": "SRt",
+   "pinnames": [
+    "GND",
+    "5V",
+    "TRIG",
+    "ECHO"
+   ]
+  },
+  {
+   "ref": "J_LINE",
+   "value": "LINE",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x08_P2.54mm_Vertical",
+   "pins": [
+    [
+     34.75,
+     -11.43
+    ],
+    [
+     34.75,
+     -13.969999999999999
+    ],
+    [
+     34.75,
+     -16.509999999999998
+    ],
+    [
+     34.75,
+     -19.05
+    ],
+    [
+     34.75,
+     -21.59
+    ],
+    [
+     34.75,
+     -24.13
+    ],
+    [
+     34.75,
+     -26.67
+    ],
+    [
+     34.75,
+     -29.21
+    ]
+   ],
+   "nets": [
+    "GND",
+    "5V",
+    "LINE 1",
+    "LINE 2",
+    "LINE 3",
+    "LINE 4",
+    "LINE 5",
+    "LINE 6"
+   ],
+   "show_ref": false,
+   "label": "LINE",
+   "pinnames": [
+    "GND",
+    "5V",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "ref": "RL1",
+   "value": "2.2k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     29.669999999999998,
+     -16.509999999999998
+    ],
+    [
+     32.21,
+     -16.509999999999998
+    ]
+   ],
+   "nets": [
+    "LINE 1 PCF",
+    "LINE 1"
+   ],
+   "show_ref": false,
+   "label": "2.2k",
+   "pinnames": [
+    "LINE 1 PCF",
+    "LINE 1"
+   ]
+  },
+  {
+   "ref": "RL2",
+   "value": "2.2k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     29.669999999999998,
+     -19.05
+    ],
+    [
+     32.21,
+     -19.05
+    ]
+   ],
+   "nets": [
+    "LINE 2 PCF",
+    "LINE 2"
+   ],
+   "show_ref": false,
+   "label": "2.2k",
+   "pinnames": [
+    "LINE 2 PCF",
+    "LINE 2"
+   ]
+  },
+  {
+   "ref": "RL3",
+   "value": "2.2k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     29.669999999999998,
+     -21.59
+    ],
+    [
+     32.21,
+     -21.59
+    ]
+   ],
+   "nets": [
+    "LINE 3 PCF",
+    "LINE 3"
+   ],
+   "show_ref": false,
+   "label": "2.2k",
+   "pinnames": [
+    "LINE 3 PCF",
+    "LINE 3"
+   ]
+  },
+  {
+   "ref": "RL4",
+   "value": "2.2k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     29.669999999999998,
+     -24.13
+    ],
+    [
+     32.21,
+     -24.13
+    ]
+   ],
+   "nets": [
+    "LINE 4 PCF",
+    "LINE 4"
+   ],
+   "show_ref": false,
+   "label": "2.2k",
+   "pinnames": [
+    "LINE 4 PCF",
+    "LINE 4"
+   ]
+  },
+  {
+   "ref": "RL5",
+   "value": "2.2k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     29.669999999999998,
+     -26.67
+    ],
+    [
+     32.21,
+     -26.67
+    ]
+   ],
+   "nets": [
+    "LINE 5 PCF",
+    "LINE 5"
+   ],
+   "show_ref": false,
+   "label": "2.2k",
+   "pinnames": [
+    "LINE 5 PCF",
+    "LINE 5"
+   ]
+  },
+  {
+   "ref": "RL6",
+   "value": "2.2k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     29.669999999999998,
+     -29.21
+    ],
+    [
+     32.21,
+     -29.21
+    ]
+   ],
+   "nets": [
+    "LINE 6 PCF",
+    "LINE 6"
+   ],
+   "show_ref": false,
+   "label": "2.2k",
+   "pinnames": [
+    "LINE 6 PCF",
+    "LINE 6"
+   ]
+  },
+  {
+   "ref": "J_BTN",
+   "value": "BUTTONS",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x07_P2.54mm_Vertical",
+   "pins": [
+    [
+     -12.240000000000002,
+     26.67
+    ],
+    [
+     -12.240000000000002,
+     24.130000000000003
+    ],
+    [
+     -12.240000000000002,
+     21.590000000000003
+    ],
+    [
+     -12.240000000000002,
+     19.05
+    ],
+    [
+     -12.240000000000002,
+     16.51
+    ],
+    [
+     -12.240000000000002,
+     13.970000000000002
+    ],
+    [
+     -12.240000000000002,
+     11.430000000000001
+    ]
+   ],
+   "nets": [
+    "3V3",
+    "GND",
+    "START",
+    "CAL",
+    "BLUE",
+    "GREEN",
+    "RED-K"
+   ],
+   "show_ref": false,
+   "label": "BUTTONS",
+   "pinnames": [
+    "3V3",
+    "GND",
+    "START",
+    "CAL",
+    "BLUE",
+    "GREEN",
+    "RED-K"
+   ]
+  },
+  {
+   "ref": "J_SERVO",
+   "value": "SERVO",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x03_P2.54mm_Vertical",
+   "pins": [
+    [
+     -12.240000000000002,
+     6.350000000000001
+    ],
+    [
+     -12.240000000000002,
+     3.8100000000000023
+    ],
+    [
+     -12.240000000000002,
+     1.2700000000000031
+    ]
+   ],
+   "nets": [
+    "SERVO",
+    "5V5",
+    "GND"
+   ],
+   "show_ref": false,
+   "label": "SERVO",
+   "pinnames": [
+    "SIG",
+    "5V5",
+    "GND"
+   ]
+  },
+  {
+   "ref": "J_BACK",
+   "value": "BACKSTOP",
+   "lib": "Connector_PinHeader_2.54mm",
+   "fp": "PinHeader_1x02_P2.54mm_Vertical",
+   "pins": [
+    [
+     19.509999999999998,
+     31.75
+    ],
+    [
+     22.049999999999997,
+     31.75
+    ]
+   ],
+   "nets": [
+    "BACKSTOP",
+    "GND"
+   ],
+   "show_ref": false,
+   "label": "BACK",
+   "pinnames": [
+    "SIG",
+    "GND"
+   ]
+  },
+  {
+   "ref": "W_5VA",
+   "value": "5V in (ESP)",
+   "lib": "Connector_Wire",
+   "fp": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "pins": [
+    [
+     13.159999999999998,
+     32.766000000000005
+    ]
+   ],
+   "nets": [
+    "5V"
+   ],
+   "show_ref": false,
+   "label": "5V in (ESP)",
+   "pinnames": [
+    "5V"
+   ]
+  },
+  {
+   "ref": "W_5VB",
+   "value": "5V in (sensors)",
+   "lib": "Connector_Wire",
+   "fp": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "pins": [
+    [
+     32.21,
+     2.5400000000000027
+    ]
+   ],
+   "nets": [
+    "5V"
+   ],
+   "show_ref": false,
+   "label": "5V in (sensors)",
+   "pinnames": [
+    "5V"
+   ]
+  },
+  {
+   "ref": "W_GND1",
+   "value": "GND in",
+   "lib": "Connector_Wire",
+   "fp": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "pins": [
+    [
+     34.75,
+     2.5400000000000027
+    ]
+   ],
+   "nets": [
+    "GND"
+   ],
+   "show_ref": false,
+   "label": "GND in",
+   "pinnames": [
+    "GND"
+   ]
+  },
+  {
+   "ref": "W_VBAT",
+   "value": "VBAT in",
+   "lib": "Connector_Wire",
+   "fp": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "pins": [
+    [
+     6.809999999999999,
+     -32.512
+    ]
+   ],
+   "nets": [
+    "VBAT"
+   ],
+   "show_ref": false,
+   "label": "VBAT in",
+   "pinnames": [
+    "VBAT"
+   ]
+  },
+  {
+   "ref": "W_GNDP",
+   "value": "GND (battery -)",
+   "lib": "Connector_Wire",
+   "fp": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "pins": [
+    [
+     1.7299999999999986,
+     -32.512
+    ]
+   ],
+   "nets": [
+    "GND"
+   ],
+   "show_ref": false,
+   "label": "GND (battery -)",
+   "pinnames": [
+    "GND"
+   ]
+  },
+  {
+   "ref": "W_A01",
+   "value": "A01",
+   "lib": "Connector_Wire",
+   "fp": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "pins": [
+    [
+     -0.8100000000000023,
+     -32.512
+    ]
+   ],
+   "nets": [
+    "MOTOR A01"
+   ],
+   "show_ref": false,
+   "label": "A01",
+   "pinnames": [
+    "MOTOR A01"
+   ]
+  },
+  {
+   "ref": "W_A02",
+   "value": "A02",
+   "lib": "Connector_Wire",
+   "fp": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "pins": [
+    [
+     -3.3500000000000014,
+     -32.512
+    ]
+   ],
+   "nets": [
+    "MOTOR A02"
+   ],
+   "show_ref": false,
+   "label": "A02",
+   "pinnames": [
+    "MOTOR A02"
+   ]
+  },
+  {
+   "ref": "W_B02",
+   "value": "B02",
+   "lib": "Connector_Wire",
+   "fp": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "pins": [
+    [
+     -5.890000000000001,
+     -32.512
+    ]
+   ],
+   "nets": [
+    "MOTOR B02"
+   ],
+   "show_ref": false,
+   "label": "B02",
+   "pinnames": [
+    "MOTOR B02"
+   ]
+  },
+  {
+   "ref": "W_B01",
+   "value": "B01",
+   "lib": "Connector_Wire",
+   "fp": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "pins": [
+    [
+     -8.43,
+     -32.512
+    ]
+   ],
+   "nets": [
+    "MOTOR B01"
+   ],
+   "show_ref": false,
+   "label": "B01",
+   "pinnames": [
+    "MOTOR B01"
+   ]
+  },
+  {
+   "ref": "W_5V5",
+   "value": "5V5 in (LM2596 +)",
+   "lib": "Connector_Wire",
+   "fp": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "pins": [
+    [
+     -19.098,
+     3.8100000000000023
+    ]
+   ],
+   "nets": [
+    "5V5"
+   ],
+   "show_ref": false,
+   "label": "5V5 in (LM2596 +)",
+   "pinnames": [
+    "5V5"
+   ]
+  },
+  {
+   "ref": "W_GNDS",
+   "value": "GND (LM2596 -)",
+   "lib": "Connector_Wire",
+   "fp": "SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm",
+   "pins": [
+    [
+     -19.098,
+     0.0
+    ]
+   ],
+   "nets": [
+    "GND"
+   ],
+   "show_ref": false,
+   "label": "GND (LM2596 -)",
+   "pinnames": [
+    "GND"
+   ]
+  },
+  {
+   "ref": "RE1",
+   "value": "1k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     22.049999999999997,
+     -1.2699999999999996
+    ],
+    [
+     24.589999999999996,
+     -1.2699999999999996
+    ]
+   ],
+   "nets": [
+    "ECHO F",
+    "ECHO F raw"
+   ],
+   "show_ref": true
+  },
+  {
+   "ref": "RE2",
+   "value": "1k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     22.049999999999997,
+     -3.8099999999999987
+    ],
+    [
+     24.589999999999996,
+     -3.8099999999999987
+    ]
+   ],
+   "nets": [
+    "ECHO R",
+    "ECHO R raw"
+   ],
+   "show_ref": true
+  },
+  {
+   "ref": "RE3",
+   "value": "1k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     22.049999999999997,
+     -6.350000000000001
+    ],
+    [
+     24.589999999999996,
+     -6.350000000000001
+    ]
+   ],
+   "nets": [
+    "ECHO L",
+    "ECHO L raw"
+   ],
+   "show_ref": true
+  },
+  {
+   "ref": "RE4",
+   "value": "1k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     22.049999999999997,
+     -8.89
+    ],
+    [
+     24.589999999999996,
+     -8.89
+    ]
+   ],
+   "nets": [
+    "ECHO Rt",
+    "ECHO Rt raw"
+   ],
+   "show_ref": true
+  },
+  {
+   "ref": "RG1",
+   "value": "2.2k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     22.049999999999997,
+     1.2700000000000031
+    ],
+    [
+     19.509999999999998,
+     1.2700000000000031
+    ]
+   ],
+   "nets": [
+    "GND",
+    "ECHO F"
+   ],
+   "show_ref": true
+  },
+  {
+   "ref": "RG2",
+   "value": "2.2k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     19.509999999999998,
+     -3.8099999999999996
+    ],
+    [
+     19.509999999999998,
+     -1.2699999999999996
+    ]
+   ],
+   "nets": [
+    "ECHO R",
+    "GND"
+   ],
+   "show_ref": true
+  },
+  {
+   "ref": "RG3",
+   "value": "2.2k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     19.509999999999998,
+     -8.89
+    ],
+    [
+     19.509999999999998,
+     -6.350000000000001
+    ]
+   ],
+   "nets": [
+    "ECHO L",
+    "GND"
+   ],
+   "show_ref": true
+  },
+  {
+   "ref": "RG4",
+   "value": "2.2k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     22.049999999999997,
+     -11.43
+    ],
+    [
+     19.509999999999998,
+     -11.43
+    ]
+   ],
+   "nets": [
+    "ECHO Rt",
+    "GND"
+   ],
+   "show_ref": true
+  },
+  {
+   "ref": "RV1",
+   "value": "10k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     11.889999999999999,
+     -21.589999999999996
+    ],
+    [
+     11.889999999999999,
+     -19.049999999999997
+    ]
+   ],
+   "nets": [
+    "VBAT",
+    "VBAT sense"
+   ],
+   "show_ref": true
+  },
+  {
+   "ref": "RV2",
+   "value": "3.3k",
+   "lib": "Resistor_THT",
+   "fp": "R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical",
+   "pins": [
+    [
+     14.43,
+     -21.589999999999996
+    ],
+    [
+     14.43,
+     -19.049999999999997
+    ]
+   ],
+   "nets": [
+    "VBAT sense",
+    "GND"
+   ],
+   "show_ref": true
+  },
+  {
+   "ref": "C1",
+   "value": "470uF",
+   "lib": "Capacitor_THT",
+   "fp": "CP_Radial_D8.0mm_P2.50mm",
+   "pins": [
+    [
+     14.43,
+     -31.75
+    ],
+    [
+     14.43,
+     -29.21
+    ]
+   ],
+   "nets": [
+    "VBAT",
+    "GND"
+   ],
+   "show_ref": true
+  }
+ ],
+ "labels": [
+  {
+   "text": "IMU",
+   "x": 36.75,
+   "y": 26.67,
+   "h": 1.0
+  },
+  {
+   "text": "ToF L",
+   "x": 36.75,
+   "y": 24.130000000000003,
+   "h": 1.0
+  },
+  {
+   "text": "COLOUR",
+   "x": 36.75,
+   "y": 21.590000000000003,
+   "h": 1.0
+  },
+  {
+   "text": "ToF R",
+   "x": 36.75,
+   "y": 19.05,
+   "h": 1.0
+  },
+  {
+   "text": "PCF I2C",
+   "x": 36.75,
+   "y": 16.51,
+   "h": 1.0
+  },
+  {
+   "text": "ENC L",
+   "x": 36.75,
+   "y": 11.430000000000001,
+   "h": 1.0
+  },
+  {
+   "text": "ENC R",
+   "x": 36.75,
+   "y": 8.89,
+   "h": 1.0
+  },
+  {
+   "text": "GND",
+   "x": 34.75,
+   "y": 29.07,
+   "h": 0.7
+  },
+  {
+   "text": "3V3",
+   "x": 32.21,
+   "y": 29.07,
+   "h": 0.7
+  },
+  {
+   "text": "SDA",
+   "x": 29.669999999999998,
+   "y": 29.07,
+   "h": 0.7
+  },
+  {
+   "text": "SCL",
+   "x": 27.13,
+   "y": 29.07,
+   "h": 0.7
+  },
+  {
+   "text": "XSHUT",
+   "x": 24.59,
+   "y": 21.650000000000002,
+   "h": 0.7
+  },
+  {
+   "text": "OUT",
+   "x": 29.669999999999998,
+   "y": 6.69,
+   "h": 0.7
+  },
+  {
+   "text": "SF",
+   "x": 36.75,
+   "y": -1.2699999999999996,
+   "h": 1.0
+  },
+  {
+   "text": "SR",
+   "x": 36.75,
+   "y": -3.8099999999999996,
+   "h": 1.0
+  },
+  {
+   "text": "SL",
+   "x": 36.75,
+   "y": -6.35,
+   "h": 1.0
+  },
+  {
+   "text": "SRt",
+   "x": 36.75,
+   "y": -8.89,
+   "h": 1.0
+  },
+  {
+   "text": "GND",
+   "x": 34.75,
+   "y": 1.1300000000000003,
+   "h": 0.7
+  },
+  {
+   "text": "5V",
+   "x": 32.21,
+   "y": 1.1300000000000003,
+   "h": 0.7
+  },
+  {
+   "text": "TRIG",
+   "x": 29.669999999999998,
+   "y": 1.1300000000000003,
+   "h": 0.7
+  },
+  {
+   "text": "ECHO",
+   "x": 27.13,
+   "y": 1.1300000000000003,
+   "h": 0.7
+  },
+  {
+   "text": "SONARS",
+   "x": 36.75,
+   "y": 2.2300000000000004,
+   "h": 1.0
+  },
+  {
+   "text": "LINE",
+   "x": 36.75,
+   "y": -19.05,
+   "h": 1.0
+  },
+  {
+   "text": "G",
+   "x": 32.01,
+   "y": -11.43,
+   "h": 0.6
+  },
+  {
+   "text": "5V",
+   "x": 32.01,
+   "y": -13.969999999999999,
+   "h": 0.6
+  },
+  {
+   "text": "1",
+   "x": 32.01,
+   "y": -16.509999999999998,
+   "h": 0.6
+  },
+  {
+   "text": "2",
+   "x": 32.01,
+   "y": -19.05,
+   "h": 0.6
+  },
+  {
+   "text": "3",
+   "x": 32.01,
+   "y": -21.59,
+   "h": 0.6
+  },
+  {
+   "text": "4",
+   "x": 32.01,
+   "y": -24.13,
+   "h": 0.6
+  },
+  {
+   "text": "5",
+   "x": 32.01,
+   "y": -26.67,
+   "h": 0.6
+  },
+  {
+   "text": "6",
+   "x": 32.01,
+   "y": -29.21,
+   "h": 0.6
+  },
+  {
+   "text": "BUTTONS",
+   "x": -14.840000000000002,
+   "y": 19.05,
+   "h": 1.0
+  },
+  {
+   "text": "3V3",
+   "x": -13.840000000000002,
+   "y": 26.67,
+   "h": 0.55
+  },
+  {
+   "text": "GND",
+   "x": -13.840000000000002,
+   "y": 24.130000000000003,
+   "h": 0.55
+  },
+  {
+   "text": "START",
+   "x": -13.840000000000002,
+   "y": 21.590000000000003,
+   "h": 0.55
+  },
+  {
+   "text": "CAL",
+   "x": -13.840000000000002,
+   "y": 19.05,
+   "h": 0.55
+  },
+  {
+   "text": "BLUE",
+   "x": -13.840000000000002,
+   "y": 16.51,
+   "h": 0.55
+  },
+  {
+   "text": "GREEN",
+   "x": -13.840000000000002,
+   "y": 13.970000000000002,
+   "h": 0.55
+  },
+  {
+   "text": "RED-K",
+   "x": -13.840000000000002,
+   "y": 11.430000000000001,
+   "h": 0.55
+  },
+  {
+   "text": "SERVO",
+   "x": -14.840000000000002,
+   "y": 3.8100000000000023,
+   "h": 1.0
+  },
+  {
+   "text": "SIG",
+   "x": -13.840000000000002,
+   "y": 6.350000000000001,
+   "h": 0.55
+  },
+  {
+   "text": "5V5",
+   "x": -13.840000000000002,
+   "y": 3.8100000000000023,
+   "h": 0.55
+  },
+  {
+   "text": "GND",
+   "x": -13.840000000000002,
+   "y": 1.2700000000000031,
+   "h": 0.55
+  },
+  {
+   "text": "BACK",
+   "x": 17.709999999999997,
+   "y": 31.75,
+   "h": 1.0
+  },
+  {
+   "text": "5V in",
+   "x": 11.259999999999998,
+   "y": 32.766000000000005,
+   "h": 0.55
+  },
+  {
+   "text": "5V in",
+   "x": 30.310000000000002,
+   "y": 2.5400000000000027,
+   "h": 0.55
+  },
+  {
+   "text": "GND in",
+   "x": 32.85,
+   "y": 2.5400000000000027,
+   "h": 0.55
+  },
+  {
+   "text": "VBAT in",
+   "x": 4.909999999999998,
+   "y": -32.512,
+   "h": 0.55
+  },
+  {
+   "text": "GND",
+   "x": -0.17000000000000126,
+   "y": -32.512,
+   "h": 0.55
+  },
+  {
+   "text": "A01",
+   "x": -2.710000000000002,
+   "y": -32.512,
+   "h": 0.55
+  },
+  {
+   "text": "A02",
+   "x": -5.250000000000002,
+   "y": -32.512,
+   "h": 0.55
+  },
+  {
+   "text": "B02",
+   "x": -7.790000000000001,
+   "y": -32.512,
+   "h": 0.55
+  },
+  {
+   "text": "B01",
+   "x": -10.33,
+   "y": -32.512,
+   "h": 0.55
+  },
+  {
+   "text": "5V5 in",
+   "x": -20.997999999999998,
+   "y": 3.8100000000000023,
+   "h": 0.55
+  },
+  {
+   "text": "GND",
+   "x": -20.997999999999998,
+   "y": 0.0,
+   "h": 0.55
+  }
+ ],
+ "gpio": {
+  "SCL": "13",
+  "BACKSTOP": "12",
+  "SDA": "14",
+  "ENC L": "27",
+  "ENC R": "26",
+  "TRIG FR": "33",
+  "TRIG LR": "32",
+  "ECHO F": "35",
+  "ECHO R": "34",
+  "ECHO L": "39",
+  "ECHO Rt": "36",
+  "START": "15",
+  "CAL": "2",
+  "BLUE": "4",
+  "GREEN": "16",
+  "VBAT sense": "25",
+  "SERVO": "17",
+  "PWMA": "5",
+  "AIN2": "18",
+  "AIN1": "19",
+  "BIN1": "21",
+  "BIN2": "22",
+  "PWMB": "23"
+ }
+}

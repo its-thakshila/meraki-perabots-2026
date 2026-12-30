@@ -1,0 +1,9 @@
+near the board edge (0.80 mm): 30 mm F-F spacer: decks (42,27)
+near the board edge (0.80 mm): 30 mm F-F spacer: decks (42,-27)
+near the board edge (0.40 mm): HC-SR04 left
+near the board edge (0.40 mm): HC-SR04 right
+near the board edge (0.50 mm): M3 bolt head: LM2596 (-25.25,7.5)
+near the board edge (1.00 mm): 1000 uF servo capacitor (lying)
+CLASHES:
+  (2.1, 'plug J_ToFL', 'M3x8 bolt: servo cradle 35', None)
+  (1.3, 'plug J_IMU', 'M3x8 bolt: servo cradle 35', None)

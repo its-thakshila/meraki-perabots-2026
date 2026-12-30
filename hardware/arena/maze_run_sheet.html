@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maze run sheet</title>
+<meta name="claude:search" content="An editor for small robot mazes: click wall segments to build a layout, colour floor tiles, trace the path a robot took and pin notes to cells. Cells carry addresses like c1r1, and the page works out the tile counts and shortest-path turns, then produces a plain-text run report to copy. Looks like a black maze floor with white walls on a pale field sheet, with orange annotations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a workshop field sheet - plain, exact, quick to fill in between runs.
+   IDEA: the practice arena itself, drawn as it is built: black paper floor, white foam walls.
+   PICTURE: the maze, large and clickable; orange marks are what went wrong in the run.
+   COLOUR and TYPE: pale card ground, arena black, signal orange #ff5a1f for every annotation; Space Grotesk + Inter.
+   LAYOUT: tools strip, maze left with the cell inspector right, the report to copy below. */
+:root{color-scheme:light dark;--bg:light-dark(#f2f1eb,#121416);--card:light-dark(#fff,#1b1e21);--ink:light-dark(#121212,#ebebe6);--mute:light-dark(#62625d,#9a9b96);--line:light-dark(#d9d7cd,#33373b);--hot:#ff5a1f;--blue:#2f6fe4;--green:#1b9a4c;--red:#d3352b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(28px,4vw,40px);text-wrap:balance}h2{font-size:20px;margin-bottom:10px}
+.band{padding:clamp(18px,3vw,36px) max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.sub{color:var(--mute);margin:6px 0 0;max-width:64ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button:hover{border-color:var(--ink)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:600}
+select,input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px}
+textarea{width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px;resize:vertical}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.tools{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.hint{font-size:14px;color:var(--mute);margin:10px 0 0;min-height:1.5em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;margin-top:14px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.board{background:light-dark(#e6e4da,#0c0d0e);border-radius:16px;padding:10px}
+#maze{width:100%;height:auto;display:block;user-select:none;touch-action:manipulation}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.big{font-family:"Space Grotesk",sans-serif;font-size:30px;font-weight:700;line-height:1.1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}.kv b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{min-height:36px;font-size:14px;padding:0 10px;border-radius:18px}
+.muted{color:var(--mute);font-size:14px}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;line-height:1.35;margin:0;max-height:520px}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+#maze .seg{cursor:pointer}#maze:not(.segs) .seg{pointer-events:none}
+#maze .cellhit{cursor:pointer}#maze.segs .cellhit{cursor:default}
+#maze .seg:hover .hl{stroke:var(--hot);stroke-opacity:.55}
+@media(prefers-reduced-motion:no-preference){#maze .fresh{animation:pop .35s ease-out}@keyframes pop{from{opacity:.2}to{opacity:1}}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Maze run sheet</h1>
+        <p class="sub">Draw the maze as seen standing at the entry looking in. Columns <b>c1, c2…</b> go left to right, rows <b>r1, r2…</b> go away from you: the same addresses as the robot's log and the 9 × 4 competition maze (entry c1r1, exit at the far right corner).</p>
+      </div>
+      <div class="row">
+        <label class="f">Across (columns)<select id="cols"></select></label>
+        <label class="f">Deep (rows)<select id="rows"></select></label>
+        <label class="f">Preset<select id="preset"><option value="">Choose…</option><option value="4x3">Practice 4 × 3</option><option value="5x4">Practice 5 × 4</option><option value="4x4">Practice 4 × 4</option><option value="4x5">Practice 4 × 5</option><option value="9x4">Competition 9 × 4</option></select></label>
+      </div>
+    </div>
+    <div class="tools" role="toolbar" aria-label="Editing mode">
+      <div class="row" id="modes"></div>
+      <div class="row"><button id="undo" title="Ctrl+Z">Undo</button><button id="newrun" title="Keep walls and tiles, clear path, notes and marks">New run, same maze</button><button id="clearall">Clear maze</button></div>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="grid">
+      <div class="board"><svg id="maze" aria-label="Maze editor"></svg></div>
+      <div class="panel">
+        <div class="card">
+          <h2>Robot should report</h2>
+          <div id="answer"></div>
+        </div>
+        <div class="card" id="cellcard">
+          <h2 id="cname">No cell selected</h2>
+          <div id="cinfo" class="muted">Click a cell to see its walls and add a note.</div>
+          <div id="ceditor" hidden>
+            <div class="chips" id="chips"></div>
+            <textarea id="cnote" rows="3" placeholder="What happened in this cell?"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:26px">
+      <section>
+        <h2>Report for Claude</h2>
+        <div class="row" style="margin-bottom:10px">
+          <input id="runname" placeholder="Run name, e.g. Run 3, 0.18 m/s" style="flex:1 1 220px">
+          <button class="go" id="copy">Copy for Claude</button><span id="copied" class="muted" aria-live="polite"></span>
+        </div>
+        <textarea id="general" rows="3" placeholder="Anything else about the run (battery, how it started, what it did at the end)…"></textarea>
+        <pre id="report" style="margin-top:10px"></pre>
+      </section>
+      <section>
+        <h2>Saved mazes</h2>
+        <p class="muted" style="margin-top:0">Kept in this browser only. Use the copied report to keep a run for good.</p>
+        <div class="row"><input id="savename" placeholder="Name this maze" style="flex:1 1 160px"><button id="save">Save</button></div>
+        <div class="row" style="margin-top:8px"><select id="saved" style="flex:1 1 160px"></select><button id="load">Load</button><button id="del">Delete</button></div>
+        <h2 style="margin-top:22px">Open a copied report</h2>
+        <textarea id="importtxt" rows="3" placeholder="Paste a report copied from this page (it ends with a CODE line)"></textarea>
+        <div class="row" style="margin-top:8px"><button id="import">Open it</button><span id="importmsg" class="muted" aria-live="polite"></span></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+const U = 100, M = 52, DN = ['E', 'N', 'W', 'S'];
+const MODES = [
+  ['walls', 'Walls', 'Click between two cells to add or remove a wall. The outer walls, entry and exit are fixed.'],
+  ['tiles', 'Tiles', 'Click a cell to cycle its floor: black → blue → green → red → black.'],
+  ['path', 'Robot path', 'Click the cells in the order the robot drove through them. Undo removes the last step.'],
+  ['notes', 'Notes', 'Click a cell, then pick a quick note or type what happened there.'],
+  ['issues', 'Wall mistakes', 'Click a wall position the robot got wrong: once = it saw a wall that is not there, twice = it missed a real wall, three times = clear.']];
+const CHIPS = ['stopped here', 'red LED on', 'hit a wall', 'wobbled / oscillated', 'turned the wrong way', 'reversed here', 'went past the centre', 'stopped short of the centre', 'skipped this cell', 'tile misread'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+const key = (c, r) => c + ',' + r, nm = (c, r) => 'c' + (c + 1) + 'r' + (r + 1);
+let S, mode = 'walls', sel = null, hist = [];
+
+function blank(C, R) {
+  const h = [], v = [];
+  for (let k = 0; k <= R; k++) h.push(Array.from({length: C}, () => k === 0 || k === R));
+  for (let k = 0; k <= C; k++) v.push(Array.from({length: R}, () => k === 0 || k === C));
+  h[0][0] = false; h[R][C - 1] = false;              // entry under c1r1, exit over the far right corner
+  return {C, R, h, v, tiles: {}, notes: {}, path: [], issues: {}, run: '', general: ''};
+}
+function resize(C, R) {
+  const o = S, n = blank(C, R);
+  for (let k = 1; k < Math.min(R, o.R); k++) for (let c = 0; c < Math.min(C, o.C); c++) n.h[k][c] = o.h[k][c];
+  for (let k = 1; k < Math.min(C, o.C); k++) for (let r = 0; r < Math.min(R, o.R); r++) n.v[k][r] = o.v[k][r];
+  for (const [k, t] of Object.entries(o.tiles)) { const [c, r] = k.split(',').map(Number); if (c < C && r < R) n.tiles[k] = t; }
+  for (const [k, t] of Object.entries(o.notes)) { const [c, r] = k.split(',').map(Number); if (c < C && r < R) n.notes[k] = t; }
+  n.path = o.path.filter(([c, r]) => c < C && r < R);
+  n.run = o.run; n.general = o.general;
+  S = n; sel = null;
+}
+const fixedH = k => k === 0 || k === S.R, fixedV = k => k === 0 || k === S.C;
+function wall(c, r, d) {
+  if (d === 0) return S.v[c + 1][r];
+  if (d === 1) return S.h[r + 1][c];
+  if (d === 2) return S.v[c][r];
+  return S.h[r][c];
+}
+const inside = (c, r) => c >= 0 && r >= 0 && c < S.C && r < S.R;
+const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1];
+const wallStr = (c, r) => [0, 1, 2, 3].filter(d => wall(c, r, d)).map(d => DN[d]).join('') || '-';
+const segName = k => { const p = k.split(':'), a = +p[1], b = +p[2];
+  if (p[0] === 'h') return a === 0 ? nm(b, 0) + ' S' : nm(b, a - 1) + ' N';
+  return a === 0 ? nm(0, b) + ' W' : nm(a - 1, b) + ' E'; };
+
+function push() { hist.push(JSON.stringify(S)); if (hist.length > 150) hist.shift(); }
+function save() { try { localStorage.setItem('mazeSheet.current', JSON.stringify(S)); } catch (e) {} }
+function change(fn) { push(); fn(); save(); render(); }
+
+// shortest path and turns, exactly as the firmware counts them (maze.cpp shortest_turns)
+function solve() {
+  const C = S.C, R = S.R, dist = new Map([[key(0, 0), 0]]), q = [[0, 0]];
+  const open = (c, r) => [0, 1, 2, 3].filter(d => !wall(c, r, d) && inside(c + DX[d], r + DY[d]));
+  while (q.length) { const [c, r] = q.shift();
+    for (const d of open(c, r)) { const k = key(c + DX[d], r + DY[d]); if (!dist.has(k)) { dist.set(k, dist.get(key(c, r)) + 1); q.push([c + DX[d], r + DY[d]]); } } }
+  const ek = key(C - 1, R - 1);
+  const reach = dist.size;
+  if (!dist.has(ek)) return {ok: false, reach};
+  const memo = new Map();
+  const walk = (c, r, hd) => {                         // set of "left,right" from here to the exit
+    if (c === C - 1 && r === R - 1) return new Set(['0,0']);
+    const mk = key(c, r) + ':' + hd; if (memo.has(mk)) return memo.get(mk);
+    const out = new Set();
+    for (const d of open(c, r)) { const n = key(c + DX[d], r + DY[d]);
+      if (dist.get(n) === dist.get(key(c, r)) + 1) { const t = ((d - hd) % 4 + 4) % 4;
+        for (const s of walk(c + DX[d], r + DY[d], d)) { const [l, rr] = s.split(',').map(Number); out.add((l + (t === 1)) + ',' + (rr + (t === 3))); } } }
+    memo.set(mk, out); return out;
+  };
+  const opts = [...walk(0, 0, 1)].map(s => s.split(',').map(Number)).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  return {ok: true, len: dist.get(ek) + 1, opts, reach};
+}
+
+function render() {
+  const C = S.C, R = S.R, W = C * U + 2 * M, H = R * U + 2 * M, svg = $('maze');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.classList.toggle('segs', mode === 'walls' || mode === 'issues');
+  const X = c => M + c * U, Y = r => M + (R - r) * U;   // r1 at the bottom, the entry side
+  const visits = {};
+  S.path.forEach(([c, r], i) => (visits[key(c, r)] = visits[key(c, r)] || []).push(i + 1));
+  let g = `<rect x="${M}" y="${M}" width="${C * U}" height="${R * U}" fill="#101010"/>`;
+  const TC = {BLUE: 'var(--blue)', GREEN: 'var(--green)', RED: 'var(--red)'};
+  for (let c = 0; c < C; c++) for (let r = 0; r < R; r++) {
+    const k = key(c, r), x = X(c), y = Y(r + 1), t = S.tiles[k];
+    if (t) g += `<rect x="${x + 9}" y="${y + 9}" width="${U - 18}" height="${U - 18}" rx="4" fill="${TC[t]}"/>`;
+    g += `<text x="${x + 10}" y="${y + 24}" font-size="17" font-family="Inter,sans-serif" font-weight="600" fill="${t ? '#fff' : '#8d8d86'}">${nm(c, r)}</text>`;
+    if (S.notes[k]) g += `<circle cx="${x + U - 20}" cy="${y + 20}" r="11" fill="var(--hot)"/><text x="${x + U - 20}" y="${y + 26}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">!</text>`;
+    if (visits[k]) { const s = visits[k].join(','); g += `<text x="${x + U / 2}" y="${y + U - 14}" text-anchor="middle" font-size="${s.length > 6 ? 13 : 16}" font-family="Inter,sans-serif" font-weight="600" fill="var(--hot)">${esc(s)}</text>`; }
+    if (sel === k) g += `<rect x="${x + 4}" y="${y + 4}" width="${U - 8}" height="${U - 8}" fill="none" stroke="var(--hot)" stroke-width="4" rx="6"/>`;
+    g += `<rect class="cellhit" data-c="${c}" data-r="${r}" x="${x}" y="${y}" width="${U}" height="${U}" fill="transparent"/>`;
+  }
+  if (S.path.length > 1) g += `<polyline points="${S.path.map(([c, r]) => (X(c) + U / 2) + ',' + (Y(r + 1) + U / 2)).join(' ')}" fill="none" stroke="var(--hot)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>`;
+  if (S.path.length) { const [c, r] = S.path[S.path.length - 1]; g += `<circle cx="${X(c) + U / 2}" cy="${Y(r + 1) + U / 2}" r="9" fill="var(--hot)"/>`; }
+  const seg = (k, x1, y1, x2, y2, on, fixed) => {
+    const iss = S.issues[k]; let s = '';
+    s += on ? `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f4f4f0" stroke-width="9" stroke-linecap="square"/>`
+            : (fixed ? '' : `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#4a4a47" stroke-width="2" stroke-dasharray="6 8"/>`);
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    if (iss === 'false') s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--hot)" stroke-width="7" stroke-dasharray="10 8"/>`;
+    if (iss === 'missed') s += `<circle cx="${mx}" cy="${my}" r="14" fill="var(--hot)"/><path d="M${mx - 6} ${my - 6}L${mx + 6} ${my + 6}M${mx + 6} ${my - 6}L${mx - 6} ${my + 6}" stroke="#fff" stroke-width="3.5"/>`;
+    if (!fixed) s = `<g class="seg" data-k="${k}"><line class="hl" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="12"/>${s}<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="26"/></g>`;
+    return s;
+  };
+  for (let k = 0; k <= R; k++) for (let c = 0; c < C; c++) g += seg(`h:${k}:${c}`, X(c), Y(k), X(c + 1), Y(k), S.h[k][c], fixedH(k));
+  for (let k = 0; k <= C; k++) for (let r = 0; r < R; r++) g += seg(`v:${k}:${r}`, X(k), Y(r), X(k), Y(r + 1), S.v[k][r], fixedV(k));
+  const lab = 'font-family="Inter,sans-serif" font-size="15" fill="var(--mute)"';
+  g += `<path d="M${X(0) + U / 2} ${H - 6}V${Y(0) + 6}m-9 11l9-11 9 11" fill="none" stroke="var(--red)" stroke-width="4"/>`;
+  g += `<text x="${X(0) + U / 2 + 16}" y="${H - 14}" ${lab}>IN</text>`;
+  g += `<path d="M${X(C - 1) + U / 2} ${Y(R) - 4}V${8}m-9 11l9-11 9 11" fill="none" stroke="var(--green)" stroke-width="4"/>`;
+  g += `<text x="${X(C - 1) + U / 2 - 16}" y="${24}" text-anchor="end" ${lab}>OUT</text>`;
+  g += `<text x="${W / 2}" y="24" text-anchor="middle" ${lab}>N · away from the entry</text>`;
+  g += `<text x="${W - 14}" y="${H / 2}" text-anchor="middle" ${lab} transform="rotate(90 ${W - 14} ${H / 2})">E · robot's right</text>`;
+  g += `<text x="14" y="${H / 2}" text-anchor="middle" ${lab} transform="rotate(-90 14 ${H / 2})">W · robot's left</text>`;
+  svg.innerHTML = g;
+  renderSide();
+}
+
+function renderSide() {
+  const sol = solve();
+  let blue = 0, green = 0;
+  for (const t of Object.values(S.tiles)) { blue += t === 'BLUE'; green += t === 'GREEN'; }
+  let a = `<div class="row" style="gap:22px"><div><div class="big" style="color:var(--blue)">${blue}</div><div class="muted">blue</div></div><div><div class="big" style="color:var(--green)">${green}</div><div class="muted">green</div></div>`;
+  if (sol.ok) {
+    const [l, r] = sol.opts[0];
+    a += `<div><div class="big">${r} R · ${l} L</div><div class="muted">turns on the shortest path</div></div></div>`;
+    a += `<p class="muted" style="margin:10px 0 0">Shortest path ${sol.len} cells. ` + (sol.opts.length > 1 ? `<b style="color:var(--hot)">${sol.opts.length} shortest paths with different turns:</b> ${sol.opts.map(([l, r]) => r + 'R ' + l + 'L').join(', ')}. The robot uses the first.` : 'Only one answer for the turns.') + `</p>`;
+  } else a += `</div><p style="margin:10px 0 0;color:var(--hot);font-weight:600">The exit cannot be reached: check the walls. (${sol.reach} of ${S.C * S.R} cells reachable.)</p>`;
+  $('answer').innerHTML = a;
+  if (!sel) { $('cname').textContent = 'No cell selected'; $('cinfo').textContent = 'Click a cell to see its walls and add a note.'; $('ceditor').hidden = true; }
+  else {
+    const [c, r] = sel.split(',').map(Number), v = S.path.map((p, i) => key(p[0], p[1]) === sel ? i + 1 : 0).filter(Boolean);
+    $('cname').textContent = nm(c, r);
+    $('cinfo').innerHTML = `<div class="kv"><b>Walls</b><span>${wallStr(c, r)} <span class="muted">(robot log format: E N W S)</span></span><b>Floor</b><span>${S.tiles[sel] || 'BLACK'}</span><b>Path steps</b><span>${v.length ? v.join(', ') : 'not on the path'}</span></div>`;
+    $('ceditor').hidden = false;
+    if (document.activeElement !== $('cnote')) $('cnote').value = S.notes[sel] || '';
+  }
+  $('report').textContent = report(sol, blue, green);
+  if (document.activeElement !== $('runname')) $('runname').value = S.run || '';
+  if (document.activeElement !== $('general')) $('general').value = S.general || '';
+}
+
+function ascii() {
+  const C = S.C, R = S.R, L = [], tl = {BLUE: 'B', GREEN: 'G', RED: 'R'};
+  for (let r = R - 1; r >= 0; r--) {
+    let top = '+';
+    for (let c = 0; c < C; c++) top += (S.h[r + 1][c] ? '------' : (r === R - 1 && c === C - 1 ? ' OUT  ' : '      ')) + '+';
+    L.push(top);
+    let mid = S.v[0][r] ? '|' : ' ';
+    for (let c = 0; c < C; c++) { const n = nm(c, r); mid += (n + ' ' + (tl[S.tiles[key(c, r)]] || ' ')).padEnd(6).slice(0, 6) + (S.v[c + 1][r] ? '|' : ' '); }
+    L.push(mid);
+  }
+  let bot = '+';
+  for (let c = 0; c < C; c++) bot += (S.h[0][c] ? '------' : (c === 0 ? '  IN  ' : '      ')) + '+';
+  L.push(bot);
+  return L.join('\n');
+}
+function report(sol, blue, green) {
+  const L = [];
+  L.push(`MAZE RUN SHEET - ${S.C} across x ${S.R} deep` + (S.run ? ` - ${S.run}` : ''));
+  L.push('Seen from the entry: c = column left to right, r = row away from the entry (N = top). B/G/R = blue/green/red tile.');
+  L.push(ascii());
+  L.push('', 'Cells (walls in robot log order E N W S):');
+  for (let r = 0; r < S.R; r++) L.push(Array.from({length: S.C}, (_, c) => `${nm(c, r)} ${wallStr(c, r).padEnd(4)}${S.tiles[key(c, r)] ? ' ' + S.tiles[key(c, r)] : ''}`).join('   '));
+  L.push('', 'Expected answer: ' + `blue=${blue} green=${green}; ` + (sol.ok ? `shortest path ${sol.len} cells, ` + sol.opts.map(([l, r]) => `left=${l} right=${r}`).join(' OR ') : 'EXIT NOT REACHABLE on this layout'));
+  if (S.path.length) L.push('', 'Path the robot took: ' + S.path.map(([c, r]) => nm(c, r)).join(' > '));
+  const iss = Object.entries(S.issues);
+  if (iss.length) { L.push('', 'Wall mistakes:'); for (const [k, t] of iss) L.push(`  ${segName(k)}: ` + (t === 'false' ? 'robot saw a wall that is NOT there' : 'robot MISSED this real wall')); }
+  const notes = Object.entries(S.notes).filter(([, t]) => t.trim());
+  if (notes.length) { L.push('', 'Notes by cell:'); for (const [k, t] of notes) { const [c, r] = k.split(',').map(Number); L.push(`  ${nm(c, r)}: ${t.trim().replace(/\n+/g, '; ')}`); } }
+  if ((S.general || '').trim()) L.push('', 'General: ' + S.general.trim());
+  let code = ''; try { code = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); } catch (e) {}
+  L.push('', 'CODE:' + code);
+  return L.join('\n');
+}
+
+// ---- events
+$('modes').innerHTML = MODES.map(([k, t]) => `<button data-m="${k}">${t}</button>`).join('');
+function setMode(m) { mode = m; for (const b of $('modes').children) b.classList.toggle('on', b.dataset.m === m); $('hint').textContent = MODES.find(x => x[0] === m)[2]; render(); }
+$('modes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
+$('maze').addEventListener('click', e => {
+  const sg = e.target.closest('.seg');
+  if (sg && (mode === 'walls' || mode === 'issues')) {
+    const [t, a, b] = sg.dataset.k.split(':'); const A = +a, B = +b, k = sg.dataset.k;
+    if (mode === 'walls') change(() => { if (t === 'h') S.h[A][B] = !S.h[A][B]; else S.v[A][B] = !S.v[A][B]; });
+    else change(() => { const cur = S.issues[k]; if (!cur) S.issues[k] = 'false'; else if (cur === 'false') S.issues[k] = 'missed'; else delete S.issues[k]; });
+    return;
+  }
+  const ch = e.target.closest('.cellhit'); if (!ch) return;
+  const c = +ch.dataset.c, r = +ch.dataset.r, k = key(c, r);
+  if (mode === 'tiles') { const order = [undefined, 'BLUE', 'GREEN', 'RED']; change(() => { const n = order[(order.indexOf(S.tiles[k]) + 1) % 4]; if (n) S.tiles[k] = n; else delete S.tiles[k]; sel = k; }); }
+  else if (mode === 'path') change(() => { S.path.push([c, r]); sel = k; });
+  else { sel = sel === k && mode !== 'notes' ? null : k; render(); if (mode === 'notes') $('cnote').focus(); }
+});
+$('chips').innerHTML = CHIPS.map(t => `<button>${t}</button>`).join('');
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !sel) return;
+  change(() => { const cur = (S.notes[sel] || '').trim(); S.notes[sel] = cur ? cur + '; ' + b.textContent : b.textContent; }); });
+let typing = false;
+$('cnote').addEventListener('focus', () => { push(); typing = true; });
+$('cnote').addEventListener('input', () => { if (!sel) return; const v = $('cnote').value; if (v.trim()) S.notes[sel] = v; else delete S.notes[sel]; save(); render(); });
+$('runname').addEventListener('input', () => { S.run = $('runname').value; save(); renderSide(); });
+$('general').addEventListener('input', () => { S.general = $('general').value; save(); renderSide(); });
+$('undo').addEventListener('click', () => { if (!hist.length) return; S = JSON.parse(hist.pop()); if (sel && !inside(...sel.split(',').map(Number))) sel = null; syncSize(); save(); render(); });
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !/TEXTAREA|INPUT/.test(document.activeElement.tagName)) { e.preventDefault(); $('undo').click(); } });
+$('newrun').addEventListener('click', () => change(() => { S.path = []; S.notes = {}; S.issues = {}; S.run = ''; S.general = ''; sel = null; }));
+$('clearall').addEventListener('click', () => change(() => { S = blank(S.C, S.R); sel = null; }));
+for (let n = 2; n <= 9; n++) $('cols').insertAdjacentHTML('beforeend', `<option>${n}</option>`);
+for (let n = 2; n <= 6; n++) $('rows').insertAdjacentHTML('beforeend', `<option>${n}</option>`);
+function syncSize() { $('cols').value = S.C; $('rows').value = S.R; }
+$('cols').addEventListener('change', () => change(() => resize(+$('cols').value, S.R)));
+$('rows').addEventListener('change', () => change(() => resize(S.C, +$('rows').value)));
+$('preset').addEventListener('change', () => { const v = $('preset').value; if (!v) return; const [c, r] = v.split('x').map(Number); change(() => resize(c, r)); syncSize(); $('preset').value = ''; });
+$('copy').addEventListener('click', async () => {
+  const txt = $('report').textContent;
+  try { await navigator.clipboard.writeText(txt); $('copied').textContent = 'Copied - paste it in the chat.'; }
+  catch (e) { const rg = document.createRange(); rg.selectNodeContents($('report')); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); $('copied').textContent = 'Selected - press Ctrl+C.'; }
+  setTimeout(() => ($('copied').textContent = ''), 4000);
+});
+function savedAll() { try { return JSON.parse(localStorage.getItem('mazeSheet.saved') || '{}'); } catch (e) { return {}; } }
+function listSaved() { const s = savedAll(), names = Object.keys(s).sort();
+  $('saved').innerHTML = names.length ? names.map(n => `<option value="${esc(n)}">${esc(n)} (${s[n].C} × ${s[n].R})</option>`).join('') : '<option value="">Nothing saved yet</option>'; }
+$('save').addEventListener('click', () => { const n = $('savename').value.trim() || `Maze ${S.C}x${S.R}`; const s = savedAll(); s[n] = JSON.parse(JSON.stringify(S));
+  try { localStorage.setItem('mazeSheet.saved', JSON.stringify(s)); } catch (e) {} $('savename').value = ''; listSaved(); $('saved').value = n; });
+$('load').addEventListener('click', () => { const s = savedAll()[$('saved').value]; if (!s) return; change(() => { S = JSON.parse(JSON.stringify(s)); sel = null; }); syncSize(); });
+$('del').addEventListener('click', () => { const s = savedAll(); delete s[$('saved').value]; try { localStorage.setItem('mazeSheet.saved', JSON.stringify(s)); } catch (e) {} listSaved(); });
+function valid(o) { return o && Number.isInteger(o.C) && Number.isInteger(o.R) && o.C >= 2 && o.C <= 9 && o.R >= 2 && o.R <= 6 && Array.isArray(o.h) && o.h.length === o.R + 1 && Array.isArray(o.v) && o.v.length === o.C + 1; }
+function clean(o) { const n = blank(o.C, o.R);
+  for (let k = 1; k < o.R; k++) for (let c = 0; c < o.C; c++) n.h[k][c] = !!(o.h[k] || [])[c];
+  for (let k = 1; k < o.C; k++) for (let r = 0; r < o.R; r++) n.v[k][r] = !!(o.v[k] || [])[r];
+  const okc = k => /^\d+,\d+$/.test(k) && inside2(k, o);
+  for (const [k, t] of Object.entries(o.tiles || {})) if (okc(k) && ['BLUE', 'GREEN', 'RED'].includes(t)) n.tiles[k] = t;
+  for (const [k, t] of Object.entries(o.notes || {})) if (okc(k)) n.notes[k] = String(t);
+  for (const [k, t] of Object.entries(o.issues || {})) if (/^[hv]:\d+:\d+$/.test(k) && (t === 'false' || t === 'missed')) n.issues[k] = t;
+  n.path = (o.path || []).filter(p => Array.isArray(p) && inside2(p[0] + ',' + p[1], o)).map(p => [+p[0], +p[1]]);
+  n.run = String(o.run || ''); n.general = String(o.general || ''); return n; }
+function inside2(k, o) { const [c, r] = k.split(',').map(Number); return c >= 0 && r >= 0 && c < o.C && r < o.R; }
+$('import').addEventListener('click', () => {
+  const m = $('importtxt').value.match(/CODE:([A-Za-z0-9+/=]+)/);
+  try { const o = JSON.parse(decodeURIComponent(escape(atob(m[1])))); if (!valid(o)) throw 0;
+    change(() => { S = clean(o); sel = null; }); syncSize(); $('importmsg').textContent = 'Opened.'; $('importtxt').value = ''; }
+  catch (e) { $('importmsg').textContent = 'No valid CODE line found in that text.'; }
+});
+
+// start: last session's maze if there is one, else a blank 4 across x 3 deep practice maze (the current practice arena)
+try { const o = JSON.parse(localStorage.getItem('mazeSheet.current') || 'null'); S = valid(o) ? clean(o) : null; } catch (e) { S = null; }
+if (!S) S = blank(4, 3);
+syncSize(); listSaved(); setMode('walls');
+}
+</script>
+</body>
+</html>
