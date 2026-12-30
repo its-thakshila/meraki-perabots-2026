@@ -2,8 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Robot 3D model</title>
 <style>
-:root{--fg:#14172b;--line:#d9d6cc;--chip:#ffffffd9;--on:#1b2350;--onfg:#fff}
-@media (prefers-color-scheme:dark){:root{--fg:#eceef8;--line:#2f3352;--chip:#171a2ed9;--on:#e3b55a;--onfg:#1a1405}}
+:root{color-scheme:dark;--fg:#eceef8;--line:#2f3352;--chip:#171a2ed9;--on:#e3b55a;--onfg:#1a1405}
 html,body{margin:0;height:100%;overflow:hidden;background:transparent;font:14px/1.4 Inter,system-ui,sans-serif;color:var(--fg)}
 canvas{display:block;pointer-events:none}
 .bar{position:absolute;left:0;right:0;bottom:0;height:var(--barh);display:flex;gap:6px;flex-wrap:wrap;align-content:center;justify-content:center;padding:0 12px;box-sizing:border-box}
@@ -24,15 +23,10 @@ const cam = new THREE.PerspectiveCamera(30, innerWidth / H(), 1, 5000);
 
 // Hidden-line sketch: every part is an invisible depth "mask" (hides the lines behind it)
 // plus its outline edges. Small hardware is drawn fainter so the main shapes read first.
-const dark = matchMedia("(prefers-color-scheme: dark)");
-const INK = { dark: [0xeef0fa, 0xe3b55a], light: [0x14172b, 0xb07d1e] };
 const mask = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
-const mainLine = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.95 });
-const fineLine = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.35 });
-const accentLine = new THREE.LineBasicMaterial({ transparent: true, opacity: 1 });
-function theme() { const [ink, acc] = dark.matches ? INK.dark : INK.light;
-  mainLine.color.set(ink); fineLine.color.set(ink); accentLine.color.set(acc); }
-theme(); dark.addEventListener ? dark.addEventListener("change", theme) : dark.addListener(theme);
+const mainLine = new THREE.LineBasicMaterial({ color: 0xeef0fa, transparent: true, opacity: 0.95 });
+const fineLine = new THREE.LineBasicMaterial({ color: 0xeef0fa, transparent: true, opacity: 0.35 });
+const accentLine = new THREE.LineBasicMaterial({ color: 0xe3b55a, transparent: true, opacity: 1 });
 const FINE = /bolt|nut|screw|spacer|stud|washer|shim|pin \d|pin head|hinge pin|lead$|wire pad|resistor|header|socket|plug|crystal/;
 
 const root = new THREE.Group(); root.rotation.x = 0; scene.add(root);

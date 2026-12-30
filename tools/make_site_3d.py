@@ -4,10 +4,18 @@
 
 Reads the tessellated assembly that hardware/assembly/make_robot_3d.py wrote into
 hardware/assembly/out/robot_3d.html and writes a presentation-only viewer: a hidden-line
-3-D sketch (light lines on dark pages, dark lines on light pages) that turns slowly on its
-own, with no drag or zoom. Buttons switch the three gripper poses."""
+3-D sketch (light lines on the dark page) that turns slowly on its
+own, with no drag or zoom. Buttons switch the three gripper poses.
+
+Also writes docs/gripper3d.html (the gripper alone, two poses) and docs/pcb3d.html (the main
+circuit board, exported with KiCad's own 3-D part models; needs KiCad 10 installed)."""
 import json
+import math
 import os
+import struct
+import subprocess
+import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "hardware", "assembly", "out", "robot_3d.html")
@@ -18,8 +26,7 @@ HTML = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Robot 3D model</title>
 <style>
-:root{--fg:#14172b;--line:#d9d6cc;--chip:#ffffffd9;--on:#1b2350;--onfg:#fff}
-@media (prefers-color-scheme:dark){:root{--fg:#eceef8;--line:#2f3352;--chip:#171a2ed9;--on:#e3b55a;--onfg:#1a1405}}
+:root{color-scheme:dark;--fg:#eceef8;--line:#2f3352;--chip:#171a2ed9;--on:#e3b55a;--onfg:#1a1405}
 html,body{margin:0;height:100%;overflow:hidden;background:transparent;font:14px/1.4 Inter,system-ui,sans-serif;color:var(--fg)}
 canvas{display:block;pointer-events:none}
 .bar{position:absolute;left:0;right:0;bottom:0;height:var(--barh);display:flex;gap:6px;flex-wrap:wrap;align-content:center;justify-content:center;padding:0 12px;box-sizing:border-box}
@@ -40,15 +47,10 @@ const cam = new THREE.PerspectiveCamera(30, innerWidth / H(), 1, 5000);
 
 // Hidden-line sketch: every part is an invisible depth "mask" (hides the lines behind it)
 // plus its outline edges. Small hardware is drawn fainter so the main shapes read first.
-const dark = matchMedia("(prefers-color-scheme: dark)");
-const INK = { dark: [0xeef0fa, 0xe3b55a], light: [0x14172b, 0xb07d1e] };
 const mask = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
-const mainLine = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.95 });
-const fineLine = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.35 });
-const accentLine = new THREE.LineBasicMaterial({ transparent: true, opacity: 1 });
-function theme() { const [ink, acc] = dark.matches ? INK.dark : INK.light;
-  mainLine.color.set(ink); fineLine.color.set(ink); accentLine.color.set(acc); }
-theme(); dark.addEventListener ? dark.addEventListener("change", theme) : dark.addListener(theme);
+const mainLine = new THREE.LineBasicMaterial({ color: 0xeef0fa, transparent: true, opacity: 0.95 });
+const fineLine = new THREE.LineBasicMaterial({ color: 0xeef0fa, transparent: true, opacity: 0.35 });
+const accentLine = new THREE.LineBasicMaterial({ color: 0xe3b55a, transparent: true, opacity: 1 });
 const FINE = /bolt|nut|screw|spacer|stud|washer|shim|pin \d|pin head|hinge pin|lead$|wire pad|resistor|header|socket|plug|crystal/;
 
 const root = new THREE.Group(); root.rotation.x = 0; scene.add(root);
@@ -105,8 +107,7 @@ GRIP_HTML = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gripper 3D sketch</title>
 <style>
-:root{--fg:#14172b;--mut:#5b6075}
-@media (prefers-color-scheme:dark){:root{--fg:#eceef8;--mut:#a3a8c2}}
+:root{color-scheme:dark;--fg:#eceef8;--mut:#a3a8c2}
 html,body{margin:0;height:100%;overflow:hidden;background:transparent;font:14px/1.4 Inter,system-ui,sans-serif;color:var(--fg)}
 canvas{display:block;position:absolute;inset:0;pointer-events:none}
 .lab{position:absolute;text-align:center;pointer-events:none}
@@ -120,14 +121,11 @@ const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.setSize(innerWidth, innerHeight); ren.setScissorTest(true);
 document.body.appendChild(ren.domElement);
 
-const dark = matchMedia("(prefers-color-scheme: dark)");
 const mask = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
 const ink = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.95 });
 const faint = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.35 });
 const gold = new THREE.LineBasicMaterial();
-function theme() { ink.color.set(dark.matches ? 0xeef0fa : 0x14172b); faint.color.set(ink.color);
-  gold.color.set(dark.matches ? 0xe3b55a : 0xb07d1e); }
-theme(); dark.addEventListener ? dark.addEventListener("change", theme) : dark.addListener(theme);
+ink.color.set(0xeef0fa); faint.color.set(0xeef0fa); gold.color.set(0xe3b55a);
 
 // geometry once; each pose panel gets its own meshes that share it
 const geo = D.map(p => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p.v, 3)); g.setIndex(p.i);
@@ -188,6 +186,160 @@ const t0 = performance.now();
 GRIP_OUT = os.path.join(ROOT, "docs", "gripper3d.html")
 
 
+PCB_HTML = r"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Main board 3D sketch</title>
+<style>
+:root{color-scheme:dark;--fg:#eceef8;--mut:#a3a8c2}
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;font:14px/1.4 Inter,system-ui,sans-serif;color:var(--fg)}
+canvas{display:block;pointer-events:none}
+.lab{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12.5px;color:var(--mut);pointer-events:none;transition:opacity .4s}
+.lab b{color:var(--fg);font-weight:600}
+</style></head><body>
+<div class="lab" id="lab"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const D = __DATA__;
+const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.setSize(innerWidth, innerHeight);
+document.body.appendChild(ren.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(28, innerWidth / innerHeight, 1, 3000);
+
+// Same hidden-line sketch as the robot: invisible depth masks plus outline edges.
+// The parts are in ink; the copper on the underside (traces and pads) is in gold.
+const mask = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
+const ink = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.95 });
+const faint = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.45 });
+const gold = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.95 });
+ink.color.set(0xeef0fa); faint.color.set(0xeef0fa); gold.color.set(0xe3b55a);
+
+const root = new THREE.Group(); scene.add(root);
+for (const p of D.parts) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(p.v, 3)); g.setIndex(p.i);
+  root.add(new THREE.Mesh(g, mask));
+  root.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 28), p.fine ? faint : ink));
+}
+const cu = new THREE.BufferGeometry();
+cu.setAttribute("position", new THREE.Float32BufferAttribute(D.copper, 3));
+root.add(new THREE.LineSegments(cu, gold));
+
+const R = D.radius, lab = document.getElementById("lab");
+const TOP = "<b>Top</b> · sockets for the ESP32 and motor driver, a connector for every sensor";
+const BOT = "<b>Underside</b> · the copper traces, all on one layer";
+let side = "";
+function place(yaw, pitch) {
+  const fov = THREE.MathUtils.degToRad(cam.fov) / 2, fit = Math.min(1, cam.aspect);
+  const d = R / Math.sin(fov) / fit * 0.9;
+  cam.position.set(d * Math.cos(pitch) * Math.sin(yaw), d * Math.sin(pitch), d * Math.cos(pitch) * Math.cos(yaw));
+  cam.lookAt(0, 0, 0);
+  const s = pitch >= 0 ? TOP : BOT;
+  if (s !== side) { side = s; lab.innerHTML = s; }
+}
+addEventListener("resize", () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); ren.setSize(innerWidth, innerHeight); });
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const t0 = performance.now();
+(function loop(t) {
+  requestAnimationFrame(loop);
+  const s = reduce ? 0 : ((t || t0) - t0) / 1000;
+  // turns slowly, and every half minute tips over to show the copper underneath
+  place(0.5 + s * 0.3, 0.12 + 0.72 * Math.cos(s * 2 * Math.PI / 30));
+  ren.render(scene, cam);
+})();
+</script></body></html>
+"""
+PCB_OUT = os.path.join(ROOT, "docs", "pcb3d.html")
+PCB_SRC = os.path.join(ROOT, "hardware", "pcb", "out", "perabot_main.kicad_pcb")
+KICAD_CLI = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "KiCad", "10.0", "bin", "kicad-cli.exe")
+FINE_PCB = ("PinHeader", "R_Axial")          # small parts drawn fainter, so the board and sockets read first
+
+
+def _glb(path):
+    """Minimal GLB reader: yields (node name, mesh name, world-space vertices, triangle indices)."""
+    import numpy as np
+    b = open(path, "rb").read()
+    n = struct.unpack("<I", b[12:16])[0]
+    J, B = json.loads(b[20:20 + n]), b[20 + n + 8:]
+
+    def acc(i):
+        a = J["accessors"][i]; bv = J["bufferViews"][a["bufferView"]]
+        k = {"SCALAR": 1, "VEC3": 3}[a["type"]]
+        dt = {5126: np.float32, 5125: np.uint32, 5123: np.uint16}[a["componentType"]]
+        arr = np.frombuffer(B, dt, a["count"] * k, bv.get("byteOffset", 0) + a.get("byteOffset", 0))
+        return arr.reshape(-1, k) if k > 1 else arr
+
+    def mat(node):
+        if "matrix" in node:
+            return np.array(node["matrix"], float).reshape(4, 4).T
+        x, y, z, w = node.get("rotation", (0, 0, 0, 1))
+        r = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                      [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+        m = np.eye(4); m[:3, :3] = r * np.array(node.get("scale", (1, 1, 1)))
+        m[:3, 3] = node.get("translation", (0, 0, 0))
+        return m
+
+    def walk(i, parent, name):
+        node = J["nodes"][i]; m = parent @ mat(node); name = node.get("name", name)
+        if "mesh" in node:
+            mesh = J["meshes"][node["mesh"]]; vs, ix, off = [], [], 0
+            for pr in mesh["primitives"]:
+                v = acc(pr["attributes"]["POSITION"]).astype(float)
+                vs.append(v @ m[:3, :3].T + m[:3, 3]); ix.append(acc(pr["indices"]).astype(np.int64) + off); off += len(v)
+            yield name, mesh.get("name", ""), np.vstack(vs), np.concatenate(ix)
+        for c in node.get("children", []):
+            yield from walk(c, m, name)
+
+    for r in J["scenes"][J.get("scene", 0)]["nodes"]:
+        yield from walk(r, np.eye(4), "")
+
+
+def pcb3d():
+    import numpy as np
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from make_site_figures import sexp, kids, kid
+    with tempfile.TemporaryDirectory() as tmp:
+        glb = os.path.join(tmp, "board.glb")
+        subprocess.run([KICAD_CLI, "pcb", "export", "glb", "-f", "--subst-models", "-o", glb, PCB_SRC],
+                       check=True, capture_output=True)
+        meshes = list(_glb(glb))
+    allv = np.vstack([v for *_, v, _ in meshes]) * 1000.0                      # metres -> mm
+    board = [v for _, mn, v, _ in meshes if mn.endswith("_PCB")][0] * 1000.0
+    lo, hi = board.min(0), board.max(0)
+    c = np.array([(lo[0] + hi[0]) / 2, 0.0, (lo[2] + hi[2]) / 2])
+    parts = []
+    for node, mn, v, ix in meshes:
+        q = np.round((v * 1000.0 - c) * 100).astype(np.int64)                  # 0.01 mm grid, merge duplicates
+        uq, inv = np.unique(q, axis=0, return_inverse=True)
+        tri = inv.reshape(-1)[ix].reshape(-1, 3)
+        tri = tri[(tri[:, 0] != tri[:, 1]) & (tri[:, 1] != tri[:, 2]) & (tri[:, 0] != tri[:, 2])]
+        parts.append({"n": node or mn, "fine": any(k in mn for k in FINE_PCB),
+                      "v": (uq / 100.0).round(2).ravel().tolist(), "i": tri.ravel().tolist()})
+    # copper on the underside, from the board file: trace centre lines and pad outlines
+    pcb = sexp(open(PCB_SRC, encoding="utf-8").read())
+    y = round(lo[1] - 0.04, 2)
+    P = lambda x, z: [round(x - c[0], 2), y, round(z - c[2], 2)]
+    cu = []
+    for seg in kids(pcb, "segment"):
+        cu += P(*map(float, kid(seg, "start")[1:3])) + P(*map(float, kid(seg, "end")[1:3]))
+    for fp in kids(pcb, "footprint"):
+        at = kid(fp, "at"); fx, fy = float(at[1]), float(at[2]); fr = float(at[3]) if len(at) > 3 else 0.0
+        co, si = math.cos(math.radians(fr)), math.sin(math.radians(fr))
+        for pad in kids(fp, "pad"):
+            pa = kid(pad, "at"); px, py = float(pa[1]), float(pa[2])
+            ax, ay = fx + px * co + py * si, fy - px * si + py * co
+            r = min(float(v) for v in kid(pad, "size")[1:3]) / 2
+            ring = [(ax + r * math.cos(k * math.pi / 8), ay + r * math.sin(k * math.pi / 8)) for k in range(17)]
+            for (a1, b1), (a2, b2) in zip(ring, ring[1:]):
+                cu += P(a1, b1) + P(a2, b2)
+    radius = float(np.linalg.norm(allv.max(0) - allv.min(0)) / 2)
+    data = {"parts": parts, "copper": cu, "radius": round(radius, 1)}
+    open(PCB_OUT, "w", encoding="utf-8").write(PCB_HTML.replace("__DATA__", json.dumps(data, separators=(",", ":"))))
+    print(f"{len(parts)} parts, {len(cu) // 6} copper lines -> {os.path.relpath(PCB_OUT, ROOT)} "
+          f"({os.path.getsize(PCB_OUT) / 1e6:.2f} MB)")
+
+
 def main():
     s = open(SRC, encoding="utf-8").read()
     i = s.index("const D = ") + len("const D = ")
@@ -203,6 +355,7 @@ def main():
             for p in data["parts"] if p["group"] in ("gripper", "piece")]
     open(GRIP_OUT, "w", encoding="utf-8").write(GRIP_HTML.replace("__DATA__", json.dumps(grip, separators=(",", ":"))))
     print(f"{len(grip)} parts -> {os.path.relpath(GRIP_OUT, ROOT)} ({os.path.getsize(GRIP_OUT) / 1e6:.2f} MB)")
+    pcb3d()
 
 
 if __name__ == "__main__":

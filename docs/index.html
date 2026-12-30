@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="640">
 <meta property="og:url" content="https://its-thakshila.github.io/meraki-perabots-2026/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1b2350">
+<meta name="theme-color" content="#0b0e1d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e3b55a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9H4.5a2.5 2.5 0 0 1 0-5H6'/%3E%3Cpath d='M18 9h1.5a2.5 2.5 0 0 0 0-5H18'/%3E%3Cpath d='M4 22h16'/%3E%3Cpath d='M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22'/%3E%3Cpath d='M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22'/%3E%3Cpath d='M18 2H6v7a6 6 0 0 0 12 0V2Z'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="images/web/img_1140-1100.webp" imagesrcset="images/web/img_1140-640.webp 640w, images/web/img_1140-1100.webp 1100w, images/web/img_1140-1600.webp 1600w" imagesizes="(max-width: 1024px) 100vw, 64vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,30 +21,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f6f2;
-    --surface: #ffffff;
-    --ink: #14172b;
-    --muted: #5b6075;
-    --line: #e3e1da;
-    --navy: #1b2350;
-    --gold: #c8962e;
-    --gold-soft: #f4e7c8;
-    --accent: #2f5bea;
+    color-scheme: dark;
+    --bg: #0f1120;
+    --surface: #171a2e;
+    --ink: #eceef8;
+    --muted: #a3a8c2;
+    --line: #2a2e48;
+    --navy: #0b0e1d;
+    --gold: #e3b55a;
+    --gold-soft: #3a3020;
+    --accent: #7c9bff;
     --radius: 14px;
     --max: 1120px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0f1120;
-      --surface: #171a2e;
-      --ink: #eceef8;
-      --muted: #a3a8c2;
-      --line: #2a2e48;
-      --navy: #0b0e1d;
-      --gold: #e3b55a;
-      --gold-soft: #3a3020;
-      --accent: #7c9bff;
-    }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -232,6 +220,9 @@
   .zoom { display: block; cursor: zoom-in; }
   .viewer.grip { height: 380px; margin-top: 0; border: 0; background: none; }
   @media (max-width: 560px) { .viewer.grip { height: 640px; } }
+  .pcb-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+  .viewer.pcb { height: 440px; margin-top: 0; border: 0; background: none; }
+  @media (max-width: 760px) { .pcb-pair { grid-template-columns: 1fr; gap: 12px; } .viewer.pcb { height: 380px; } }
   .feature { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line); }
   .feature-text { max-width: 760px; }
   .feature-text p { color: var(--muted); }
@@ -249,7 +240,7 @@
 
   /* ---------- loading screen ---------- */
   .splash { display: none; }
-  .loading .splash, .splash.out { display: flex; position: fixed; inset: 0; z-index: 100; background: #0f1430; color: #fff;
+  .loading .splash, .splash.out { display: flex; position: fixed; inset: 0; z-index: 100; background: #0b0e1d; color: #fff;
     flex-direction: column; align-items: center; justify-content: center; gap: 18px; transition: opacity .5s ease, visibility .5s; }
   .splash.out { opacity: 0; visibility: hidden; }
   .splash .ico { width: 44px; height: 44px; color: #e3b55a; animation: pulse 1.4s ease-in-out infinite; }
@@ -418,13 +409,44 @@
   <div class="wrap">
     <div class="eyebrow">03 · Building it</div>
     <h2>Designed and made by us</h2>
-    <p class="lead">Everything on the robot was designed for this challenge: the chassis, the gripper, the wiring and the main circuit board. Before cutting a single part, we assembled the whole robot in 3D and checked every part for collisions.</p>
+    <p class="lead">Everything on the robot was designed for this challenge: the chassis, the wiring and the main circuit board, and the gripper. Before cutting a single part, we assembled the whole robot in 3D and checked every part for collisions.</p>
 
     <div class="viewer">
       <iframe src="robot3d.html" title="Interactive 3D model of the robot" loading="lazy"></iframe>
     </div>
     <p style="color:var(--muted);font-size:.88rem;margin-top:8px"><svg class="ico"><use href="#i-box"/></svg> The full CAD assembly: decks, sensors, main board and gripper. Switch between the gripper poses below the model.</p>
 
+    <div class="feature">
+      <div class="feature-text">
+        <div class="kicker">Structure</div>
+        <h3><svg class="ico"><use href="#i-layers"/></svg>A custom acrylic chassis</h3>
+        <p>We designed a two-deck chassis in code and laser-cut it from acrylic. Every sensor, the battery, the electronics and the gripper have their own place, so the robot stays inside the 20 cm limit.</p>
+      </div>
+      <figure>
+        <a class="zoom" href="images/chassis-decks.png" target="_blank" rel="noopener">
+          <img fetchpriority="low" decoding="async" class="diagram" src="images/chassis-decks.png" alt="Laser-cutting outlines of the round top deck and the bottom deck, with mounting holes and component footprints">
+        </a>
+        <figcaption>Laser-cut outlines of the two decks. Gold: where the battery, main board and other parts sit. Click to enlarge.</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature">
+      <div class="feature-text">
+        <div class="kicker">Electronics</div>
+        <h3><svg class="ico"><use href="#i-cpu"/></svg>Our own circuit board</h3>
+        <p>Our first electronics were hand-soldered on perfboard, which got crowded and prone to short circuits. So we designed our own <b>single-sided main board</b> in KiCad to replace it: the ESP32 and the motor driver plug into sockets, and <b>every sensor gets its own connector</b>.</p>
+        <p>With only one copper layer, routing 168 pads without crossings is a puzzle. We wrote <b>our own routing script</b> in Python to solve it, ending with <b>every connection routed and no jumper wires</b>.</p>
+      </div>
+      <figure>
+        <div class="pcb-pair">
+          <div class="viewer pcb">
+            <iframe src="pcb3d.html" title="Rotating 3D sketch of the main circuit board, showing the top side and the copper underneath" loading="lazy"></iframe>
+          </div>
+          <img fetchpriority="low" decoding="async" class="diagram" src="images/pcb.svg" alt="Top view of the main circuit board: board outline, pads and labels, with the copper traces drawn in gold">
+        </div>
+        <figcaption>The 3D view is made from our KiCad design with its real parts, and turns over every half minute to show the copper underneath. The flat drawing shows the layout from the top, with the copper traces in gold.</figcaption>
+      </figure>
+    </div>
     <div class="feature">
       <div class="feature-text">
         <div class="kicker">Mechanism</div>
@@ -440,23 +462,6 @@
       </figure>
     </div>
 
-    <div class="feature">
-      <div class="feature-text">
-        <div class="kicker">Structure</div>
-        <h3><svg class="ico"><use href="#i-layers"/></svg>A custom acrylic chassis</h3>
-        <p>We designed a two-deck chassis in code and laser-cut it from acrylic. Every sensor, the battery, the electronics and the gripper have their own place, so the robot stays inside the 20 cm limit.</p>
-        <p>We also designed and routed our own single-sided main circuit board, which replaced a messy hand-wired board.</p>
-      </div>
-      <figure>
-        <a class="zoom" href="images/chassis-decks-light.png" target="_blank" rel="noopener">
-          <picture>
-            <source srcset="images/chassis-decks-dark.png" media="(prefers-color-scheme: dark)">
-            <img fetchpriority="low" decoding="async" class="diagram" src="images/chassis-decks-light.png" alt="Laser-cutting outlines of the round top deck and the bottom deck, with mounting holes and component footprints">
-          </picture>
-        </a>
-        <figcaption>Laser-cut outlines of the two decks. Gold: where the battery, main board and other parts sit. Click to enlarge.</figcaption>
-      </figure>
-    </div>
   </div>
 </section>
 
@@ -486,26 +491,17 @@
     </div>
 
     <figure class="panel">
-      <picture>
-        <source srcset="images/sim-mission-dark.svg" media="(prefers-color-scheme: dark)">
-        <img fetchpriority="low" decoding="async" class="diagram" src="images/sim-mission-light.svg" alt="Top view of the whole arena with the robot's path through the obstacle field, the maze and the game board">
-      </picture>
+      <img fetchpriority="low" decoding="async" class="diagram" src="images/sim-mission.svg" alt="Top view of the whole arena with the robot's path through the obstacle field, the maze and the game board">
       <figcaption>A complete run in the simulator, drawn from the robot's true position (gold): obstacle field, full maze exploration, then the game board to END. Single-hatched squares are blue clue tiles, cross-hatched are green, dashed are the red start, transition and end strips. 162 seconds, zero collisions.</figcaption>
     </figure>
 
     <div class="grid-2 sim-pair" style="margin-top:28px;align-items:start">
       <figure class="panel">
-        <picture>
-          <source srcset="images/sim-s1-map-dark.svg" media="(prefers-color-scheme: dark)">
-          <img fetchpriority="low" decoding="async" class="diagram" src="images/sim-s1-map-light.svg" alt="The obstacle map the robot built in the obstacle field, compared with the real obstacles">
-        </picture>
+        <img fetchpriority="low" decoding="async" class="diagram" src="images/sim-s1-map.svg" alt="The obstacle map the robot built in the obstacle field, compared with the real obstacles">
         <figcaption>What the robot “saw”: the map it built from its sensors (solid) against the real obstacles (dashed), and the route it chose (gold).</figcaption>
       </figure>
       <figure class="panel">
-        <picture>
-          <source srcset="images/sim-arenas-dark.svg" media="(prefers-color-scheme: dark)">
-          <img fetchpriority="low" decoding="async" class="diagram" src="images/sim-arenas-light.svg" alt="Six randomly generated obstacle field layouts">
-        </picture>
+        <img fetchpriority="low" decoding="async" class="diagram" src="images/sim-arenas.svg" alt="Six randomly generated obstacle field layouts">
         <figcaption>Random obstacle fields: every test ran on a new, unseen layout.</figcaption>
       </figure>
     </div>

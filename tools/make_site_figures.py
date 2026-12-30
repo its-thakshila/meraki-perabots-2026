@@ -1,4 +1,4 @@
-"""Draw the website's diagrams as clean, theme-aware SVGs (docs/images/*.svg).
+"""Draw the website's diagrams as clean line sketches for its dark pages (docs/images/*.svg).
 
     python tools/make_site_figures.py
 
@@ -8,12 +8,13 @@ Data figures come from the repo itself:
   sim-s1-map.svg   the occupancy map the firmware built in Section 1 of that run
                    (controllers/perabot_main/s1_map.json) over the real obstacles
   sim-arenas.svg   six randomly generated obstacle fields (protos/ObstaclesR1..R6.proto)
-Engineering drawings (gripper GA, chassis decks) are cropped from hardware/ and written as
-light and dark PNGs (*-light.png / *-dark.png).
+  pcb.svg          the main circuit board (hardware/pcb/out/perabot_main.kicad_pcb)
+The chassis decks drawing is cropped from hardware/ and written as a PNG with light lines.
 
-Each SVG is written as -light.svg and -dark.svg (iPhone Safari ignores dark mode inside SVG
-images); the page picks one with <picture>."""
+Colours are written into the files as plain values (iPhone Safari ignores CSS variables
+and dark-mode rules inside SVG images)."""
 import json
+import math
 import os
 import re
 
@@ -40,11 +41,11 @@ text{font-family:Inter,system-ui,Segoe UI,sans-serif;fill:var(--ink)}
 # Clue tiles: blue = single hatch, green = cross hatch. Red strips / START / END: dashed outline.
 
 
-THEMES = {"light": ("#14172b", "#b07d1e"), "dark": ("#eef0fa", "#e3b55a")}
+INK, GOLD = "#eef0fa", "#e3b55a"        # light lines and gold accent on the site's dark background
 
 
 def svg(w, h, body, title):
-    # written once with placeholders; main() makes a -light and a -dark file from it
+    # written with placeholders; main() swaps in the plain colours
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">'
             f'<title>{title}</title>{STYLE}{body}</svg>\n')
 
@@ -167,26 +168,104 @@ def arenas():
     return svg(int(W), int(H), "".join(body), "Six randomly generated obstacle fields")
 
 
+# ------------------------------------------------------------------ main circuit board (KiCad file -> line drawing)
+def sexp(text):
+    """Tiny s-expression reader for the KiCad board file."""
+    tok = re.findall(r'\(|\)|"(?:[^"\\]|\\.)*"|[^\s()]+', text)
+    stack, cur = [], []
+    for t in tok:
+        if t == "(":
+            stack.append(cur); cur = []
+        elif t == ")":
+            done = cur; cur = stack.pop(); cur.append(done)
+        else:
+            cur.append(t[1:-1] if t.startswith('"') else t)
+    return cur[0]
+
+
+def kids(node, name):
+    return [c for c in node if isinstance(c, list) and c and c[0] == name]
+
+
+def kid(node, name):
+    k = kids(node, name)
+    return k[0] if k else None
+
+
+def pcb():
+    """Top view of the main board: outline, pads and labels in ink, the copper traces (bottom
+    layer, seen through the board) in gold."""
+    board = sexp(open(os.path.join(ROOT, "hardware", "pcb", "out", "perabot_main.kicad_pcb"), encoding="utf-8").read())
+    edges = [(float(kid(g, "start")[1]), float(kid(g, "start")[2]), float(kid(g, "end")[1]), float(kid(g, "end")[2]))
+             for g in kids(board, "gr_line") if kid(g, "layer")[1] == "Edge.Cuts"]
+    xs = [v for e in edges for v in (e[0], e[2])]
+    ys = [v for e in edges for v in (e[1], e[3])]
+    x0, y0 = min(xs), min(ys)
+    S, M = 11.0, 14                                       # px per mm, margin
+    W, H = (max(xs) - x0) * S + 2 * M, (max(ys) - y0) * S + 2 * M
+    T = lambda x, y: (M + (x - x0) * S, M + (y - y0) * S)
+    body = []
+    for a, b, c, d in edges:
+        p, q = T(a, b), T(c, d)
+        body.append(f'<line x1="{p[0]:.1f}" y1="{p[1]:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}" class="ln" stroke-width="2"/>')
+    for seg in kids(board, "segment"):
+        p, q = T(*map(float, kid(seg, "start")[1:3])), T(*map(float, kid(seg, "end")[1:3]))
+        w = float(kid(seg, "width")[1]) * S
+        body.append(f'<line x1="{p[0]:.1f}" y1="{p[1]:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}" stroke="var(--gold)" stroke-width="{w:.1f}" stroke-linecap="round" stroke-opacity=".9"/>')
+    for fp in kids(board, "footprint"):
+        at = kid(fp, "at"); fx, fy = float(at[1]), float(at[2]); fr = float(at[3]) if len(at) > 3 else 0.0
+        c, s_ = math.cos(math.radians(fr)), math.sin(math.radians(fr))
+        for pad in kids(fp, "pad"):
+            pa = kid(pad, "at"); px, py = float(pa[1]), float(pa[2]); pr = float(pa[3]) if len(pa) > 3 else fr
+            ax, ay = fx + px * c + py * s_, fy - px * s_ + py * c          # KiCad: y down, angles counter-clockwise
+            sx, sy = (float(v) for v in kid(pad, "size")[1:3])
+            cx, cy = T(ax, ay)
+            shape = pad[3] if len(pad) > 3 else "circle"
+            if shape == "circle" or abs(sx - sy) < 1e-6 and shape == "oval":
+                body.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{sx / 2 * S:.1f}" class="ln"/>')
+            else:
+                rx = min(sx, sy) / 2 * S if shape in ("oval", "roundrect") else 0.6
+                body.append(f'<rect x="{cx - sx / 2 * S:.1f}" y="{cy - sy / 2 * S:.1f}" width="{sx * S:.1f}" height="{sy * S:.1f}" rx="{rx:.1f}" '
+                            f'class="ln" transform="rotate({-pr:.0f} {cx:.1f} {cy:.1f})"/>')
+            dr = kid(pad, "drill")
+            if dr and len(dr) > 1:
+                try:
+                    body.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{float(dr[1]) / 2 * S:.1f}" class="fn"/>')
+                except ValueError:
+                    pass
+    for t in kids(board, "gr_text"):
+        if kid(t, "layer")[1] != "F.SilkS":
+            continue
+        at = kid(t, "at"); x, y = T(float(at[1]), float(at[2])); r = float(at[3]) if len(at) > 3 else 0.0
+        size = float(kid(kid(kid(t, "effects"), "font"), "size")[1]) * S
+        just = kid(kid(t, "effects"), "justify")
+        anchor = "start" if just and "left" in just else "end" if just and "right" in just else "middle"
+        text = t[1].replace("&", "&amp;").replace("<", "&lt;")
+        body.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size * 0.95:.1f}" text-anchor="{anchor}" dominant-baseline="central" '
+                    f'fill-opacity=".85" transform="rotate({-r:.0f} {x:.1f} {y:.1f})">{text}</text>')
+    return svg(int(W), int(H), "".join(body), "Main circuit board: outline, pads, labels and copper traces")
+
+
 # ------------------------------------------------------------------ engineering drawings -> web
 INK_DARK = (238, 240, 250)
-GOLD_LIGHT, GOLD_DARK = (176, 125, 30), (227, 181, 90)
+SURFACE = (23, 26, 46)                         # --surface on the site (#171a2e)
+GOLD_DARK = (227, 181, 90)
 FILLS = ((216, 240, 216), (255, 224, 138))   # flat area fills on the cutting sheet, not lines
 
 
 def drawing(src, box, name, scale=1.0):
-    """Crop a white-paper drawing and write it as a light and a dark line sketch (PNG).
+    """Crop a white-paper drawing and write it as a line sketch for the dark page (PNG).
 
-    All ink becomes one line colour (dark on light pages, light on dark pages); the red
+    All ink becomes one light line colour on the dark card colour; the red
     component outlines become the gold accent used across the site."""
-    from PIL import Image, ImageFilter
+    from PIL import Image
     im = Image.open(os.path.join(ROOT, src)).convert("RGB").crop(box)
     if scale != 1.0:
         im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
     w, h = im.size
     px = im.load()
-    light = Image.new("RGBA", (w, h))
     dark = Image.new("RGBA", (w, h))
-    lp, dp = light.load(), dark.load()
+    dp = dark.load()
     for y in range(h):
         for x in range(w):
             r, g, b = px[x, y]
@@ -194,21 +273,18 @@ def drawing(src, box, name, scale=1.0):
                 r = g = b = 255
             a = 255 - min(r, g, b)
             if a < 12:
-                lp[x, y] = dp[x, y] = (0, 0, 0, 0)
+                dp[x, y] = (0, 0, 0, 0)
                 continue
             k = 255 - a                                           # un-blend from white paper
             c = tuple(max(0, min(255, round((v - k) * 255 / a))) for v in (r, g, b))
             sat = max(c) - min(c)
             if sat > 90 and c[0] > c[2] + 60:                      # red outlines -> gold accent
-                lp[x, y] = GOLD_LIGHT + (a,)
                 dp[x, y] = GOLD_DARK + (a,)
             else:
-                lp[x, y] = (20, 23, 43, a)
                 dp[x, y] = INK_DARK + (a,)
-    paper = Image.new("RGBA", (w, h), (255, 255, 255, 255))      # light version on white, so "enlarge" reads anywhere
-    Image.alpha_composite(paper, light).convert("RGB").save(os.path.join(OUT, name + "-light.png"), optimize=True)
-    dark.save(os.path.join(OUT, name + "-dark.png"), optimize=True)
-    print("wrote docs/images/%s-light.png / -dark.png  %dx%d" % (name, w, h))
+    card = Image.new("RGBA", (w, h), SURFACE + (255,))           # on the page's card colour, so "enlarge" reads anywhere
+    Image.alpha_composite(card, dark).convert("RGB").save(os.path.join(OUT, name + ".png"), optimize=True)
+    print("wrote docs/images/%s.png  %dx%d" % (name, w, h))
 
 
 def drawings():
@@ -218,14 +294,11 @@ def drawings():
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("sim-mission", mission), ("sim-s1-map", s1_map), ("sim-arenas", arenas)):
-        doc = fn()
-        for theme, (ink, gold) in THEMES.items():
-            out = f"{name}-{theme}.svg"
-            doc_t = doc.replace("var(--ink)", ink).replace("var(--gold)", gold)   # plain colours, no CSS variables
-            doc_t = doc_t.replace("svg{--ink:INK;--gold:GOLD}", "")
-            open(os.path.join(OUT, out), "w", encoding="utf-8").write(doc_t)
-            print("wrote docs/images/" + out)
+    for name, fn in (("sim-mission", mission), ("sim-s1-map", s1_map), ("sim-arenas", arenas), ("pcb", pcb)):
+        doc = fn().replace("var(--ink)", INK).replace("var(--gold)", GOLD)   # plain colours, no CSS variables
+        doc = doc.replace("svg{--ink:INK;--gold:GOLD}", "")
+        open(os.path.join(OUT, name + ".svg"), "w", encoding="utf-8").write(doc)
+        print("wrote docs/images/%s.svg" % name)
     drawings()
 
 
