@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Meraki — PeraBots 2026 Champions</title>
+<meta name="description" content="How Team Meraki built a low-cost autonomous ESP32 robot and won the PeraBots 2026 championship.">
+<meta property="og:title" content="Team Meraki — PeraBots 2026 Champions">
+<meta property="og:description" content="A low-cost autonomous robot: obstacle mapping, maze exploration and a single-servo gripper, built on one ESP32.">
+<meta property="og:image" content="https://its-thakshila.github.io/meraki-perabots-2026/images/IMG_1140.JPG">
+<meta property="og:url" content="https://its-thakshila.github.io/meraki-perabots-2026/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b2350">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e3b55a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9H4.5a2.5 2.5 0 0 1 0-5H6'/%3E%3Cpath d='M18 9h1.5a2.5 2.5 0 0 0 0-5H18'/%3E%3Cpath d='M4 22h16'/%3E%3Cpath d='M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22'/%3E%3Cpath d='M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22'/%3E%3Cpath d='M18 2H6v7a6 6 0 0 0 12 0V2Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --ink: #14172b;
+    --muted: #5b6075;
+    --line: #e3e1da;
+    --navy: #1b2350;
+    --gold: #c8962e;
+    --gold-soft: #f4e7c8;
+    --accent: #2f5bea;
+    --radius: 14px;
+    --max: 1120px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1120;
+      --surface: #171a2e;
+      --ink: #eceef8;
+      --muted: #a3a8c2;
+      --line: #2a2e48;
+      --navy: #0b0e1d;
+      --gold: #e3b55a;
+      --gold-soft: #3a3020;
+      --accent: #7c9bff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  section, header { scroll-margin-top: 64px; }
+  @media (max-width: 760px) { section, header { scroll-margin-top: 92px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 Inter, system-ui, sans-serif;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--accent); }
+  h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; line-height: 1.15; margin: 0 0 .5em; }
+  h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
+  h3 { font-size: 1.2rem; }
+  p { margin: 0 0 1em; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+  section { padding: 72px 0; }
+  @media (max-width: 600px) { section { padding: 52px 0; } .feature figure { padding: 14px; } .panel { padding: 14px; } }
+  .eyebrow {
+    font: 600 .78rem/1 Inter, sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .lead { font-size: 1.12rem; color: var(--muted); max-width: 720px; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
+  nav .brand { font: 700 1rem "Space Grotesk", sans-serif; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; overflow-x: auto; }
+  nav ul a { color: var(--muted); text-decoration: none; font-size: .9rem; white-space: nowrap; }
+  nav ul a:hover { color: var(--ink); }
+  nav ul { scrollbar-width: none; } nav ul::-webkit-scrollbar { display: none; }
+  @media (max-width: 760px) {
+    nav .wrap { height: auto; flex-wrap: wrap; gap: 4px 16px; padding-top: 10px; padding-bottom: 10px; }
+    nav ul { width: 100%; gap: 18px; }
+  }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; color: #fff; background: var(--navy); min-height: calc(100vh - var(--navh, 57px)); min-height: calc(100svh - var(--navh, 57px)); display: flex; align-items: center; padding: 56px 0 104px; }
+  .hero .wrap { width: 100%; }
+  .hero-text { position: relative; z-index: 1; max-width: 560px; }
+  /* the team photo fills the right side and fades into the background on its left and bottom edges */
+  .hero figure { position: absolute; top: 0; right: 0; bottom: 0; width: 64%; margin: 0; }
+  .hero figure img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 35%; display: block;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 22%, #000 48%), linear-gradient(to bottom, #000 62%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 22%, #000 48%), linear-gradient(to bottom, #000 62%, transparent 100%);
+    mask-composite: intersect; border: 0; border-radius: 0; }
+  .hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.9rem); }
+  .hero p { font-size: 1.12rem; color: #e6e8f5; }
+  @media (max-width: 1024px) {
+    .hero { flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 0 0 64px; }
+    .hero figure { position: relative; width: 100%; flex: 1 1 auto; height: auto; min-height: 160px; max-height: 62svh; }
+    .hero .wrap { flex: none; }
+    .hero figure img { -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
+    .hero-text { margin-top: -40px; }
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold); color: #1a1405;
+    font-weight: 600; font-size: .85rem; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600; text-decoration: none;
+    background: #fff; color: #14172b;
+  }
+  .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: -48px; position: relative; z-index: 2; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .stat b { display: block; font: 700 2rem/1.1 "Space Grotesk", sans-serif; color: var(--ink); }
+  .stat span { color: var(--muted); font-size: .92rem; }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; } .stat { padding: 16px; } .stat b { font-size: 1.7rem; } }
+
+  /* cards & grids */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 860px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .card img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+  .card .body { padding: 18px 20px 20px; }
+  .card .num { font: 700 .8rem Inter, sans-serif; color: var(--gold); letter-spacing: .1em; }
+  .card p { color: var(--muted); margin: 0; }
+  figure { margin: 0; }
+  figure img { border-radius: var(--radius); border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: .88rem; margin-top: 8px; }
+
+  /* sensor list */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .chips li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: .92rem; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .compare div { border-radius: var(--radius); padding: 20px; border: 1px solid var(--line); background: var(--surface); }
+  .compare .ours { border-color: var(--gold); background: var(--gold-soft); }
+  .compare h3 { font-size: 1rem; }
+  .compare ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  @media (max-width: 600px) { .compare { grid-template-columns: 1fr; } }
+
+  .alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  /* sim steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0; }
+  .step { border-left: 3px solid var(--gold); padding: 4px 0 4px 16px; }
+  .step p { color: var(--muted); margin: 0; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+  /* problems */
+  .fixes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 28px; }
+  .fix { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .fix .p { font-weight: 600; }
+  .fix .s { color: var(--muted); margin: 6px 0 0; }
+  @media (max-width: 760px) { .fixes { grid-template-columns: 1fr; } }
+
+  /* timeline */
+  .timeline { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 6px; right: 6px; top: 5px; height: 2px; background: var(--line); }
+  .timeline li { position: relative; padding-top: 26px; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px var(--surface); }
+  .timeline li:last-child::before { width: 16px; height: 16px; top: -2px; box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px var(--gold); }
+  .timeline time { display: block; font-size: .8rem; color: var(--gold); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .timeline p { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+  @media (max-width: 760px) {
+    .timeline { grid-template-columns: 1fr; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+    .timeline::before { display: none; }
+    .timeline li { padding: 0 0 20px 22px; }
+    .timeline li::before { left: -7px; top: 4px; }
+    .timeline li:last-child::before { left: -9px; top: 2px; }
+  }
+
+  /* gallery */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; aspect-ratio: 3/2; }
+  .gallery .tall { grid-row: span 2; }
+  .gallery .tall img { aspect-ratio: auto; }
+  .gallery { grid-template-columns: 1fr 1.5fr 1fr; }
+  @media (max-width: 760px) { .gallery { grid-template-columns: 1fr; } .gallery .tall { grid-row: auto; } .gallery img, .gallery .tall img { aspect-ratio: auto; height: auto; } }
+
+  /* team */
+  .team-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1000px; margin: 28px auto 0; }
+  @media (max-width: 700px) { .team-photos { grid-template-columns: 1fr; } }
+  .team { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; }
+  .team .member { flex: 1 1 200px; max-width: 220px; }
+  @media (max-width: 600px) { .team .member { flex-basis: 140px; } }
+  .member { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; text-align: center; }
+  .member b { display: block; margin-bottom: 6px; }
+  .member .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 14px; }
+  .member a { font-size: .85rem; }
+
+
+  /* icons */
+  .ico { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.18em; flex: none; }
+  .stat .ico { display: block; width: 24px; height: 24px; color: var(--gold); margin-bottom: 10px; }
+  .step .ico { display: block; width: 26px; height: 26px; color: var(--gold); margin-bottom: 10px; }
+  .fix .p { display: flex; gap: 10px; align-items: flex-start; }
+  .fix .p .ico { color: var(--gold); margin-top: 3px; }
+  .fix .s { padding-left: calc(1.15em + 10px); }
+  h3 .ico { color: var(--gold); margin-right: 6px; }
+  .btn .ico { margin-right: 6px; }
+  .member a { display: inline-flex; align-items: center; gap: 4px; }
+
+  /* square photos, cropped around the subject */
+  .square { width: 100%; max-width: 480px; justify-self: center; }
+  .square img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .square figcaption { font-size: .78rem; }
+
+  /* diagrams */
+  img.diagram { width: 100%; height: auto; border: 0; border-radius: 0; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .alt .panel { background: var(--bg); }
+  .sim-pair { grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: stretch !important; }
+  .sim-pair .panel { display: flex; flex-direction: column; justify-content: space-between; }
+  @media (max-width: 860px) { .sim-pair { grid-template-columns: 1fr; } }
+  .zoom { display: block; cursor: zoom-in; }
+  .viewer.grip { height: 380px; margin-top: 0; border: 0; background: none; }
+  @media (max-width: 560px) { .viewer.grip { height: 640px; } }
+  .feature { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line); }
+  .feature-text { max-width: 760px; }
+  .feature-text p { color: var(--muted); }
+  .feature-text p b { color: var(--ink); }
+  .kicker { font: 600 .74rem/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .feature-text h3 { font-size: clamp(1.45rem, 2.8vw, 1.95rem); display: flex; align-items: center; gap: 12px; margin-bottom: .55em; }
+  .feature-text h3 .ico { width: 1em; height: 1em; margin: 0; color: var(--gold); }
+  .feature figure { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+
+  /* 3D viewer */
+  .viewer { position: relative; height: 580px; margin-top: 32px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    background: radial-gradient(ellipse at 50% 40%, var(--surface) 0%, var(--bg) 75%); }
+  .viewer iframe { width: 100%; height: 100%; border: 0; display: block; }
+  @media (max-width: 600px) { .viewer { height: 460px; } }
+
+  /* ---------- motion ---------- */
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); z-index: 20; pointer-events: none; }
+  nav ul a { position: relative; transition: color .25s; }
+  nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform .3s ease; }
+  nav ul a.active { color: var(--ink); }
+  nav ul a.active::after { transform: scaleX(1); }
+  .btn { transition: transform .2s ease, box-shadow .2s ease, background .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+  .card, .stat, .member, .fix { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+  .card:hover, .stat:hover, .member:hover, .fix:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 14px 32px rgba(0,0,0,.18); }
+  .card img, .gallery img { transition: transform .6s ease; }
+  .card:hover img { transform: scale(1.04); }
+  .gallery > div { overflow: hidden; border-radius: 10px; }
+  .gallery > div:hover img { transform: scale(1.04); }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  @keyframes settle { from { opacity: 0; transform: scale(1.07); } to { opacity: 1; transform: none; } }
+  .hero-text > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-text > :nth-child(2) { animation-delay: .12s; } .hero-text > :nth-child(3) { animation-delay: .24s; } .hero-text > :nth-child(4) { animation-delay: .36s; }
+  .hero figure img { animation: settle 1.8s cubic-bezier(.2,.7,.2,1) both; }
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .js .timeline::before { transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.4s cubic-bezier(.2,.7,.2,1) .2s; }
+  .js .timeline.in::before { transform: scaleX(1); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
+    .js .timeline::before { transform: none; }
+  }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+</svg>
+
+<div class="progress" aria-hidden="true"></div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Team Meraki</a>
+    <ul>
+      <li><a href="#challenge">Challenge</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#build">Build</a></li>
+      <li><a href="#simulation">Simulation</a></li>
+      <li><a href="#testing">Testing</a></li>
+      <li><a href="#final">The final</a></li>
+      <li><a href="#team">Team</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <figure><img fetchpriority="high" src="images/IMG_1140.JPG" alt="Team Meraki holding the PeraBots 2026 champions award and certificates"></figure>
+  <div class="wrap">
+    <div class="hero-text">
+    <div class="badge"><svg class="ico"><use href="#i-trophy"/></svg>Champions · PeraBots 2026 · University Category</div>
+    <h1>A low-cost robot that thinks for itself</h1>
+    <p>How Team Meraki built an autonomous robot from basic, affordable parts, taught it to map, explore and make decisions, and won the PeraBots 2026 championship.</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/its-thakshila/meraki-perabots-2026"><svg class="ico"><use href="#i-github"/></svg>View the code on GitHub</a>
+      <a class="btn ghost" href="#challenge"><svg class="ico"><use href="#i-down"/></svg>Read the story</a>
+    </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><svg class="ico"><use href="#i-route"/></svg><b>3</b><span>trials, fully autonomous</span></div>
+    <div class="stat"><svg class="ico"><use href="#i-cpu"/></svg><b>1</b><span>ESP32 running everything</span></div>
+    <div class="stat"><svg class="ico"><use href="#i-wrench"/></svg><b>1</b><span>servo driving the whole gripper</span></div>
+    <div class="stat"><svg class="ico"><use href="#i-ban"/></svg><b>0</b><span>LiDARs, built-in-encoder motors</span></div>
+  </div>
+</div>
+
+<!-- CHALLENGE -->
+<section id="challenge">
+  <div class="wrap">
+    <div class="eyebrow">01 · The challenge</div>
+    <h2>Three trials. No human help.</h2>
+    <p class="lead">The robot had to fit inside a 20 cm cube and complete three trials in a row, with no remote control and no code changes on the day. Each team got three attempts in fifteen minutes.</p>
+    <div class="grid-3">
+      <div class="card">
+        <img decoding="async" src="images/IMG_1096.JPG" alt="The robot driving between black obstacle blocks">
+        <div class="body">
+          <div class="num">TRIAL 1</div>
+          <h3>Cross the obstacle field</h3>
+          <p>Find a short, collision-free route through a field of obstacles it has never seen before.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img decoding="async" src="images/IMG_1097.JPG" alt="The robot inside the maze next to a green clue tile">
+        <div class="body">
+          <div class="num">TRIAL 2</div>
+          <h3>Explore the maze</h3>
+          <p>Search a 9 × 4 maze, count the hidden blue and green tiles, and count the turns on the shortest path out.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img decoding="async" src="images/IMG_1101.JPG" alt="The robot carrying a green cube on the game board">
+        <div class="body">
+          <div class="num">TRIAL 3</div>
+          <h3>Make the winning move</h3>
+          <p>Turn the maze clues into the game-board layout, work out the winning move, then pick and place the right piece.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach" class="alt">
+  <div class="wrap grid-2">
+    <div>
+      <div class="eyebrow">02 · Our approach</div>
+      <h2>Simple parts, smart software</h2>
+      <p class="lead">Many robots in this kind of competition use LiDAR scanners and motors with built-in encoders. We chose to keep the hardware basic and affordable, and put the effort into the software.</p>
+      <p>Basic sensors are noisy and imperfect. The robot combines several weak readings into decisions it can trust: it builds a map as it drives, corrects its own drift using walls and lines, and recovers when something goes wrong.</p>
+      <ul class="chips">
+        <li>4 × ultrasonic sensors</li>
+        <li>2 × time-of-flight sensors</li>
+        <li>Optical wheel encoders</li>
+        <li>IR line sensor array</li>
+        <li>Colour sensor</li>
+        <li>Gyroscope</li>
+        <li>ESP32 microcontroller</li>
+      </ul>
+    </div>
+    <figure class="square">
+      <img decoding="async" src="images/robot-closeup.jpg" alt="Close-up of the robot showing sensors and the gripper">
+      <figcaption>Ultrasonic “eyes”, the line array underneath and the gripper on top, all inside a 20 cm cube.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- BUILD -->
+<section id="build">
+  <div class="wrap">
+    <div class="eyebrow">03 · Building it</div>
+    <h2>Designed and made by us</h2>
+    <p class="lead">Everything on the robot was designed for this challenge: the chassis, the gripper, the wiring and the main circuit board. Before cutting a single part, we assembled the whole robot in 3D and checked every part for collisions.</p>
+
+    <div class="viewer">
+      <iframe src="robot3d.html" title="Interactive 3D model of the robot" loading="lazy"></iframe>
+    </div>
+    <p style="color:var(--muted);font-size:.88rem;margin-top:8px"><svg class="ico"><use href="#i-box"/></svg> The full CAD assembly: decks, sensors, main board and gripper. Switch between the gripper poses below the model.</p>
+
+    <div class="feature">
+      <div class="feature-text">
+        <div class="kicker">Mechanism</div>
+        <h3><svg class="ico"><use href="#i-star"/></svg>The single-servo gripper</h3>
+        <p>Most grippers use one motor to grip and another to lift. Ours does <b>everything with one small servo</b>. As the servo winds a tendon, the jaws close first, then the arm lifts the piece. Wound all the way, it folds the gripper upright and out of the way for the obstacle field and the maze.</p>
+        <p>It was simple, light and reliable, and it became <b>a highlight for the judges</b>.</p>
+      </div>
+      <figure>
+        <div class="viewer grip">
+          <iframe src="gripper3d.html" title="3D sketch of the gripper and its servo, folded and carrying" loading="lazy"></iframe>
+        </div>
+        <figcaption>The gripper and its servo, taken from the full CAD model, folded away and carrying a piece. The gold outline is the 50 mm game piece.</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature">
+      <div class="feature-text">
+        <div class="kicker">Structure</div>
+        <h3><svg class="ico"><use href="#i-layers"/></svg>A custom acrylic chassis</h3>
+        <p>We designed a two-deck chassis in code and laser-cut it from acrylic. Every sensor, the battery, the electronics and the gripper have their own place, so the robot stays inside the 20 cm limit.</p>
+        <p>We also designed and routed our own single-sided main circuit board, which replaced a messy hand-wired board.</p>
+      </div>
+      <figure>
+        <a class="zoom" href="images/chassis-decks-light.png" target="_blank" rel="noopener">
+          <picture>
+            <source srcset="images/chassis-decks-dark.png" media="(prefers-color-scheme: dark)">
+            <img decoding="async" class="diagram" src="images/chassis-decks-light.png" alt="Laser-cutting outlines of the round top deck and the bottom deck, with mounting holes and component footprints">
+          </picture>
+        </a>
+        <figcaption>Laser-cut outlines of the two decks. Gold: where the battery, main board and other parts sit. Click to enlarge.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULATION -->
+<section id="simulation" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">04 · Simulating it</div>
+    <h2>Test it a thousand times before it touches the floor</h2>
+    <p class="lead">We couldn't build every possible arena, so we built a digital twin: a virtual copy of the robot and the competition arenas.</p>
+
+    <div class="steps">
+      <div class="step">
+        <svg class="ico"><use href="#i-layers"/></svg>
+        <h3>Digital twin</h3>
+        <p>A simulated robot and arenas, with randomly generated obstacle layouts for every test run.</p>
+      </div>
+      <div class="step">
+        <svg class="ico"><use href="#i-monitor"/></svg>
+        <h3>Software-in-the-loop</h3>
+        <p>The <b>exact same firmware</b> runs on a PC on top of virtual electronics, tested on many random arenas at a time.</p>
+      </div>
+      <div class="step">
+        <svg class="ico"><use href="#i-cpu"/></svg>
+        <h3>Hardware-in-the-loop</h3>
+        <p>The <b>real ESP32</b> runs the real firmware while the simulator feeds it sensor data. It completed the full mission with zero collisions.</p>
+      </div>
+    </div>
+
+    <figure class="panel">
+      <img decoding="async" class="diagram" src="images/sim-mission.svg" alt="Top view of the whole arena with the robot's path through the obstacle field, the maze and the game board">
+      <figcaption>A complete run in the simulator, drawn from the robot's true position (gold): obstacle field, full maze exploration, then the game board to END. Single-hatched squares are blue clue tiles, cross-hatched are green, dashed are the red start, transition and end strips. 162 seconds, zero collisions.</figcaption>
+    </figure>
+
+    <div class="grid-2 sim-pair" style="margin-top:28px;align-items:start">
+      <figure class="panel">
+        <img decoding="async" class="diagram" src="images/sim-s1-map.svg" alt="The obstacle map the robot built in the obstacle field, compared with the real obstacles">
+        <figcaption>What the robot “saw”: the map it built from its sensors (solid) against the real obstacles (dashed), and the route it chose (gold).</figcaption>
+      </figure>
+      <figure class="panel">
+        <img decoding="async" class="diagram" src="images/sim-arenas.svg" alt="Six randomly generated obstacle field layouts">
+        <figcaption>Random obstacle fields: every test ran on a new, unseen layout.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- TESTING -->
+<section id="testing">
+  <div class="wrap grid-2">
+    <div>
+      <div class="eyebrow">05 · Testing it</div>
+      <h2>The real world is messy</h2>
+      <p class="lead">Simulation got us far, but the real arenas taught us the most. Walls were never perfectly straight, sensors misbehaved, and parts wore out. Every problem made the robot better.</p>
+    </div>
+    <figure class="square">
+      <img decoding="async" src="images/testing-start.jpg" alt="A team member placing the robot at the start line">
+    </figure>
+  </div>
+  <div class="wrap">
+    <div class="fixes">
+      <div class="fix"><div class="p"><svg class="ico"><use href="#i-check"/></svg>The maze walls weren't perfect</div><p class="s">The robot re-centres itself between walls and corrects its position at every cell, instead of trusting a perfect grid.</p></div>
+      <div class="fix"><div class="p"><svg class="ico"><use href="#i-check"/></svg>It drove in slow curves</div><p class="s">The gyroscope now re-zeros right after START, so the robot drives straight down long corridors.</p></div>
+      <div class="fix"><div class="p"><svg class="ico"><use href="#i-check"/></svg>Faster meant more collisions</div><p class="s">We tuned speed against reliability: careful in unknown parts of the maze, faster where it already knows the way.</p></div>
+      <div class="fix"><div class="p"><svg class="ico"><use href="#i-check"/></svg>A line sensor misread the floor</div><p class="s">Software works around the faulty sensor and fills the gaps from its neighbours, so line following stayed reliable.</p></div>
+      <div class="fix"><div class="p"><svg class="ico"><use href="#i-check"/></svg>The distance sensors saw the floor</div><p class="s">We tilted them up and adjusted the software, so the floor no longer showed up as an obstacle.</p></div>
+      <div class="fix"><div class="p"><svg class="ico"><use href="#i-check"/></svg>The piece could slip from the gripper</div><p class="s">The robot checks it is still holding the piece while driving, and goes back to pick it up again if it slips.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section id="final" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">06 · The final</div>
+    <h2>12 December 2026: champions</h2>
+    <p class="lead">On competition day the robot crossed the obstacle field, solved the maze, found the clues and made the winning move on the board. Team Meraki won the championship of the PeraBots 2026 Final, University Category.</p>
+
+    <div class="gallery">
+      <div class="tall"><img decoding="async" src="images/IMG_1103.JPG" alt="The robot entering the maze from the red start strip"></div>
+      <div><img decoding="async" src="images/IMG_1139.JPG" alt="Team Meraki receiving the champions award on stage"></div>
+      <div class="tall"><img decoding="async" src="images/IMG_1102.JPG" alt="The robot on the game board heading towards the red END square"></div>
+      <div><img decoding="async" src="images/IMG_1108.JPG" alt="Team members watching the robot closely during a run"></div>
+    </div>
+
+    <ol class="timeline">
+      <li><time>Early November</time><p>Rules released. Parts chosen and the digital twin started.</p></li>
+      <li><time>Mid November</time><p>Chassis and single-servo gripper designed; firmware running on virtual electronics.</p></li>
+      <li><time>Late November</time><p>Hardware-in-the-loop working; our own main circuit board designed and routed.</p></li>
+      <li><time>Early December</time><p>Testing on full-size arenas: maze, obstacle field and game board.</p></li>
+      <li><time>12 December</time><p>The final. Champions of PeraBots 2026.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <div class="eyebrow">07 · The team</div>
+    <h2>Team Meraki</h2>
+    <p class="lead">“Meraki” is a Greek word for putting your soul, creativity and love into your work. We try to live up to it.</p>
+    <div class="team-photos">
+      <figure><img decoding="async" src="images/IMG_1120.JPG" alt="The five members of Team Meraki in front of the PeraBots 2026 backdrop"></figure>
+      <figure><img decoding="async" src="images/IMG_1088.JPG" alt="Team Meraki waiting for their turn at the competition"></figure>
+    </div>
+    <div class="team">
+      <div class="member"><b>Thakshila Bandara</b><div class="links"><a href="https://github.com/its-thakshila" target="_blank" rel="noopener" aria-label="Thakshila Bandara on GitHub"><svg class="ico"><use href="#i-github"/></svg>GitHub</a><a href="https://www.linkedin.com/in/its-thakshila/" target="_blank" rel="noopener" aria-label="Thakshila Bandara on LinkedIn"><svg class="ico"><use href="#i-linkedin"/></svg>LinkedIn</a></div></div>
+      <div class="member"><b>Lahiru Dinushan</b><div class="links"><a href="https://github.com/Lahiru-dinu" target="_blank" rel="noopener" aria-label="Lahiru Dinushan on GitHub"><svg class="ico"><use href="#i-github"/></svg>GitHub</a><a href="https://www.linkedin.com/in/lahiru-dinushan-a48341363/" target="_blank" rel="noopener" aria-label="Lahiru Dinushan on LinkedIn"><svg class="ico"><use href="#i-linkedin"/></svg>LinkedIn</a></div></div>
+      <div class="member"><b>Induwara Amaaranga</b><div class="links"><a href="https://github.com/induwara-amaranga" target="_blank" rel="noopener" aria-label="Induwara Amaaranga on GitHub"><svg class="ico"><use href="#i-github"/></svg>GitHub</a><a href="https://www.linkedin.com/in/induwara-amaaranga-80528b254/" target="_blank" rel="noopener" aria-label="Induwara Amaaranga on LinkedIn"><svg class="ico"><use href="#i-linkedin"/></svg>LinkedIn</a></div></div>
+      <div class="member"><b>Shamiska Darshana</b><div class="links"><a href="https://github.com/ShamiD-1904" target="_blank" rel="noopener" aria-label="Shamiska Darshana on GitHub"><svg class="ico"><use href="#i-github"/></svg>GitHub</a><a href="https://www.linkedin.com/in/shamiska-darshana/" target="_blank" rel="noopener" aria-label="Shamiska Darshana on LinkedIn"><svg class="ico"><use href="#i-linkedin"/></svg>LinkedIn</a></div></div>
+      <div class="member"><b>Prasadi Bandara</b><div class="links"><a href="https://github.com/prasadibandara" target="_blank" rel="noopener" aria-label="Prasadi Bandara on GitHub"><svg class="ico"><use href="#i-github"/></svg>GitHub</a><a href="https://www.linkedin.com/in/prasadi-bandara-a6b03038b/" target="_blank" rel="noopener" aria-label="Prasadi Bandara on LinkedIn"><svg class="ico"><use href="#i-linkedin"/></svg>LinkedIn</a></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Code, design files and documentation:</b> <a href="https://github.com/its-thakshila/meraki-perabots-2026">github.com/its-thakshila/meraki-perabots-2026</a></p>
+    <p>Event photos © Gauge (Engineering Students' Publication Society, University of Peradeniya). PeraBots 2026 was organised by the Electrical &amp; Electronic Engineering Society, University of Peradeniya. Thanks to the organisers for a great competition.</p>
+    <p>© 2026 Team Meraki · Code under the MIT License</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, nav = document.querySelector("nav");
+  root.classList.add("js");
+  // the hero fills exactly the screen below the nav bar (its height changes on phones)
+  function navh() { root.style.setProperty("--navh", nav.offsetHeight + "px"); }
+  navh(); addEventListener("resize", navh);
+
+  // reading progress
+  var bar = document.querySelector(".progress"), ticking = false;
+  function progress() { var h = root.scrollHeight - innerHeight; bar.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")"; ticking = false; }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(progress); } }, { passive: true });
+  progress();
+
+  if (!("IntersectionObserver" in window)) { root.classList.remove("js"); return; }
+
+  // fade content up as it scrolls into view; items in the same row follow one another
+  var sel = "section .eyebrow, section h2, section .lead, .card, .stat, .chips li, .square, .step, .viewer, .feature-text, .feature figure, " +
+            "#simulation .panel, .fix, .gallery > div, .timeline li, .team-photos figure, .member";
+  var items = document.querySelectorAll(sel);
+  items.forEach(function (el) {
+    el.classList.add("reveal");
+    var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.matches(sel); });
+    var i = sibs.indexOf(el);
+    if (i > 0) el.style.setProperty("--d", Math.min(i, 6) * 0.08 + "s");
+  });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  items.forEach(function (el) { io.observe(el); });
+  // safety net: anything already scrolled past (a jump from a nav link, a fast fling) always shows
+  var pending = Array.prototype.slice.call(items), sweepQueued = false;
+  function sweep() {
+    sweepQueued = false;
+    pending = pending.filter(function (el) {
+      if (el.classList.contains("in")) return false;
+      if (el.getBoundingClientRect().top < innerHeight) { el.classList.add("in"); return false; }
+      return true;
+    });
+  }
+  addEventListener("scroll", function () { if (!sweepQueued) { sweepQueued = true; setTimeout(sweep, 250); } }, { passive: true });
+  addEventListener("load", sweep);
+  // once the page has loaded, start the 3D viewers too, so they are ready before you scroll to them
+  addEventListener("load", function () {
+    setTimeout(function () { document.querySelectorAll("iframe[loading=lazy]").forEach(function (f) { f.loading = "eager"; }); }, 300);
+  });
+  var tl = document.querySelector(".timeline"); if (tl) io.observe(tl);
+
+  // highlight the section being read in the nav bar
+  var links = {}; document.querySelectorAll("nav ul a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  var spy = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      Object.keys(links).forEach(function (k) { links[k].classList.toggle("active", k === e.target.id); });
+      var a = links[e.target.id]; if (a && a.scrollIntoView && innerWidth < 760) a.parentNode.parentNode.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("section[id]").forEach(function (sec) { spy.observe(sec); });
+})();
+</script>
+</body>
+</html>
