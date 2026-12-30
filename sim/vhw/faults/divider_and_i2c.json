@@ -1,0 +1,263 @@
+{
+ "_about": "Machine-readable wiring of the PeraBot final-round robot. The virtual electronics (sim/vhw) load this file, so a wiring mistake here behaves like the same mistake on the real robot. Keep it identical to wiring.html.",
+ "battery": {
+  "cells": 2,
+  "capacity_mAh": 2500,
+  "r_internal_ohm": 0.17,
+  "fuse_A": 3.0,
+  "start_soc": 0.9
+ },
+ "rails": {
+  "5V": {
+   "type": "buck",
+   "part": "MP1584EN",
+   "vin": "VBAT",
+   "set_V": 5.0,
+   "dropout_V": 0.6,
+   "imax_A": 2.0,
+   "eff": 0.9
+  },
+  "SERVO": {
+   "type": "buck",
+   "part": "LM2596",
+   "vin": "VBAT",
+   "set_V": 5.5,
+   "dropout_V": 1.6,
+   "imax_A": 2.0,
+   "eff": 0.8
+  },
+  "3V3": {
+   "type": "ldo",
+   "part": "AMS1117 on DevKit",
+   "vin": "5V",
+   "set_V": 3.3,
+   "dropout_V": 1.1,
+   "imax_A": 0.8
+  }
+ },
+ "devices": {
+  "esp32": {
+   "type": "esp32",
+   "rail": "3V3"
+  },
+  "tb6612": {
+   "type": "tb6612",
+   "rail": "3V3",
+   "vm": "VBAT",
+   "stby": "3V3",
+   "A": "left",
+   "B": "right"
+  },
+  "enc_left": {
+   "type": "slot_encoder",
+   "rail": "3V3",
+   "wheel": "left",
+   "slots": 20
+  },
+  "enc_right": {
+   "type": "slot_encoder",
+   "rail": "3V3",
+   "wheel": "right",
+   "slots": 20
+  },
+  "sonar_front": {
+   "type": "hcsr04",
+   "rail": "5V",
+   "channel": 0
+  },
+  "sonar_rear": {
+   "type": "hcsr04",
+   "rail": "5V",
+   "channel": 1
+  },
+  "sonar_left": {
+   "type": "hcsr04",
+   "rail": "5V",
+   "channel": 2
+  },
+  "sonar_right": {
+   "type": "hcsr04",
+   "rail": "5V",
+   "channel": 3
+  },
+  "tof_left": {
+   "type": "vl53l0x",
+   "rail": "3V3",
+   "channel": 0
+  },
+  "tof_right": {
+   "type": "vl53l0x",
+   "rail": "3V3",
+   "channel": 1
+  },
+  "tcs34725": {
+   "type": "tcs34725",
+   "rail": "3V3"
+  },
+  "mpu6050": {
+   "type": "mpu6050",
+   "rail": "3V3",
+   "ad0": 0
+  },
+  "pcf8574": {
+   "type": "pcf8574",
+   "rail": "3V3",
+   "addr": 32
+  },
+  "line": {
+   "type": "line5",
+   "rail": "3V3",
+   "threshold": 150,
+   "dark_level": 1
+  },
+  "servo": {
+   "type": "servo",
+   "rail": "SERVO"
+  },
+  "btn_start": {
+   "type": "button",
+   "key": "start"
+  },
+  "btn_cal": {
+   "type": "button",
+   "key": "calibrate"
+  },
+  "backstop": {
+   "type": "switch"
+  },
+  "led_blue": {
+   "type": "led",
+   "anode_rail": "",
+   "vf": 3.0,
+   "series_ohm": 100,
+   "color": "blue"
+  },
+  "led_green": {
+   "type": "led",
+   "anode_rail": "",
+   "vf": 3.0,
+   "series_ohm": 100,
+   "color": "green"
+  },
+  "led_red": {
+   "type": "led",
+   "anode_rail": "3V3",
+   "vf": 2.0,
+   "series_ohm": 220,
+   "color": "red"
+  },
+  "vbat_sense": {
+   "type": "divider",
+   "from": "VBAT",
+   "top_ohm": 10000,
+   "bottom_ohm": 3300
+  }
+ },
+ "gpio": {
+  "2": [
+   "led_blue.A"
+  ],
+  "4": [
+   "tb6612.PWMA"
+  ],
+  "5": [
+   "led_green.A"
+  ],
+  "12": [
+   "btn_start.1"
+  ],
+  "13": [
+   "sonar_front.TRIG",
+   "sonar_rear.TRIG"
+  ],
+  "14": [
+   "sonar_left.TRIG",
+   "sonar_right.TRIG"
+  ],
+  "15": [
+   "btn_cal.1"
+  ],
+  "16": [
+   "tb6612.AIN1"
+  ],
+  "17": [
+   "tb6612.AIN2"
+  ],
+  "18": [
+   "tb6612.BIN1"
+  ],
+  "19": [
+   "tb6612.BIN2"
+  ],
+  "21": [
+   "i2c.SCL"
+  ],
+  "22": [
+   "i2c.SDA"
+  ],
+  "23": [
+   "tb6612.PWMB"
+  ],
+  "25": [
+   "servo.SIG"
+  ],
+  "26": [
+   "enc_left.DO"
+  ],
+  "27": [
+   "enc_right.DO"
+  ],
+  "32": [
+   "vbat_sense.MID"
+  ],
+  "33": [
+   "backstop.NO"
+  ],
+  "34": [
+   "sonar_front.ECHO"
+  ],
+  "35": [
+   "sonar_rear.ECHO"
+  ],
+  "36": [
+   "sonar_left.ECHO"
+  ],
+  "39": [
+   "sonar_right.ECHO"
+  ]
+ },
+ "gpio_parts": {
+  "33": {
+   "pullup_ohm": 10000,
+   "pullup_rail": "3V3"
+  },
+  "35": {
+   "divider_ohm": [
+    1000,
+    2000
+   ]
+  },
+  "36": {
+   "divider_ohm": [
+    1000,
+    2000
+   ]
+  },
+  "39": {
+   "divider_ohm": [
+    1000,
+    2000
+   ]
+  }
+ },
+ "pcf8574_pins": {
+  "P0": "line.OUT1",
+  "P1": "line.OUT2",
+  "P2": "line.OUT3",
+  "P3": "line.OUT4",
+  "P4": "line.OUT5",
+  "P5": "tof_left.XSHUT",
+  "P6": "tof_right.XSHUT",
+  "P7": "led_red.K"
+ }
+}
