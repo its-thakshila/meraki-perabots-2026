@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team Meraki | PeraBots 2026 Champions</title>
+<script>document.documentElement.classList.add("loading");</script>
 <meta name="description" content="How Team Meraki built a low-cost autonomous ESP32 robot and won the PeraBots 2026 championship.">
 <meta property="og:title" content="Team Meraki | PeraBots 2026 Champions">
 <meta property="og:description" content="A low-cost autonomous robot: obstacle mapping, maze exploration and a single-servo gripper, built on one ESP32.">
@@ -246,6 +247,20 @@
   .viewer iframe { width: 100%; height: 100%; border: 0; display: block; }
   @media (max-width: 600px) { .viewer { height: 460px; } }
 
+  /* ---------- loading screen ---------- */
+  .splash { display: none; }
+  .loading .splash, .splash.out { display: flex; position: fixed; inset: 0; z-index: 100; background: #0f1430; color: #fff;
+    flex-direction: column; align-items: center; justify-content: center; gap: 18px; transition: opacity .5s ease, visibility .5s; }
+  .splash.out { opacity: 0; visibility: hidden; }
+  .splash .ico { width: 44px; height: 44px; color: #e3b55a; animation: pulse 1.4s ease-in-out infinite; }
+  .splash b { font: 700 1.25rem "Space Grotesk", Inter, sans-serif; letter-spacing: .02em; }
+  .splash i { display: block; width: 120px; height: 2px; background: rgba(255,255,255,.15); border-radius: 2px; overflow: hidden; position: relative; }
+  .splash i::after { content: ""; position: absolute; inset: 0; width: 40%; background: #e3b55a; animation: slide 1.1s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.08); opacity: .75; } }
+  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+  .loading .hero-text > *, .loading .hero figure img { animation: none !important; opacity: 0; }
+  .loading body { overflow: hidden; }
+
   /* ---------- motion ---------- */
   .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); z-index: 20; pointer-events: none; }
   nav ul a { position: relative; transition: color .25s; }
@@ -297,6 +312,7 @@
   <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
 </svg>
 
+<div class="splash" aria-hidden="true"><svg class="ico"><use href="#i-trophy"/></svg><b>Team Meraki</b><i></i></div>
 <div class="progress" aria-hidden="true"></div>
 <nav>
   <div class="wrap">
@@ -573,6 +589,24 @@
 </footer>
 
 <script>
+(function () {
+  var root = document.documentElement, splash = document.querySelector(".splash");
+  var hero = document.querySelector(".hero img");
+  var photo = new Promise(function (ok) {
+    if (!hero) return ok();
+    var done = function () { (hero.decode ? hero.decode() : Promise.resolve()).then(ok, ok); };
+    if (hero.complete && hero.naturalWidth) done(); else { hero.addEventListener("load", done); hero.addEventListener("error", ok); }
+  });
+  var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  var waitMax = new Promise(function (ok) { setTimeout(ok, 4000); });
+  Promise.race([Promise.all([photo, fonts]), waitMax]).then(function () {
+    requestAnimationFrame(function () {
+      splash.classList.add("out");                       // fade the loading screen away...
+      root.classList.remove("loading");                  // ...and start the hero animation fresh
+      setTimeout(function () { splash.remove(); }, 700);
+    });
+  });
+})();
 (function () {
   var root = document.documentElement, nav = document.querySelector("nav");
   root.classList.add("js");
