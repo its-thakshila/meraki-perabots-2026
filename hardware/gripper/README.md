@@ -1,6 +1,6 @@
-# PeraBot gripper – design files
+# PeraBot gripper: design files
 
-Single MG90S servo with a tendon. The claw folds upright for Sections 1–2, then swings down to grip, lift and place a 50 mm piece in Section 3. The full design document (requirements, calculations, BOM, assembly, firmware) is the Claude Docs page *PeraBot Gripper – Design Document*.
+Single MG90S servo with a tendon. The claw folds upright for Sections 1–2, then swings down to grip, lift and place a 50 mm piece in Section 3.
 
 | Folder | Contents |
 | --- | --- |

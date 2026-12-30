@@ -1,4 +1,4 @@
-# Team Meraki — PeraBots 2026 Championship Robot 🏆
+# Team Meraki: PeraBots 2026 Championship Robot 🏆
 
 **Champions, PeraBots 2026 Final Round (University Category).**
 
