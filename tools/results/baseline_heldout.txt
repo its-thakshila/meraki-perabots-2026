@@ -1,0 +1,62 @@
+D:\PERABOTS\PeraBots_UC\tools\results\r11.png
+r11          DONE 23.3 s, 3.05 m                                                                   collisions=0  (46 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r12.png
+r12          DONE 24.5 s, 3.07 m                                                                   collisions=1  (56 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r13.png
+r13          DONE 23.6 s, 3.07 m                                                                   collisions=0  (41 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r14.png
+r14          DONE 29.9 s, 3.70 m                                                                   collisions=0  (56 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r15.png
+r15          DONE 32.9 s, 3.98 m                                                                   collisions=0  (53 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r16.png
+r16          DONE 22.6 s, 3.00 m                                                                   collisions=0  (38 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r17.png
+r17          DONE 26.8 s, 3.41 m                                                                   collisions=0  (61 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r18.png
+r18          DONE 27.9 s, 3.58 m                                                                   collisions=0  (58 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r19.png
+r19          DONE 22.4 s, 2.89 m                                                                   collisions=0  (50 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r20.png
+r20          DONE 22.7 s, 2.84 m                                                                   collisions=0  (41 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r21.png
+r21          DONE 43.0 s, 5.90 m                                                                   collisions=0  (66 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r22.png
+r22          DONE 27.1 s, 3.02 m                                                                   collisions=0  (49 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r23.png
+r23          DONE 27.2 s, 3.30 m                                                                   collisions=0  (45 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r24.png
+r24          DONE 23.3 s, 2.95 m                                                                   collisions=0  (39 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r25.png
+r25          DONE 25.4 s, 3.07 m                                                                   collisions=0  (43 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r26.png
+r26          DONE 22.5 s, 2.82 m                                                                   collisions=0  (38 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r27.png
+r27          DONE 30.2 s, 3.57 m                                                                   collisions=1  (51 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r28.png
+r28          DONE 27.0 s, 3.12 m                                                                   collisions=1  (44 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r29.png
+r29          DONE 45.1 s, 5.71 m                                                                   collisions=0  (70 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r30.png
+r30          DONE 22.0 s, 2.91 m                                                                   collisions=0  (37 s real)
+
+SUMMARY
+r11          DONE 23.3 s, 3.05 m                                                                   collisions=0  (46 s real)
+r12          DONE 24.5 s, 3.07 m                                                                   collisions=1  (56 s real)
+r13          DONE 23.6 s, 3.07 m                                                                   collisions=0  (41 s real)
+r14          DONE 29.9 s, 3.70 m                                                                   collisions=0  (56 s real)
+r15          DONE 32.9 s, 3.98 m                                                                   collisions=0  (53 s real)
+r16          DONE 22.6 s, 3.00 m                                                                   collisions=0  (38 s real)
+r17          DONE 26.8 s, 3.41 m                                                                   collisions=0  (61 s real)
+r18          DONE 27.9 s, 3.58 m                                                                   collisions=0  (58 s real)
+r19          DONE 22.4 s, 2.89 m                                                                   collisions=0  (50 s real)
+r20          DONE 22.7 s, 2.84 m                                                                   collisions=0  (41 s real)
+r21          DONE 43.0 s, 5.90 m                                                                   collisions=0  (66 s real)
+r22          DONE 27.1 s, 3.02 m                                                                   collisions=0  (49 s real)
+r23          DONE 27.2 s, 3.30 m                                                                   collisions=0  (45 s real)
+r24          DONE 23.3 s, 2.95 m                                                                   collisions=0  (39 s real)
+r25          DONE 25.4 s, 3.07 m                                                                   collisions=0  (43 s real)
+r26          DONE 22.5 s, 2.82 m                                                                   collisions=0  (38 s real)
+r27          DONE 30.2 s, 3.57 m                                                                   collisions=1  (51 s real)
+r28          DONE 27.0 s, 3.12 m                                                                   collisions=1  (44 s real)
+r29          DONE 45.1 s, 5.71 m                                                                   collisions=0  (70 s real)
+r30          DONE 22.0 s, 2.91 m                                                                   collisions=0  (37 s real)

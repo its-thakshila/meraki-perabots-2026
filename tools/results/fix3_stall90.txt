@@ -1,0 +1,90 @@
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r7_187\plot.png
+r7@187         DONE   31.7 s 4.30 m         collisions=0  loc 180 deg skew +6.8 (2.317,0.114)  stops 0 guards 0  (34 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r7_97\plot.png
+r7@97          DONE   32.8 s 4.31 m         collisions=0  loc 90 deg skew +6.9 (2.304,0.122)  stops 1 guards 0  (33 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r7_277\plot.png
+r7@277         DONE   35.5 s 4.56 m         collisions=0  loc 270 deg skew +7.1 (2.300,0.121)  stops 1 guards 0  (37 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\official_97\plot.png
+official@97    DONE   34.9 s 4.08 m         collisions=0  loc 90 deg skew +6.7 (2.304,0.123)  stops 2 guards 1  (37 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\official_187\plot.png
+official@187   DONE   38.6 s 4.76 m         collisions=0  loc 180 deg skew +7.0 (2.318,0.115)  stops 0 guards 0  (39 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r7_7\plot.png
+r7@7           ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=3  loc 0 deg skew +7.4 (2.316,0.112)    (58 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\official_7\plot.png
+official@7     DONE   66.7 s 8.26 m         collisions=0  loc 0 deg skew +7.5 (2.316,0.111)  stops 2 guards 4  (63 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r15_97\plot.png
+r15@97         DONE   28.4 s 3.74 m         collisions=0  loc 90 deg skew +6.3 (2.304,0.122)  stops 0 guards 0  (30 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r15_277\plot.png
+r15@277        DONE   34.7 s 4.24 m         collisions=0  loc 270 deg skew +7.1 (2.300,0.123)  stops 1 guards 1  (35 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r15_187\plot.png
+r15@187        DONE   41.7 s 5.39 m         collisions=0  loc 180 deg skew +6.0 (2.318,0.115)  stops 1 guards 1  (42 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r17_7\plot.png
+r17@7          DONE   41.6 s 5.40 m         collisions=0  loc 0 deg skew +7.5 (2.311,0.112)  stops 1 guards 2  (40 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\official_277\plot.png
+official@277   DONE   97.3 s 12.66 m        collisions=0  loc 270 deg skew +7.1 (2.300,0.123)  stops 2 guards 3  (89 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r17_277\plot.png
+r17@277        DONE   30.1 s 3.66 m         collisions=0  loc 270 deg skew +8.3 (2.301,0.124)  stops 1 guards 0  (31 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r18_7\plot.png
+r18@7          DONE   28.4 s 3.56 m         collisions=0  loc 0 deg skew +7.5 (2.311,0.112)  stops 2 guards 0  (30 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r18_97\plot.png
+r18@97         DONE   25.4 s 3.39 m         collisions=0  loc 90 deg skew +6.2 (2.304,0.122)  stops 0 guards 0  (27 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r15_7\plot.png
+r15@7          ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=4  loc 0 deg skew +7.5 (2.311,0.112)    (77 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r18_277\plot.png
+r18@277        DONE   30.9 s 4.00 m         collisions=0  loc 270 deg skew +7.1 (2.300,0.123)  stops 1 guards 0  (32 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r17_97\plot.png
+r17@97         ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=4  loc 90 deg skew +6.7 (2.304,0.123)    (79 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r17_187\plot.png
+r17@187        DONE   84.3 s 10.69 m        collisions=4  loc 180 deg skew +7.2 (2.318,0.113)  stops 4 guards 6  (78 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r18_187\plot.png
+r18@187        DONE   68.2 s 10.00 m        collisions=0  loc 180 deg skew +7.2 (2.318,0.113)  stops 2 guards 1  (63 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r23_187\plot.png
+r23@187        ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=4  loc 180 deg skew +7.2 (2.318,0.113)    (63 s real)
+D:\PERABOTS\PeraBots_UC\tools\plot_run.py:38: RuntimeWarning: More than 20 figures have been opened. Figures created through the pyplot interface (`matplotlib.pyplot.figure`) are retained until explicitly closed and may consume too much memory. (To control this warning, see the rcParam `figure.max_open_warning`). Consider using `matplotlib.pyplot.close()`.
+  fig, ax = plt.subplots(figsize=(13, 7.2))
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r29_277\plot.png
+r29@277        DONE   32.1 s 3.95 m         collisions=0  loc 270 deg skew +7.9 (2.301,0.128)  stops 1 guards 0  (31 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r29_7\plot.png
+r29@7          ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=3  loc 0 deg skew +7.2 (2.315,0.111)    (59 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r23_277\plot.png
+r23@277        ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=4  loc 270 deg skew +7.1 (2.300,0.123)    (68 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r23_97\plot.png
+r23@97         ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=4  loc 90 deg skew +7.2 (2.304,0.123)    (80 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r29_187\plot.png
+r29@187        DONE   51.6 s 5.81 m         collisions=0  loc 180 deg skew +6.6 (2.317,0.114)  stops 3 guards 0  (45 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r29_97\plot.png
+r29@97         ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=4  loc 90 deg skew +6.6 (2.304,0.123)    (50 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\vhw_runs\r23_7\plot.png
+r23@7          ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=4  loc 0 deg skew +7.5 (2.311,0.112)    (91 s real)
+
+SUMMARY
+official@7     DONE   66.7 s 8.26 m         collisions=0  loc 0 deg skew +7.5 (2.316,0.111)  stops 2 guards 4  (63 s real)
+official@97    DONE   34.9 s 4.08 m         collisions=0  loc 90 deg skew +6.7 (2.304,0.123)  stops 2 guards 1  (37 s real)
+official@187   DONE   38.6 s 4.76 m         collisions=0  loc 180 deg skew +7.0 (2.318,0.115)  stops 0 guards 0  (39 s real)
+official@277   DONE   97.3 s 12.66 m        collisions=0  loc 270 deg skew +7.1 (2.300,0.123)  stops 2 guards 3  (89 s real)
+r7@7           ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=3  loc 0 deg skew +7.4 (2.316,0.112)    (58 s real)
+r7@97          DONE   32.8 s 4.31 m         collisions=0  loc 90 deg skew +6.9 (2.304,0.122)  stops 1 guards 0  (33 s real)
+r7@187         DONE   31.7 s 4.30 m         collisions=0  loc 180 deg skew +6.8 (2.317,0.114)  stops 0 guards 0  (34 s real)
+r7@277         DONE   35.5 s 4.56 m         collisions=0  loc 270 deg skew +7.1 (2.300,0.121)  stops 1 guards 0  (37 s real)
+r15@7          ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=4  loc 0 deg skew +7.5 (2.311,0.112)    (77 s real)
+r15@97         DONE   28.4 s 3.74 m         collisions=0  loc 90 deg skew +6.3 (2.304,0.122)  stops 0 guards 0  (30 s real)
+r15@187        DONE   41.7 s 5.39 m         collisions=0  loc 180 deg skew +6.0 (2.318,0.115)  stops 1 guards 1  (42 s real)
+r15@277        DONE   34.7 s 4.24 m         collisions=0  loc 270 deg skew +7.1 (2.300,0.123)  stops 1 guards 1  (35 s real)
+r17@7          DONE   41.6 s 5.40 m         collisions=0  loc 0 deg skew +7.5 (2.311,0.112)  stops 1 guards 2  (40 s real)
+r17@97         ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=4  loc 90 deg skew +6.7 (2.304,0.123)    (79 s real)
+r17@187        DONE   84.3 s 10.69 m        collisions=4  loc 180 deg skew +7.2 (2.318,0.113)  stops 4 guards 6  (78 s real)
+r17@277        DONE   30.1 s 3.66 m         collisions=0  loc 270 deg skew +8.3 (2.301,0.124)  stops 1 guards 0  (31 s real)
+r18@7          DONE   28.4 s 3.56 m         collisions=0  loc 0 deg skew +7.5 (2.311,0.112)  stops 2 guards 0  (30 s real)
+r18@97         DONE   25.4 s 3.39 m         collisions=0  loc 90 deg skew +6.2 (2.304,0.122)  stops 0 guards 0  (27 s real)
+r18@187        DONE   68.2 s 10.00 m        collisions=0  loc 180 deg skew +7.2 (2.318,0.113)  stops 2 guards 1  (63 s real)
+r18@277        DONE   30.9 s 4.00 m         collisions=0  loc 270 deg skew +7.1 (2.300,0.123)  stops 1 guards 0  (32 s real)
+r23@7          ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=4  loc 0 deg skew +7.5 (2.311,0.112)    (91 s real)
+r23@97         ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=4  loc 90 deg skew +7.2 (2.304,0.123)    (80 s real)
+r23@187        ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=4  loc 180 deg skew +7.2 (2.318,0.113)    (63 s real)
+r23@277        ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=4  loc 270 deg skew +7.1 (2.300,0.123)    (68 s real)
+r29@7          ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=3  loc 0 deg skew +7.2 (2.315,0.111)    (59 s real)
+r29@97         ABORT Section 1 attempt stopped - 5 collisions; true pos collisions=4  loc 90 deg skew +6.6 (2.304,0.123)    (50 s real)
+r29@187        DONE   51.6 s 5.81 m         collisions=0  loc 180 deg skew +6.6 (2.317,0.114)  stops 3 guards 0  (45 s real)
+r29@277        DONE   32.1 s 3.95 m         collisions=0  loc 270 deg skew +7.9 (2.301,0.128)  stops 1 guards 0  (31 s real)
+
+19/28 done, 38 collisions, 189 s real with 8 jobs

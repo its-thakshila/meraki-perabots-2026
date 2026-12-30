@@ -1,0 +1,62 @@
+battery cells=2 mah=2500 rint=0.17 fuse=3.0 soc=0.9
+rail 5V type=buck vin=VBAT set_V=5.0 dropout_V=0.6 imax_A=2.0 eff=0.9 part=MP1584EN
+rail SERVO type=buck vin=VBAT set_V=5.5 dropout_V=1.6 imax_A=2.0 eff=0.8 part=LM2596
+rail 3V3 type=ldo vin=5V set_V=3.3 dropout_V=1.1 imax_A=0.8 eff=1.0 part=AMS1117_on_DevKit
+dev esp32 type=esp32 rail=3V3
+dev tb6612 type=tb6612 rail=3V3 vm=VBAT stby=3V3 A=left B=right
+dev enc_left type=slot_encoder rail=3V3 wheel=left slots=20
+dev enc_right type=slot_encoder rail=3V3 wheel=right slots=20
+dev sonar_front type=hcsr04 rail=5V channel=0
+dev sonar_rear type=hcsr04 rail=5V channel=1
+dev sonar_left type=hcsr04 rail=5V channel=2
+dev sonar_right type=hcsr04 rail=5V channel=3
+dev tof_left type=vl53l0x rail=3V3 channel=0
+dev tof_right type=vl53l0x rail=3V3 channel=1
+dev tcs34725 type=tcs34725 rail=3V3
+dev mpu6050 type=mpu6050 rail=3V3 ad0=0
+dev pcf8574 type=pcf8574 rail=3V3 addr=32
+dev line type=line5 rail=3V3 threshold=150 dark_level=1
+dev servo type=servo rail=SERVO
+dev btn_start type=button key=start
+dev btn_cal type=button key=calibrate
+dev backstop type=switch
+dev led_blue type=led anode_rail= vf=3.0 series_ohm=100 color=blue
+dev led_green type=led anode_rail= vf=3.0 series_ohm=100 color=green
+dev led_red type=led anode_rail=3V3 vf=2.0 series_ohm=220 color=red
+dev vbat_sense type=divider from=VBAT top_ohm=10000 bottom_ohm=3300
+gpio 2 led_blue.A
+gpio 4 tb6612.PWMA
+gpio 5 led_green.A
+gpio 12 btn_start.1
+gpio 13 sonar_front.TRIG sonar_rear.TRIG
+gpio 14 sonar_left.TRIG sonar_right.TRIG
+gpio 15 btn_cal.1
+gpio 16 tb6612.AIN1
+gpio 17 tb6612.AIN2
+gpio 18 tb6612.BIN1
+gpio 19 tb6612.BIN2
+gpio 21 i2c.SDA
+gpio 22 i2c.SCL
+gpio 23 tb6612.PWMB
+gpio 25 servo.SIG
+gpio 26 enc_left.DO
+gpio 27 enc_right.DO
+gpio 32 vbat_sense.MID
+gpio 33 backstop.NO
+gpio 34 sonar_front.ECHO
+gpio 35 sonar_rear.ECHO
+gpio 36 sonar_left.ECHO
+gpio 39 sonar_right.ECHO
+gpiopart 33 pullup=10000 pullrail=3V3
+gpiopart 34 divider=1000,2000
+gpiopart 35 divider=1000,2000
+gpiopart 36 divider=1000,2000
+gpiopart 39 divider=1000,2000
+pcf P0 line.OUT1
+pcf P1 line.OUT2
+pcf P2 line.OUT3
+pcf P3 line.OUT4
+pcf P4 line.OUT5
+pcf P5 tof_left.XSHUT
+pcf P6 tof_right.XSHUT
+pcf P7 led_red.K

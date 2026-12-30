@@ -1,0 +1,62 @@
+D:\PERABOTS\PeraBots_UC\tools\results\r11.png
+r11          DONE 23.9 s, 3.15 m                                                                   collisions=1  (39 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r12.png
+r12          DONE 29.0 s, 3.74 m                                                                   collisions=0  (55 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r13.png
+r13          DONE 24.0 s, 3.13 m                                                                   collisions=0  (40 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r14.png
+r14          DONE 36.5 s, 4.74 m                                                                   collisions=0  (62 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r15.png
+r15          ABORT Section 1 attempt stopped - no progress for 30 s (best 0.74 m to the e          collisions=4  (96 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r16.png
+r16          DONE 23.2 s, 3.09 m                                                                   collisions=0  (40 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r17.png
+r17          DONE 27.6 s, 3.46 m                                                                   collisions=0  (44 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r18.png
+r18          DONE 42.0 s, 5.22 m                                                                   collisions=1  (67 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r19.png
+r19          DONE 22.4 s, 2.82 m                                                                   collisions=0  (37 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r20.png
+r20          DONE 36.1 s, 5.09 m                                                                   collisions=0  (56 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r21.png
+r21          DONE 23.3 s, 2.90 m                                                                   collisions=0  (38 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r22.png
+r22          ABORT Section 1 attempt stopped - 5 collisions; true pose x=2.357 y=0.337             collisions=5  (71 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r23.png
+r23          DONE 29.1 s, 3.44 m                                                                   collisions=0  (46 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r24.png
+r24          DONE 24.1 s, 2.99 m                                                                   collisions=0  (39 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r25.png
+r25          ABORT Section 1 attempt stopped - no progress for 30 s (best 1.20 m to the e          collisions=3  (111 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r26.png
+r26          DONE 22.7 s, 2.90 m                                                                   collisions=0  (37 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r27.png
+r27          DONE 47.4 s, 6.78 m                                                                   collisions=0  (68 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r28.png
+r28          ABORT Section 1 attempt stopped - 5 collisions; true pose x=1.008 y=0.084             collisions=5  (99 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r29.png
+r29          DONE 41.2 s, 4.48 m                                                                   collisions=1  (66 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\r30.png
+r30          DONE 40.4 s, 4.55 m                                                                   collisions=3  (67 s real)
+
+SUMMARY
+r11          DONE 23.9 s, 3.15 m                                                                   collisions=1  (39 s real)
+r12          DONE 29.0 s, 3.74 m                                                                   collisions=0  (55 s real)
+r13          DONE 24.0 s, 3.13 m                                                                   collisions=0  (40 s real)
+r14          DONE 36.5 s, 4.74 m                                                                   collisions=0  (62 s real)
+r15          ABORT Section 1 attempt stopped - no progress for 30 s (best 0.74 m to the e          collisions=4  (96 s real)
+r16          DONE 23.2 s, 3.09 m                                                                   collisions=0  (40 s real)
+r17          DONE 27.6 s, 3.46 m                                                                   collisions=0  (44 s real)
+r18          DONE 42.0 s, 5.22 m                                                                   collisions=1  (67 s real)
+r19          DONE 22.4 s, 2.82 m                                                                   collisions=0  (37 s real)
+r20          DONE 36.1 s, 5.09 m                                                                   collisions=0  (56 s real)
+r21          DONE 23.3 s, 2.90 m                                                                   collisions=0  (38 s real)
+r22          ABORT Section 1 attempt stopped - 5 collisions; true pose x=2.357 y=0.337             collisions=5  (71 s real)
+r23          DONE 29.1 s, 3.44 m                                                                   collisions=0  (46 s real)
+r24          DONE 24.1 s, 2.99 m                                                                   collisions=0  (39 s real)
+r25          ABORT Section 1 attempt stopped - no progress for 30 s (best 1.20 m to the e          collisions=3  (111 s real)
+r26          DONE 22.7 s, 2.90 m                                                                   collisions=0  (37 s real)
+r27          DONE 47.4 s, 6.78 m                                                                   collisions=0  (68 s real)
+r28          ABORT Section 1 attempt stopped - 5 collisions; true pose x=1.008 y=0.084             collisions=5  (99 s real)
+r29          DONE 41.2 s, 4.48 m                                                                   collisions=1  (66 s real)
+r30          DONE 40.4 s, 4.55 m                                                                   collisions=3  (67 s real)

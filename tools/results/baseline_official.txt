@@ -1,0 +1,14 @@
+D:\PERABOTS\PeraBots_UC\tools\results\official_s1.png
+official/s1  DONE 30.1 s, 3.26 m                                                                   collisions=0  (48 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\official_s2.png
+official/s2  DONE 29.2 s, 3.27 m                                                                   collisions=0  (59 s real)
+D:\PERABOTS\PeraBots_UC\tools\results\official_s3.png
+official/s3  DONE 33.6 s, 3.86 m                                                                   collisions=0  (72 s real)
+
+SUMMARY
+official/s1  DONE 30.1 s, 3.26 m                                                                   collisions=0  (48 s real)
+official/s2  DONE 29.2 s, 3.27 m                                                                   collisions=0  (59 s real)
+official/s3  DONE 33.6 s, 3.86 m                                                                   collisions=0  (72 s real)
+
+PER LAYOUT (time over seeds; not completed = fail)
+official  done 3/3  best 29.2  median 30.1  worst 33.6 s  collisions 0

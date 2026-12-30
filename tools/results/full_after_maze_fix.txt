@@ -1,0 +1,20 @@
+seed   7                         no mission line                  piece -                collisions=4    (65 s real)
+seed   3  T1:ok T2:ok T3:ok      MISSION COMPLETE 152.5 s         piece cell 6 2.2 cm    collisions=0    (122 s real)
+seed   1  T1:ok T2:ok T3:ok      MISSION COMPLETE 154.4 s         piece cell 6 1.8 cm    collisions=0    (124 s real)
+seed   4  T1:ok T2:ok T3:ok      MISSION COMPLETE 155.4 s         piece cell 6 2.3 cm    collisions=0    (125 s real)
+seed   2  T1:ok T2:ok T3:ok      MISSION COMPLETE 157.9 s         piece cell 6 2.4 cm    collisions=0    (126 s real)
+seed   5  T1:ok T2:ok T3:ok      MISSION COMPLETE 156.3 s         piece cell 6 1.9 cm    collisions=0    (126 s real)
+seed   8  T1:ok T2:ok T3:ok      MISSION COMPLETE 159.3 s         piece cell 6 1.9 cm    collisions=0    (127 s real)
+seed   6  T1:ok T2:ok T3:ok      MISSION COMPLETE 183.8 s         piece cell 6 1.5 cm    collisions=0    (132 s real)
+
+SUMMARY
+seed   1  T1:ok T2:ok T3:ok      MISSION COMPLETE 154.4 s         piece cell 6 1.8 cm    collisions=0    (124 s real)
+seed   2  T1:ok T2:ok T3:ok      MISSION COMPLETE 157.9 s         piece cell 6 2.4 cm    collisions=0    (126 s real)
+seed   3  T1:ok T2:ok T3:ok      MISSION COMPLETE 152.5 s         piece cell 6 2.2 cm    collisions=0    (122 s real)
+seed   4  T1:ok T2:ok T3:ok      MISSION COMPLETE 155.4 s         piece cell 6 2.3 cm    collisions=0    (125 s real)
+seed   5  T1:ok T2:ok T3:ok      MISSION COMPLETE 156.3 s         piece cell 6 1.9 cm    collisions=0    (126 s real)
+seed   6  T1:ok T2:ok T3:ok      MISSION COMPLETE 183.8 s         piece cell 6 1.5 cm    collisions=0    (132 s real)
+seed   7                         no mission line                  piece -                collisions=4    (65 s real)
+seed   8  T1:ok T2:ok T3:ok      MISSION COMPLETE 159.3 s         piece cell 6 1.9 cm    collisions=0    (127 s real)
+
+7/8 complete, 4 collisions, 132 s real with 8 jobs
