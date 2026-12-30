@@ -1,0 +1,291 @@
+#VRML_SIM R2025a utf8
+# Random Section 1 layout, seed 25 (tools/gen_s1_layouts.py)
+PROTO ObstaclesR25 [
+] {
+  Group {
+    children [
+    Solid {
+      translation 1.119 0.516 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_1"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 1.005 0.533 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_2"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.911 0.539 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_3"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.901 0.612 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_4"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.872 0.710 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_5"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 2.034 0.637 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_6"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 1.920 0.637 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_7"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.545 0.807 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_8"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.457 0.799 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_9"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 2.289 0.431 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_10"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 2.166 0.420 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_11"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 2.058 0.426 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_12"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.428 0.786 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_13"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.442 0.665 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_14"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.417 0.586 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_15"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 1.650 0.870 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_16"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 1.630 0.785 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_17"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 1.568 0.756 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_18"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 1.440 0.769 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_19"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 2.338 0.503 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_20"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 2.218 0.529 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_21"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 2.207 0.623 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_22"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.786 0.673 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_23"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.784 0.595 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_24"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.657 0.594 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_25"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.583 0.618 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_26"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.995 0.774 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_27"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 1.083 0.784 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_28"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 1.079 0.694 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_29"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 1.119 0.704 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_30"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 1.712 0.646 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_31"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 1.831 0.649 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_32"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 1.894 0.667 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_33"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 1.985 0.692 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_34"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 2.093 0.698 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_35"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 2.200 0.679 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_36"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.496 0.733 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_37"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.570 0.718 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_38"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.669 0.705 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_39"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.667 0.819 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_40"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 2.213 0.935 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_41"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 2.231 0.857 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_42"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 2.256 0.743 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_43"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 2.285 0.628 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_44"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 2.359 0.619 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_45"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.628 0.125 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_46"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    Solid {
+      translation 0.699 0.131 0.05
+      children [ Shape { appearance PBRAppearance { baseColor 0.02 0.02 0.02 roughness 1 metalness 0 } geometry Box { size 0.1 0.1 0.1 } } ]
+      name "obstacle_47"
+      boundingObject Box { size 0.1 0.1 0.1 }
+    }
+    ]
+  }
+}

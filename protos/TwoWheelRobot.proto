@@ -1,0 +1,324 @@
+#VRML_SIM R2025a utf8
+
+PROTO TwoWheelRobot [
+  field SFVec3f    translation    0 0 0
+  field SFRotation rotation       0 0 1 0
+  field SFString   name           "TwoWheelRobot"
+  field SFString   controller     "<none>"
+  field MFString   controllerArgs []
+  field SFColor    bodyColor      0.15 0.15 0.6
+
+  field MFNode extensionSlot [
+    DistanceSensor {
+      translation 0.041 0 0.035
+      name "ds_front"
+      type "generic"
+      numberOfRays 1
+      lookupTable [
+        0     0     0
+        0.35  0.35  0
+      ]
+    }
+
+    DistanceSensor {
+      translation 0.036 0.018 0.035
+      rotation 0 0 1 0.558505
+      name "ds_front_left"
+      type "generic"
+      numberOfRays 1
+      lookupTable [
+        0     0     0
+        0.35  0.35  0
+      ]
+    }
+
+    DistanceSensor {
+      translation 0.036 -0.018 0.035
+      rotation 0 0 1 -0.558505
+      name "ds_front_right"
+      type "generic"
+      numberOfRays 1
+      lookupTable [
+        0     0     0
+        0.35  0.35  0
+      ]
+    }
+
+    DistanceSensor {
+      translation 0.005 0.026 0.035
+      rotation 0 0 1 1.570796
+      name "ds_left"
+      type "generic"
+      numberOfRays 1
+      lookupTable [
+        0     0     0
+        0.35  0.35  0
+      ]
+    }
+
+    DistanceSensor {
+      translation 0.005 -0.026 0.035
+      rotation 0 0 1 -1.570796
+      name "ds_right"
+      type "generic"
+      numberOfRays 1
+      lookupTable [
+        0     0     0
+        0.35  0.35  0
+      ]
+    }
+
+    DistanceSensor {
+      translation -0.041 0 0.035
+      rotation 0 0 1 3.141593
+      name "ds_rear"
+      type "generic"
+      numberOfRays 1
+      lookupTable [
+        0     0     0
+        0.35  0.35  0
+      ]
+    }
+
+    InertialUnit {
+      translation 0 0 0.057
+      name "imu"
+    }
+
+    Camera {
+      translation 0 0 0.015
+      rotation 0 1 0 1.570796
+      name "floor_camera"
+      fieldOfView 0.55
+      width 32
+      height 32
+      near 0.003
+      far 0.05
+      antiAliasing FALSE
+    }
+  ]
+] {
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    controller IS controller
+    controllerArgs IS controllerArgs
+    supervisor FALSE
+    children [
+      Transform {
+        translation 0 0 0.04
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS bodyColor
+              roughness 1
+              metalness 0
+            }
+            geometry Box {
+              size 0.08 0.05 0.03
+            }
+          }
+        ]
+      }
+
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 0 1 0
+          anchor 0.012 0.032 0.02
+        }
+        device [
+          RotationalMotor {
+            name "left_wheel_motor"
+            maxVelocity 24
+          }
+          PositionSensor {
+            name "left_wheel_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation 0.012 0.032 0.02
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.05 0.05 0.05
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.01
+                radius 0.02
+              }
+            }
+          ]
+          name "left_wheel"
+          boundingObject Cylinder {
+            height 0.01
+            radius 0.02
+          }
+          physics Physics {
+            density -1
+            mass 0.01
+          }
+        }
+      }
+
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 0 1 0
+          anchor 0.012 -0.032 0.02
+        }
+        device [
+          RotationalMotor {
+            name "right_wheel_motor"
+            maxVelocity 24
+          }
+          PositionSensor {
+            name "right_wheel_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation 0.012 -0.032 0.02
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.05 0.05 0.05
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.01
+                radius 0.02
+              }
+            }
+          ]
+          name "right_wheel"
+          boundingObject Cylinder {
+            height 0.01
+            radius 0.02
+          }
+          physics Physics {
+            density -1
+            mass 0.01
+          }
+        }
+      }
+
+      BallJoint {
+        jointParameters BallJointParameters {
+          anchor -0.03 0 0.008
+        }
+        endPoint Solid {
+          translation -0.03 0 0.008
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.3 0.3 0.3
+                roughness 1
+                metalness 0
+              }
+              geometry Sphere {
+                radius 0.008
+              }
+            }
+          ]
+          name "rear_ball_caster"
+          boundingObject Sphere {
+            radius 0.008
+          }
+          physics Physics {
+            density -1
+            mass 0.002
+          }
+        }
+      }
+
+      BallJoint {
+        jointParameters BallJointParameters {
+          anchor 0.03 0 0.008
+        }
+        endPoint Solid {
+          translation 0.03 0 0.008
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.3 0.3 0.3
+                roughness 1
+                metalness 0
+              }
+              geometry Sphere {
+                radius 0.008
+              }
+            }
+          ]
+          name "front_ball_caster"
+          boundingObject Sphere {
+            radius 0.008
+          }
+          physics Physics {
+            density -1
+            mass 0.002
+          }
+        }
+      }
+
+      LED {
+        translation 0.02 0.012 0.06
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0 0 0
+              emissiveColor 0 0 1
+              roughness 1
+              metalness 0
+            }
+            geometry Sphere {
+              radius 0.005
+            }
+          }
+        ]
+        name "led_blue"
+        color [ 0 0 1 ]
+      }
+      LED {
+        translation 0.02 -0.012 0.06
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0 0 0
+              emissiveColor 0 1 0
+              roughness 1
+              metalness 0
+            }
+            geometry Sphere {
+              radius 0.005
+            }
+          }
+        ]
+        name "led_green"
+        color [ 0 1 0 ]
+      }
+
+      Group {
+        children IS extensionSlot
+      }
+    ]
+
+    boundingObject Group {
+      children [
+        Transform {
+          translation 0 0 0.04
+          children [
+            Box { size 0.08 0.05 0.03 }
+          ]
+        }
+      ]
+    }
+    physics Physics {
+      density -1
+      mass 0.15
+    }
+  }
+}
